@@ -831,6 +831,10 @@ p.about__closing {
 .doc__text small { color: var(--ivory-3); font-size: var(--t-xs); }
 .doc__go { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--ivory); font-size: var(--t-xs); text-decoration: none; white-space: nowrap; }
 .doc__go:hover { background: rgba(242, 193, 78, .14); }
+.doc__acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+button.doc__go { font: inherit; font-size: var(--t-xs); background: transparent; cursor: pointer; }
+.doc__go--gold { background: var(--gold, #f2c14e); border-color: var(--gold, #f2c14e); color: #1a1408; }
+.doc__go--gold:hover { background: #ffd86b; }
 .doc.is-request .doc__go { border-style: dashed; }
 .docs__ask { font-size: var(--t-sm); color: var(--ivory-3); margin: 0; }
 @media (max-width: 560px) { .doc { grid-template-columns: minmax(0, 1fr) auto; } .doc__kind { grid-column: 1 / -1; justify-self: start; } }

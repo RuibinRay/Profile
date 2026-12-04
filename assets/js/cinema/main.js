@@ -204,8 +204,40 @@ engine.onFrame((t, s, dt) => {
   lastT = t;
 });
 
+/* ---------- the way back ---------- */
+// Leaving the film for another page (a world, the games, the city) remembers the exact moment of the film.
+// Coming back — with the browser's Back button, a reload, or a "back to the gallery" link on those pages —
+// the film opens on that moment instead of the start of the chapter. (A page the browser keeps whole in its
+// back-forward cache comes back as it was anyway.)
+const RETURN = 'rjy.film.return';
+const OUTSIDE = /\/(websites|finance|data|games)\.html$|\/city\/(index\.html)?$/;
+function remember() {
+  if (!engine) return;
+  try { sessionStorage.setItem(RETURN, JSON.stringify({ t: engine.t, hash: location.hash, at: Date.now() })); } catch (e) {}
+}
+window.addEventListener('pagehide', remember);
+window.addEventListener('rjy:leaving', remember);
+function returnTime() {
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(RETURN) || 'null'); } catch (e) {}
+  if (!saved || typeof saved.t !== 'number' || Date.now() - saved.at > 6 * 3600e3) return null;
+  let type = '';
+  try { type = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
+  let ref = null;
+  try { ref = new URL(document.referrer); } catch (e) {}
+  const fromWorld = ref && ref.origin === location.origin && OUTSIDE.test(ref.pathname);
+  if (type !== 'back_forward' && type !== 'reload' && !fromWorld) return null;
+  // the same place in the film: the address it was left at (a world page's link back lands on #projects)
+  const here = location.hash, there = saved.hash || '';
+  const chapterOf = (h) => { const r = RJY.route.parse(h); return r ? r.section : h.slice(1); };
+  if (here !== there && !(fromWorld && chapterOf(here) === chapterOf(there))) return null;
+  return saved.t;
+}
+
 /* ---------- 3. go ---------- */
 function startTime() {
+  const back = returnTime();
+  if (back != null) return back;
   const r = RJY.route.parse(location.hash);
   const id = r ? ({ projects: 'projects', world: 'world', experience: 'experience', skills: 'skills', memories: 'world' }[r.section] || null) : location.hash.slice(1);
   const c = CHAPTERS.find((x) => x.id === id);

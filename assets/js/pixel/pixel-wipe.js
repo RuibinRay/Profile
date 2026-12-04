@@ -7,7 +7,8 @@
  *
  *   pixelCover({ x, y })   cover the screen, closing on (x, y); resolves when it is covered
  *   pixelReveal()          start covered and open; resolves when the page is clear
- *   leaveTo(url, point)    cover, remember that the next page should open, then go there
+ *   leaveTo(url, point, opens, label)   cover, remember that the next page should open, then go there
+ *                                       (label: the world named on the card; default Pixel World)
  *
  * A page restored by the browser's Back button is shown uncovered (see the pageshow listener).
  */
@@ -92,13 +93,15 @@ export function pixelReveal(o = {}) {
   const order = orderFrom(L, window.innerWidth / 2, window.innerHeight * 0.42, false);
   paint(L, order, 0, false);
   // a beat on the loading card (already full), then the squares open
-  const c = o.card === false ? null : card('Pixel World', 8);
+  const c = o.card === false ? null : card(o.label || 'Pixel World', 8);
   return new Promise((r) => setTimeout(r, c ? 320 : 0)).then(() => { if (c) c.el.remove(); return run(L, order, false, o.ms || 950); }).then(() => { L.cv.remove(); if (layer === L) layer = null; });
 }
 /** Cover, then go to `url`. With `opens`, the page there is told to open with pixelReveal (see arriving). */
-export function leaveTo(url, point, opens) {
-  try { if (opens) sessionStorage.setItem(FLAG, '1'); else sessionStorage.removeItem(FLAG); } catch (e) {}
-  return pixelCover(point).then(() => (opens ? card('Entering Pixel World', 0).fill(520) : null)).then(() => { window.location.href = url; });
+export function leaveTo(url, point, opens, label) {
+  try { if (opens) sessionStorage.setItem(FLAG, label || '1'); else sessionStorage.removeItem(FLAG); } catch (e) {}
+  // the page being left: anything that wants to remember its place (the film) does it now
+  try { window.dispatchEvent(new CustomEvent('rjy:leaving', { detail: { url } })); } catch (e) {}
+  return pixelCover(point).then(() => (opens ? card('Entering ' + (label || 'Pixel World'), 0).fill(520) : null)).then(() => { window.location.href = url; });
 }
 /** True once, on the page arrived at through leaveTo. */
 export function arriving() {

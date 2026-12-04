@@ -12,7 +12,7 @@
  */
 import { ease } from '../view.js';
 import { pixelText, createPlanet, BIOMES } from '../../pixel/pixel-kit.js';
-import { leaveTo } from '../../pixel/pixel-wipe.js?v=20261115e';
+import { leaveTo } from '../../pixel/pixel-wipe.js?v=20261204a';
 
 const STATUS = { live: 'Live', 'in-progress': 'In progress', 'coming-soon': 'Coming soon' };
 const HUE = { gold: '#f6c443', ember: '#f3a35c', foam: '#dfe8fa', periwinkle: '#b6c1ee', teal: '#7fd6cf' };
@@ -35,12 +35,12 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault(); RJY.route.go(href);
   };
-  // A world: a planet to spin on one side, what lives on it on the other. Clicking the planet opens the
-  // project index already filtered to that world.
+  // A world: a planet to spin on one side, what lives on it on the other. Clicking the planet lands on the
+  // world's own page (websites.html, finance.html, data.html), through the same pixel cover as Pixel World.
   function world({ theme, cls, seed, kind, title, tag, href, cta, body, side, weight }) {
     const globe = h('a', { class: 'px-planet px-planet--' + cls, href, 'aria-label': title + ': ' + cta });
     const planet = createPlanet(globe, { size: 104, theme, seed });
-    const el = h('article', { class: 'frame frame--feature frame--planet frame--world frame--' + cls + (side > 0 ? ' is-flipped' : '') },
+    const el = h('article', { class: 'frame frame--feature frame--planet frame--world frame--' + cls + (side > 0 ? ' is-flipped' : ''), 'data-world-name': title },
       globe,
       h('div', { class: 'frame__text' },
         h('p', { class: 'frame__kind', text: kind }),
@@ -48,14 +48,18 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
         h('p', { class: 'frame__tag', text: tag }),
         body,
         h('div', { class: 'btn-set' }, h('a', { class: 'pill pill--gold', href, text: cta }))));
-    // Landing on a world: the planet spins up and comes forward, then its project list opens. A drag is not a
-    // click; a click with a modifier key opens a tab as usual; the calm version opens the list at once.
+    // Landing on a world: the planet spins up and comes forward while the pixels close in on it, then the
+    // world's page opens. A drag is not a click; a click with a modifier key opens a tab as usual; the calm
+    // version simply goes there.
     const land = (e) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
       e.preventDefault();
-      if (calm || el.classList.contains('is-warping')) { RJY.route.go(href); return; }
+      if (el.classList.contains('is-warping')) return;
+      if (calm) { window.dispatchEvent(new CustomEvent('rjy:leaving')); location.href = href; return; }
       el.classList.add('is-warping'); planet.whirl();
-      setTimeout(() => { RJY.route.go(href); setTimeout(() => el.classList.remove('is-warping'), 400); }, 560);
+      const r = globe.getBoundingClientRect();
+      document.documentElement.classList.add('is-landing');
+      leaveTo(href, { x: r.left + r.width / 2, y: r.top + r.height / 2 }, true, title);
     };
     globe.addEventListener('click', land);
     el.querySelector('.btn-set a').addEventListener('click', land);
@@ -63,8 +67,8 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
     el.querySelectorAll('.wchip, .wsite').forEach((a, n) => a.style.setProperty('--n', n));
     stations.push({ el, weight: weight || 1, side, planet });
   }
-  const chips = (list) => h('ul', { class: 'world__list', role: 'list' }, list.map((w) => h('li', null,
-    h('a', { class: 'wchip', href: '#projects/' + w.id },
+  const chips = (list, page) => h('ul', { class: 'world__list', role: 'list' }, list.map((w) => h('li', null,
+    h('a', { class: 'wchip', href: page + '#' + w.id },
       h('b', { text: w.short || w.title }),
       h('small', { text: w.status === 'in-progress' ? 'In progress' : (w.when || '') })))));
 
@@ -72,10 +76,10 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
   world({
     theme: 'web', cls: 'web', seed: 31, side: -1, weight: 1.35,
     kind: 'Digital Creations · ' + featured.length + ' websites', title: 'Website World',
-    tag: 'Every website I have designed and built, on one planet. Drag it to spin it; pick a site to open its case study.',
-    href: '#view/projects.digital', cta: 'Explore Website World',
+    tag: 'Every website I have designed and built, on one planet. Drag it to spin it; land on it, or pick a site to read its case study.',
+    href: 'websites.html', cta: 'Explore Website World',
     body: h('ul', { class: 'world__sites', role: 'list' }, featured.map((w) => h('li', null,
-      h('a', { class: 'wsite', href: '#projects/' + w.id, 'aria-label': w.title + (w.status === 'coming-soon' ? ', coming soon' : ': open the case study') },
+      h('a', { class: 'wsite', href: 'websites.html#' + w.id, 'aria-label': w.title + (w.status === 'coming-soon' ? ', coming soon' : ': open the case study') },
         w.cover ? RJY.picture(w.cover, { sizes: '(max-width: 860px) 28vw, 11vw', alt: '' }) : h('span', { class: 'wsite__blank', text: STATUS[w.status] || 'Soon' }),
         h('b', { text: w.short || w.title })))))
   });
@@ -115,13 +119,13 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
     theme: 'finance', cls: 'finance', seed: 77, side: -1, weight: 1.1,
     kind: 'Finance · ' + members('finance').length + ' projects', title: 'Finance World',
     tag: conOf('finance').note + ': company models, forecasts and forensic accounting, with the AI valuation tools of Sunflower Intelligence.',
-    href: '#view/projects.finance', cta: 'Explore Finance World', body: chips(members('finance'))
+    href: 'finance.html', cta: 'Explore Finance World', body: chips(members('finance'), 'finance.html')
   });
   world({
     theme: 'data', cls: 'data', seed: 101, side: 1, weight: 1.1,
     kind: 'Analytics & AI · ' + members('analytics').length + ' projects', title: 'Data World',
     tag: conOf('analytics').note + ': a planet of zeros and ones.',
-    href: '#view/projects.analytics', cta: 'Explore Data World', body: chips(members('analytics'))
+    href: 'data.html', cta: 'Explore Data World', body: chips(members('analytics'), 'data.html')
   });
 
   WALLS.forEach((field, i) => {
@@ -151,14 +155,30 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
     if (tag) engine.write(tag, t0 + 0.21 * s.w, 0.17 * s.w);
   });
 
-  // a canvas comes forward a little before its case study opens
+  // a canvas comes forward a little before its case study opens; a project of a world opens on that world's
+  // page, at its case, through the pixel cover
   gallery.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('.frame__canvas, .canvas, .wchip, .wsite');
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || calm) return;
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    const href = a.getAttribute('href');
+    if (href.charAt(0) !== '#') {
+      e.preventDefault(); e.stopPropagation();
+      if (calm) { window.dispatchEvent(new CustomEvent('rjy:leaving')); location.href = href; return; }
+      const r = a.getBoundingClientRect(), w = a.closest('[data-world-name]');
+      a.classList.add('is-opening');
+      leaveTo(href, { x: r.left + r.width / 2, y: r.top + r.height / 2 }, true, w ? w.dataset.worldName : '');
+      return;
+    }
+    if (calm) return;
     e.preventDefault(); e.stopPropagation();
     a.classList.add('is-opening');
-    setTimeout(() => { a.classList.remove('is-opening'); RJY.route.go(a.getAttribute('href')); }, 240);
+    setTimeout(() => { a.classList.remove('is-opening'); RJY.route.go(href); }, 240);
   }, true);
+  // back from a world page that the browser kept whole: the planet and the canvas are as they were left
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    gallery.querySelectorAll('.is-warping, .is-opening').forEach((x) => x.classList.remove('is-warping', 'is-opening'));
+  });
   // a station reached with the keyboard is brought to the front
   stations.forEach((s) => s.el.addEventListener('focusin', () => { if (!s.el.classList.contains('is-front')) window.scrollTo({ top: s.c * window.innerHeight, behavior: calm ? 'auto' : 'smooth' }); }));
 

@@ -343,13 +343,18 @@
   }
   function bullets(list) { return h('ul', { class: 'jd__list' }, list.map(function (x) { return h('li', { text: x }); })); }
 
+  var shownId = null;
   function open(id) {
     var w = RJY.findWork(id); if (!w) return;
+    // the same case study is already open (e.g. Back after closing a document preview): leave it as it is
+    if (shownId === id && RJY.sheet.isOpen()) return;
+    shownId = id;
     var cons = SITE.constellations.filter(function (c) { return c.id === w.constellation; })[0] || {};
     var all = SITE.work, i = all.indexOf(w);
     RJY.sheet.open({
       kind: 'chapter',
       label: w.title,
+      onClose: function () { if (shownId === w.id) shownId = null; },
       render: function (body) {
         var grid = h('div', { class: 'chapter__grid' });
         function add(title, val, render, hint) {
@@ -396,7 +401,9 @@
           return h('li', { class: 'doc' + (open ? '' : ' is-request') },
             h('span', { class: 'doc__kind', text: d.kind || 'Document' }),
             h('span', { class: 'doc__text' }, h('b', { text: d.title }), has(d.note) ? h('small', { text: d.note }) : null),
-            open ? h('a', { class: 'doc__go', href: d.url, target: '_blank', rel: 'noopener', 'aria-label': 'Open ' + d.title + ' (new tab)', text: 'Open' })
+            open ? h('span', { class: 'doc__acts' },
+                     has(d.preview) ? h('button', { type: 'button', class: 'doc__go', 'aria-label': 'Preview ' + d.title, text: 'Preview', onclick: function () { if (RJY.preview) RJY.preview(d); } }) : null,
+                     h('a', { class: 'doc__go' + (has(d.preview) ? ' doc__go--gold' : ''), href: d.url, download: d.url.split('/').pop(), 'aria-label': 'Download ' + d.title + (d.size ? ' (' + d.size + ')' : ''), text: 'Download' }))
                  : (mail ? h('a', { class: 'doc__go', href: ask('Request: ' + d.title), 'aria-label': 'Ask Ray for ' + d.title + ' by email', text: 'Ask for it' }) : null));
         })), mail ? h('p', { class: 'docs__ask' }, w.status === 'coming-soon' ? 'Want to know more before it is ready? ' : 'Want to see more of the work behind this? ', h('a', { class: 'link', href: ask('About ' + w.title), text: w.status === 'coming-soon' ? 'Ask me about it' : 'Ask me for the documents' }), '.') : null));
         add('Links', w.featured ? [] : w.links, function (v) {

@@ -15,8 +15,10 @@
  *   background  list of { text, sources: [{ label, url }] } — context researched from public sources
  *               (the market, the company, the method). Shown under "Background", always with its sources;
  *               never use it for claims about your own results.
- *   documents   list of { title, kind, url?, note? } — related documents. With a url the row opens it;
- *               without one it becomes an "Ask for it" email to you, for work you share on request.
+ *   documents   list of { title, kind, url?, note?, preview?, size? } — related documents. With a url the row offers
+ *               Download; with a preview (a web page, PDF or image, e.g. assets/docs/<project>/report-preview.html)
+ *               it also offers Preview, which opens over the page. Without a url it becomes an "Ask for it" email
+ *               to you, for work you share on request.
  *   related     connected stars: 'w:<project>', 'j:<journey entry>', 'c:<country code>', 's:<skill>'
  * `short` = label drawn next to the star;  `star` = its position in the constellation drawing (0–1 each way);
  * `magnitude` = brightness (0.6–1).
@@ -625,15 +627,38 @@ SITE.work = [
   },
 
   {
-    // placeholder: the case study is still being written (empty fields stay hidden)
     id: 'meta-forecast', short: 'Meta forecast', constellation: 'finance', star: [0.34, 0.20], magnitude: 0.8,
-    status: 'in-progress',
-    title: 'Meta Platforms: a budgeting and forecasting model',
+    title: 'Meta Platforms: a quarterly budgeting and forecasting model',
     when: 'Oct 2024', org: 'Hult International Business School · Finance 1',
-    context: '', objective: '', role: '',
-    approach: [], tools: [], insights: [], results: [],
-    documents: [], images: [], links: [],
-    related: ['s:finance', 'w:nvidia-model']
+    context: 'The final project of Finance 1: forecast a listed company’s income statement, balance sheet and cash-flow statement for the next four quarters. I chose Meta Platforms. This is the corrected edition (v2) of the model and report I submitted on 25 October 2024, rebuilt with only the information that was public on 4 October 2024: the 10-Q to 30 June 2024, the 31 July 2024 earnings call and the share price at that day’s close.',
+    objective: 'Forecast Meta’s three statements from September 2024 to June 2025 from a statistical sales model and drivers taken from its own filings, and test how much the profit forecast depends on four judgment calls.',
+    role: 'Built the Excel model and wrote the report.',
+    approach: [
+      'Sales: several statistical models compared on Meta’s quarterly revenue (centred moving averages, exponential smoothing, Holt’s linear trend, Holt-Winters additive and multiplicative, a time-series regression and ETS); the Holt-Winters multiplicative model drives the forecast',
+      'Costs: each cost line forecast as its trailing-twelve-month share of sales from the last four 10-Q quarters, or from management’s guidance on the 31 July 2024 call (tax rate, capital expenditure)',
+      'Balance sheet and cash flow: working-capital accounts move with revenue, PP&E rolls forward with capex and depreciation, and every balance-sheet change appears as a cash-flow line, so cash comes only from the cash-flow statement and nothing is plugged',
+      'A Checks sheet (balance sheet, cash, retained earnings, PP&E, historical operating income against the filings) and cross-checks against management’s guidance',
+      'A Bear / Base / Bull switch on four levers: the sales uplift on the statistical forecast, R&D spending, the tax rate and capital expenditure, each taken from information public by 4 October 2024'
+    ],
+    tools: ['Excel', 'SEC EDGAR filings', 'Earnings-call transcripts'],
+    insights: [
+      'The statistical model alone puts Q3-2024 revenue at about $41.3 billion, above Meta’s own guidance of $38.5–41.0 billion: a reminder that a seasonal model fitted on a strong run of quarters extrapolates the run',
+      'Revenue-linked cost ratios push forecast FY2024 total expenses above management’s $96–99 billion guidance in a seasonal fourth quarter; the report flags this instead of forcing the numbers to fit'
+    ],
+    results: [
+      'Base case, four quarters to June 2025: revenue of $178.2 billion, an operating margin of 39.3% and net income of $60.7 billion',
+      'Bear to Bull, the same four quarters: net income from $55.5 billion to $65.5 billion',
+      'Every model check reads OK: the balance sheet balances and the cash-flow statement ties to balance-sheet cash in every quarter',
+      'A written report with the method, sources, scenarios and a list of every correction made to the first submission'
+    ],
+    documents: [
+      { title: 'The report', kind: 'Report · Word', url: 'assets/docs/meta/Meta_Forecast_Report_v2_Ruibin_Jin_Yao.docx', size: '220 KB',
+        preview: 'assets/docs/meta/report-preview.html', note: '18 pages: company and industry, the forecast, scenarios and risks, sources' },
+      { title: 'The forecast model', kind: 'Model · Excel', url: 'assets/docs/meta/Meta_Forecast_Model_v2_Ruibin_Jin_Yao.xlsx', size: '185 KB',
+        preview: 'assets/docs/meta/model-preview.html', note: '16 sheets with live formulas: forecast, scenarios, checks and the statistical sales models' }
+    ],
+    images: [], links: [],
+    related: ['s:finance', 'w:nvidia-model', 'w:ma-model']
   },
   // ── Analytics & AI ─────────────────────────────────────────────────────────────────────────
   {
