@@ -654,8 +654,10 @@ SITE.work = [
       'A one-page recommendation memo with roll-out steps and the model’s known blind spots'
     ],
     documents: [
-      { title: 'Recommendation memo', kind: 'Memo', note: 'One page — I can send it on request' },
-      { title: 'The notebook', kind: 'Code', note: 'Twelve parts, from the data to the bootstrap — I can send it on request' }
+      { title: 'Recommendation memo', kind: 'Memo · PDF', url: 'assets/docs/northgate/Northgate_Fraud_Triage_Memo_Ruibin_Jin_Yao.pdf', size: '303 KB',
+        preview: 'assets/docs/northgate/Northgate_Fraud_Triage_Memo_Ruibin_Jin_Yao.pdf', note: 'One page to the member-services manager' },
+      { title: 'The notebook', kind: 'Notebook · Python', url: 'assets/docs/northgate/Northgate_Naive_Bayes_Notebook_Ruibin_Jin_Yao.ipynb', size: '178 KB',
+        preview: 'assets/docs/northgate/notebook-preview.html', note: 'Twelve parts, from the data to the bootstrap, with every output' }
     ],
     images: [], links: [],
     related: ['s:data-science', 's:analytics', 'w:sudbury', 'w:ml-cases']
@@ -683,7 +685,8 @@ SITE.work = [
       'The forest beat the current rule in 96% of bootstrap resamples'
     ],
     documents: [
-      { title: 'The notebook and memo', kind: 'Code', note: 'I can send them on request' }
+      { title: 'The notebook and memo', kind: 'Notebook · Python', url: 'assets/docs/sudbury/Sudbury_Water_Mains_Notebook_and_Memo_Ruibin_Jin_Yao.ipynb', size: '945 KB',
+        preview: 'assets/docs/sudbury/notebook-preview.html', note: 'Nine parts and the memo to the capital-planning meeting at the end' }
     ],
     images: [], links: [],
     related: ['s:data-science', 's:analytics', 'w:northgate', 'w:oecd-tax']
@@ -741,7 +744,8 @@ SITE.work = [
         sources: [{ label: 'UCI Machine Learning Repository', url: 'https://archive.ics.uci.edu/dataset/17/breast-cancer-wisconsin-diagnostic' }] }
     ],
     documents: [
-      { title: 'The notebook', kind: 'Code', note: 'I can send it on request' }
+      { title: 'The notebook', kind: 'Notebook · Python', url: 'assets/docs/ml-cases/Breast_Cancer_Feature_Selection_Ruibin_Jin_Yao.ipynb', size: '1.6 MB',
+        preview: 'assets/docs/ml-cases/notebook-preview.html', note: 'Exploration, KBest and LASSO feature selection, the models and the comparison' }
     ],
     images: [], links: [],
     related: ['s:data-science', 's:analytics', 'w:northgate', 'w:sunflower-intelligence']
@@ -761,6 +765,10 @@ SITE.work = [
     tools: ['SQL'],
     insights: ['Repeating a fact on every row is what made the error possible; in a normalised design the price is typed once'],
     results: ['A normalised database design and the SQL queries to rebuild the report from it'],
+    documents: [
+      { title: 'The case write-up', kind: 'Case · PDF', url: 'assets/docs/copperleaf/Copperleaf_Roasters_SQL_Case_Ruibin_Jin_Yao.pdf', size: '4.6 MB',
+        preview: 'assets/docs/copperleaf/Copperleaf_Roasters_SQL_Case_Ruibin_Jin_Yao.pdf', note: '16 pages: every query and its result, from the flat sheet to third normal form' }
+    ],
     images: [], links: [],
     related: ['s:data-science', 's:analytics']
   },
@@ -819,6 +827,12 @@ SITE.work = [
     results: [
       'Recommendations: ask for a review at the counter, print the QR code on receipts, add photos of the room, add the phone number and Wi-Fi to the profile, and consider opening on Sundays'
     ],
+    documents: [
+      { title: 'The field notes', kind: 'Deck · PDF', url: 'assets/docs/the-well/The_Well_Google_Maps_Field_Notes_Ruibin_Jin_Yao.pdf', size: '6.9 MB',
+        preview: 'assets/docs/the-well/The_Well_Google_Maps_Field_Notes_Ruibin_Jin_Yao.pdf', note: '18 slides: the ranking, the weak factor, the interviews, the action plan and the evidence' },
+      { title: 'The ranking workbook', kind: 'Workbook · Excel', url: 'assets/docs/the-well/The_Well_Maps_Ranking_Workbook_Ruibin_Jin_Yao.xlsx', size: '28 KB',
+        note: 'Relevance, distance and prominence scored against the top three' }
+    ],
     images: [], links: [],
     related: ['c:USA', 's:marketing', 's:market-research', 'w:pollo-campero']
   },
@@ -843,6 +857,12 @@ SITE.work = [
     results: [
       'Maps is worth about 1.4 times the website: about $2,300 a year in expected value against $1,700 ($5.86 a click against $0.26)',
       'Three ranked moves: test a 10 PM weekend close, keep the evening Maps ad and cut national web ads, and protect the page that already ranks'
+    ],
+    documents: [
+      { title: 'The deck', kind: 'Deck · PowerPoint', url: 'assets/docs/pollo-campero/Pollo_Campero_Search_or_Maps_Deck_Ruibin_Jin_Yao.pptx', size: '13.3 MB',
+        note: '22 slides: search, Maps, the value of a click and the three moves' },
+      { title: 'The search and Maps workbook', kind: 'Workbook · Excel', url: 'assets/docs/pollo-campero/Pollo_Campero_Search_and_Maps_Workbook_Ruibin_Jin_Yao.xlsx', size: '44 KB',
+        note: 'Click-through studies, web and Maps data, reviews and the expected-value comparison' }
     ],
     images: [], links: [],
     related: ['c:USA', 's:marketing', 's:market-research', 'w:the-well']
