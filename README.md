@@ -1,6 +1,6 @@
 # Beyond the Frame — the painted universe of Ray
 
-The portfolio of **Ruibin (Ray) Jin Yao**, told as a walk through eight living Van Gogh-style paintings.
+The portfolio of **Edwin Ruibin (Ray) Jin Yao**, told as a walk through eight living Van Gogh-style paintings.
 
 > Every journey adds another brushstroke to who I am.
 

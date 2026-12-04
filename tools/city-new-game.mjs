@@ -21,8 +21,8 @@ const html = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${gm.name} — Game City No. ${gm.n}</title>
-  <meta name="description" content="${esc(gm.name + ': ' + gm.blurb)} A small game in Ruibin (Ray) Jin Yao's Game City.">
-  <meta name="author" content="Ruibin Jin Yao">
+  <meta name="description" content="${esc(gm.name + ': ' + gm.blurb)} A small game in Edwin Ruibin (Ray) Jin Yao's Game City.">
+  <meta name="author" content="Edwin Ruibin Jin Yao">
   <meta name="theme-color" content="#0b0c2e">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://ruibinjin.com/city/games/${gm.id}/">

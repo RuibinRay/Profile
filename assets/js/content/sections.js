@@ -557,7 +557,7 @@
   RJY.renderFooter = function (root) {
     var y = SITE.meta.year;
     var credit = has(SITE.meta.paintingCredit) ? ' ' + SITE.meta.paintingCredit + '.' : '';
-    root.appendChild(h('p', { style: { margin: 0 } }, '© ' + y + ' Ruibin Jin Yao. Paintings in the manner of Vincent van Gogh, from my own photographs and a Starry Night ocean scene.' + credit));
+    root.appendChild(h('p', { style: { margin: 0 } }, '© ' + y + ' Edwin Ruibin Jin Yao. Paintings in the manner of Vincent van Gogh, from my own photographs and a Starry Night ocean scene.' + credit));
     if (!credit && RJY.draft) root.appendChild(RJY.ph('credit for the painting — meta.paintingCredit in data/site.js'));
     root.appendChild(h('p', { style: { margin: 0 } }, 'Map: Natural Earth. Built with HTML, CSS and JavaScript — no trackers. ', h('a', { href: '#home', text: 'Back to the sky' })));
   };

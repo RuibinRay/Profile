@@ -11,10 +11,10 @@
 window.SITE = window.SITE || {};
 
 SITE.profile = {
-  name: 'Ruibin Jin Yao',
+  name: 'Edwin Ruibin Jin Yao',
   legalName: 'Edwin Ruibin Jin Yao',
   goesBy: 'Ray',
-  heroName: ['RUIBIN', 'JIN YAO'],          // the two lines of the name on the homepage
+  heroName: ['EDWIN', 'RUIBIN', 'JIN YAO'], // the three lines of the name on the homepage
   tagline: 'Building Beyond the Horizon.',
   intro: 'Exploring the intersection of finance, business, analytics, and technology.',
   basedIn: 'Boston, MA',                    // used in the contact section
