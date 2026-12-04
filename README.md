@@ -213,13 +213,17 @@ then open http://localhost:8000.
 
 ## Publishing on GitHub Pages
 
-The site is built to live in a repository named **`Profile`**, at `https://ruibinray.github.io/Profile/`.
+The site lives in a repository named **`Profile`** and is served at **`https://ruibinjin.com/`** (the old address, `https://ruibinray.github.io/Profile/`, redirects there). Every push to `main` goes live in a minute or two.
+
+The custom domain is the `CNAME` file in the root (one line, `ruibinjin.com`) plus **Settings → Pages → Custom domain**. DNS is at Cloudflare: four `A` records on `ruibinjin.com` to GitHub Pages (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and a `CNAME` on `www` to `ruibinray.github.io`, all set to *DNS only* (grey cloud) so GitHub can issue the HTTPS certificate. Do not delete the `CNAME` file.
+
+To set it up again from nothing:
 
 1. Create a public repository named `Profile` and push this folder to its `main` branch (keep the empty `.nojekyll` file).
 2. **Settings → Pages → Build and deployment:** *Deploy from a branch*, `main`, `/ (root)`.
 3. After a minute or two it is live.
 
-All paths are relative, so the site also works from another repository name or from a user site (`ruibinray.github.io`). Four things mention the address and should be changed if it moves: `<link rel="canonical">` and the `og:` tags in `index.html` and `portfolio.html`, `sitemap.xml`, `robots.txt`, and the links in `404.html`. `meta.repo` in `data/site.js` tells the site where to look for photos uploaded to `assets/photos/`.
+All paths are relative, so the site also works from another repository name or from a user site (`ruibinray.github.io`). These mention the address and should be changed if it moves: `<link rel="canonical">`, the `og:` tags and the JSON-LD `url` in `index.html`, `portfolio.html`, `games.html`, `city/index.html` and each `city/games/*/index.html` (and the template in `tools/city-new-game.mjs`), `meta.siteUrl` in `data/site.js`, `sitemap.xml`, `robots.txt`, and the links in `404.html` (which are absolute from the domain root). `meta.repo` in `data/site.js` tells the site where to look for photos uploaded to `assets/photos/`.
 
 After changing code, change the `?v=` number on the `<link>` and `<script>` lines of both pages so browsers fetch the new files.
 

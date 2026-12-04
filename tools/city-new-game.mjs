@@ -25,7 +25,7 @@ const html = `<!doctype html>
   <meta name="author" content="Ruibin Jin Yao">
   <meta name="theme-color" content="#0b0c2e">
   <meta name="color-scheme" content="dark">
-  <link rel="canonical" href="https://ruibinray.github.io/Profile/city/games/${gm.id}/">
+  <link rel="canonical" href="https://ruibinjin.com/city/games/${gm.id}/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(gm.name)} — Game City">
   <meta property="og:description" content="${esc(gm.blurb)}">

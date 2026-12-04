@@ -5,7 +5,7 @@
  * Rules this file follows:
  *  - Only facts you supplied are filled in.
  *  - Empty strings ('') and empty lists ([]) are hidden on the public site.
- *  - Open the site with ?draft at the end of the address (e.g. ruibinray.github.io/?draft)
+ *  - Open the site with ?draft at the end of the address (e.g. ruibinjin.com/?draft)
  *    to see every empty field as a marked placeholder, so you know what is left to fill in.
  */
 window.SITE = window.SITE || {};
@@ -49,7 +49,7 @@ SITE.links = {
 };
 
 SITE.meta = {
-  siteUrl: 'https://ruibinray.github.io/Profile/',
+  siteUrl: 'https://ruibinjin.com/',
   repo: 'RuibinRay/Profile',                  // where photos uploaded to assets/photos/ are found
   branch: 'main',
   year: 2026,
