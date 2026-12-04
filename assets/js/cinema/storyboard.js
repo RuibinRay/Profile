@@ -39,7 +39,7 @@ export const CHAPTERS = [
   { id: 'experience', nav: 'Experience', title: 'My Journey',                         len: 4.6, land: 0.65, painting: 'lanterns', blurb: 'Every job, school and milestone since 2020' },
   { id: 'world',      nav: 'World',      title: 'The World I’ve Explored',            len: 3.6, land: 0.7,  painting: 'yak',      blurb: 'A painted globe, five countries and their photographs' },
   { id: 'projects',   nav: 'Projects',   title: 'Gallery of Creations',               len: 4.8, land: 0.65, painting: 'bookshop', blurb: 'Every project, from live websites to finance models' },
-  { id: 'energy',     nav: 'Energy',     title: 'Energy and International Business',  len: 4.2, land: 0.7,  painting: 'field',    blurb: 'A summer of flow batteries and overseas markets' },
+  { id: 'energy',     nav: 'Finance & AI', title: 'Finance, Business Analytics and AI', len: 4.2, land: 0.7,  painting: 'field',    blurb: 'Company models, decisions from data, and tools built with AI' },
   { id: 'skills',     nav: 'Skills',     title: 'My Palette of Skills',               len: 3.8, land: 0.7,  painting: 'terraces', blurb: 'Skills, tools, languages and certificates' },
   { id: 'contact',    nav: 'Contact',    title: 'Beyond the Horizon',                 len: 2.8, land: 1.95, painting: 'ocean',    blurb: 'Email, LinkedIn, GitHub and my résumé' }
 ];

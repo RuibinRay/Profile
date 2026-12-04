@@ -428,7 +428,7 @@ body.cine ::selection { background: rgba(246, 196, 67, .4); }
   .wchip { padding: 6px 8px; } .wchip b { font-size: .875rem; } .wchip small { display: none; }
 }
 
-/* 11. Energy: the field becomes an energy landscape ------------------------- */
+/* 11. Finance, analytics and AI (was Energy): the field becomes a working landscape ------------------------- */
 .en-head { left: var(--edge); top: calc(var(--bar) + 4vh); width: min(46rem, 58vw); }
 .en-head .statement { margin: 0 0 .5em; font-size: clamp(1.125rem, 1.5vw, 1.4375rem); color: var(--sun); }
 .energy { --rise: 0; left: 0; right: 0; margin: 0 auto; bottom: calc(var(--foot) + 1vh); width: min(100vw, 130vh); aspect-ratio: 1200 / 460; }
@@ -475,6 +475,19 @@ body.cine ::selection { background: rgba(246, 196, 67, .4); }
 .stop.is-lit i { background: var(--sun); box-shadow: 0 0 0 4px rgba(5, 10, 46, .6), 0 0 22px 6px rgba(246, 196, 67, .6); }
 .stop.is-now span, .stop:hover span, .stop:focus-visible span { background: var(--cream); color: var(--ink); transform: translateX(-50%) translateY(-4px); }
 .stop:hover i, .stop:focus-visible i { transform: scale(1.35); }
+/* the field as finance, analytics and AI: candles, a fitted scatter and a small network (chapters/energy.js) */
+.f-wick { fill: none; stroke: var(--cream); stroke-width: 3; stroke-linecap: round; }
+.f-candle { stroke: var(--cream); stroke-width: 3; }
+.f-candle--up { fill: #2fae6b; } .f-candle--dn { fill: #d9534f; }
+.a-plate { fill: rgba(11, 18, 56, .72); stroke: var(--cream); stroke-width: 3; stroke-linejoin: round; }
+.a-axis { fill: none; stroke: rgba(246, 236, 212, .7); stroke-width: 2.5; }
+.a-dot { fill: #9db6f2; stroke: #0b1238; stroke-width: 1.5; } .a-dot--out { fill: #ffb3cd; }
+.a-fit { fill: none; stroke: var(--sun); stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(246, 196, 67, .7)); }
+.n-link { fill: none; stroke: rgba(246, 236, 212, .5); stroke-width: 2; }
+.n-link--pulse { stroke: #7fdbe6; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 6 40; animation: e-run 1.5s linear infinite; }
+.n-node { stroke: var(--cream); stroke-width: 3; }
+.n-node--0 { fill: #7b5cd6; } .n-node--1 { fill: #1fb8a8; } .n-node--2 { fill: #f2bf3a; }
+.en-card .btn-set { margin-top: 14px; }
 .en-card { right: var(--edge); top: calc(var(--bar) + 2vh); width: min(31rem, 41vw); padding: 22px 26px 24px; }
 .en-card--left { right: auto; left: var(--edge); }
 .en-card .subhead { margin-bottom: .55em; }
