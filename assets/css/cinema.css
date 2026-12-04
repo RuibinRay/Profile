@@ -396,6 +396,38 @@ body.cine ::selection { background: rgba(246, 196, 67, .4); }
   .px-planet { width: min(34vh, 56vw); }
 }
 
+/* the other worlds of the gallery: the same planet with another surface, and what lives on it beside it */
+.px-planet--web { filter: drop-shadow(0 0 28px rgba(127, 214, 207, .55)); }
+.px-planet--finance { filter: drop-shadow(0 0 28px rgba(246, 196, 67, .5)); }
+.px-planet--data { filter: drop-shadow(0 0 28px rgba(70, 230, 130, .5)); }
+.frame--world.is-flipped .px-planet { order: 2; }
+.frame--world .frame__title { font-size: clamp(2rem, 4.2vw, 3.6rem); }
+.frame--data .frame__title { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: -.03em; color: #9dffb8; }
+.frame--finance .frame__title { color: var(--gold); }
+.world__list, .world__sites { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; pointer-events: auto; }
+.world__list { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.wchip { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 8px 11px 9px; border: 1px solid rgba(246, 236, 212, .38); background: rgba(5, 10, 46, .62); color: var(--cream); text-decoration: none; transition: transform .25s var(--ease-out), border-color .2s, background .2s; }
+.wchip b { font: 500 1rem/1.15 var(--serif); }
+.wchip small { font-size: .75rem; opacity: .72; }
+.wchip:hover, .wchip:focus-visible, .wchip.is-opening { transform: translateY(-2px); border-color: var(--gold); background: rgba(246, 196, 67, .16); }
+.frame--data .wchip { border-color: rgba(125, 255, 160, .4); }
+.frame--finance .wchip { border-color: rgba(246, 196, 67, .42); }
+.world__sites { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.wsite { display: block; color: var(--cream); text-decoration: none; transition: transform .25s var(--ease-out); }
+.wsite picture, .wsite img, .wsite__blank { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid rgba(246, 236, 212, .45); background: rgba(5, 10, 46, .7); }
+.wsite__blank { display: grid; place-items: center; font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
+.wsite b { display: block; margin-top: 4px; font: 500 .75rem/1.2 var(--sans, inherit); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wsite:hover, .wsite:focus-visible, .wsite.is-opening { transform: translateY(-3px) scale(1.04); }
+.wsite:hover picture, .wsite:hover img, .wsite:focus-visible img { border-color: var(--gold); }
+@media (max-width: 860px) {
+  .frame--world.is-flipped .px-planet { order: 0; }
+  .frame--world .px-planet { width: min(22vh, 40vw); }
+  .world__sites { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .wsite b { display: none; }
+  .world__list { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .wchip { padding: 6px 8px; } .wchip b { font-size: .875rem; } .wchip small { display: none; }
+}
+
 /* 11. Energy: the field becomes an energy landscape ------------------------- */
 .en-head { left: var(--edge); top: calc(var(--bar) + 4vh); width: min(46rem, 58vw); }
 .en-head .statement { margin: 0 0 .5em; font-size: clamp(1.125rem, 1.5vw, 1.4375rem); color: var(--sun); }

@@ -664,6 +664,17 @@ SITE.work = [
     related: ['s:finance', 'w:ma-model', 'w:sunflower-intelligence']
   },
 
+  {
+    // placeholder: the case study is still being written (empty fields stay hidden)
+    id: 'meta-forecast', short: 'Meta forecast', constellation: 'finance', star: [0.34, 0.20], magnitude: 0.8,
+    status: 'in-progress',
+    title: 'Meta Platforms: a budgeting and forecasting model',
+    when: 'Oct 2024', org: 'Hult International Business School · Finance 1',
+    context: '', objective: '', role: '',
+    approach: [], tools: [], insights: [], results: [],
+    documents: [], images: [], links: [],
+    related: ['s:finance', 'w:nvidia-model']
+  },
   // ── Analytics & AI ─────────────────────────────────────────────────────────────────────────
   {
     id: 'northgate', short: 'Fraud triage model', constellation: 'analytics', star: [0.74, 0.30], magnitude: 0.95,

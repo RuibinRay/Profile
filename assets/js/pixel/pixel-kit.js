@@ -115,8 +115,62 @@ function makeMap(MW, MH, seed) {
   return px;
 }
 
+
+/* ------------------------------------------------------------------ three more worlds (the film's gallery) */
+// The same globe with another surface: 'web' (browser windows on a wireframe sea), 'finance' (candlestick
+// charts round the planet) and 'data' (a planet of zeros and ones). Each returns the same MW × MH map.
+function themedMap(MW, MH, seed, theme) {
+  const rnd = rng(seed), px = new Uint8Array(MW * MH * 3);
+  const put = (i, j, c) => { if (j < 0 || j >= MH) return; const o = (j * MW + (((i % MW) + MW) % MW)) * 3; px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; };
+  const fill = (c) => { for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) put(i, j, c); };
+  const rect = (x, y, w, h, c) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) put(i, j, c); };
+  if (theme === 'web') {
+    const sea = hex('#0b1c4a'), sea2 = hex('#102660'), line = hex('#2a86a8');
+    for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) put(i, j, (i % 16 === 0 || j % 12 === 0) ? line : ((i >> 4) + (j / 12 | 0)) % 2 ? sea : sea2);
+    const paper = ['#f3ead2', '#7fd6cf', '#f6c443', '#ffb3cd', '#b6c1ee', '#ffffff'].map(hex), bar = hex('#27336b'), ink = hex('#3a4688');
+    const dots = ['#f0525a', '#f6c443', '#2fd07a'].map(hex);
+    for (let r = 0; r < 2; r++) for (let k = 0; k < 6; k++) {
+      const w = 20 + (rnd() * 8 | 0), h = 16 + (rnd() * 8 | 0), x = k * 32 + 3 + (rnd() * 6 | 0) + r * 14, y = 14 + r * 36 + (rnd() * 7 | 0);
+      const body = paper[(k + r * 3) % paper.length], block = paper[(k + r * 3 + 2) % paper.length];
+      rect(x - 1, y - 1, w + 2, h + 2, bar); rect(x, y + 4, w, h - 4, body); rect(x, y, w, 4, bar);
+      dots.forEach((d, n) => put(x + 2 + n * 2, y + 1, d));
+      rect(x + 2, y + 6, (w * 0.45) | 0, (h - 9) >> 1, block);                         // the picture
+      for (let l = 0; l < 3; l++) rect(x + 3 + ((w * 0.45) | 0), y + 6 + l * 2, w - 6 - ((w * 0.45) | 0) - (l === 2 ? 3 : 0), 1, ink);   // lines of text
+      rect(x + 2, y + h - 3, w - 4, 1, ink);
+    }
+  } else if (theme === 'finance') {
+    const bg = hex('#07130f'), grid = hex('#123a2a'), up = hex('#2fd07a'), dn = hex('#f0525a'), gold = hex('#f6c443'), gold2 = hex('#c9962a');
+    for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) put(i, j, (i % 12 === 0 || j % 12 === 0) ? grid : bg);
+    for (let band = 0; band < 2; band++) {
+      const mid = band ? 66 : 30, prices = [];
+      let pr = 0;
+      for (let k = 0; k < MW / 6; k++) { pr += (rnd() - 0.46) * 7; pr *= 0.9; prices.push(pr); }
+      const first = prices[0], lastP = prices[prices.length - 1];
+      prices.forEach((v, k) => {
+        v -= (lastP - first) * k / (prices.length - 1);                                  // the walk closes on itself round the planet
+        const prev = k ? prices[k - 1] - (lastP - first) * (k - 1) / (prices.length - 1) : v - 2, c = v >= prev ? up : dn;
+        const a = Math.round(mid - Math.max(v, prev)), b = Math.round(mid - Math.min(v, prev)), x = k * 6 + 1;
+        for (let j = a - 2 - (rnd() * 3 | 0); j <= b + 2 + (rnd() * 3 | 0); j++) put(x + 1, j, c);   // the wick
+        rect(x, a, 4, Math.max(2, b - a + 1), c);
+        put(x + 2, Math.round(mid - v) + (band ? -9 : 9), gold); put(x + 5, Math.round(mid - v) + (band ? -9 : 9), gold);   // a gold average beside the candles
+      });
+    }
+    for (let j = 0; j < 7; j++) for (let i = 0; i < MW; i++) { put(i, j, (i + j) % 5 ? gold : gold2); put(i, MH - 1 - j, (i + j) % 5 ? gold2 : gold); }   // gold caps
+  } else {
+    const bg = hex('#03140b'), tones = ['#0f6b3a', '#27c06a', '#27c06a', '#7dffa0', '#d6fff0'].map(hex);
+    fill(bg);
+    for (let r = 0; r < MH / 8; r++) for (let k = 0; k < MW / 6; k++) {
+      if (rnd() < 0.12) continue;
+      const rows = G[rnd() < 0.5 ? '0' : '1'].split('/'), c = tones[(rnd() * tones.length) | 0];
+      for (let j = 0; j < 7; j++) for (let i = 0; i < 5; i++) if (rows[j][i] === '#') put(k * 6 + i, r * 8 + j, c);
+    }
+  }
+  return px;
+}
+
 /**
- * A pixel planet in `host`. o.size: the disc in true pixels (it is scaled up by CSS, pixelated).
+ * A pixel planet in `host`. o.theme: 'web', 'finance' or 'data' for another surface (default: the lands of the games).
+ * o.size: the disc in true pixels (it is scaled up by CSS, pixelated).
  * It turns by itself while `setActive(true)`; dragging spins it. Returns { el, setActive, dispose }.
  */
 export function createPlanet(host, o = {}) {
@@ -124,7 +178,7 @@ export function createPlanet(host, o = {}) {
   const cv = document.createElement('canvas');
   cv.width = cv.height = N; cv.className = 'px-planet__disc';
   host.appendChild(cv);
-  const g = cv.getContext('2d'), img = g.createImageData(N, N), map = makeMap(MW, MH, o.seed || 2226);
+  const g = cv.getContext('2d'), img = g.createImageData(N, N), map = o.theme ? themedMap(MW, MH, o.seed || 2226, o.theme) : makeMap(MW, MH, o.seed || 2226);
   // each pixel of the disc: its place on the unit sphere and how much light falls on it (four steps, dithered)
   const X = new Float32Array(N * N), Y = new Float32Array(N * N), Z = new Float32Array(N * N), L = new Float32Array(N * N), K = new Uint8Array(N * N);
   const light = [-0.5, 0.55, 0.67], ll = Math.hypot(...light);

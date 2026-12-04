@@ -1,10 +1,9 @@
 /*
  * Chapter 5 — Gallery of Creations.
  * The camera walks into the spiral library and the projects of data/work.js come toward it as
- * framed canvases: first the featured websites, one at a time, each with its real screenshot
- * (kept sharp: an interface is shown as it is, never repainted; one still being made, or only
- * announced, hangs as a plain canvas with its name); then a wall for each field with
- * every other project. A canvas opens its full case study (#projects/<id>); "Search all projects"
+ * four worlds, each a planet to spin: Website World (every site I have built, with its real screenshot),
+ * Pixel World (the games), Finance World and Data World; then a wall for energy storage and one for
+ * strategy. A canvas opens its full case study (#projects/<id>); "Search all projects"
  * opens the index with search and filters (#view/projects).
  *
  * Each canvas starts on a shelf down the tunnel, lifts off, turns to face the visitor, rests in the
@@ -23,39 +22,57 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
   const conOf = (id) => cons.find((c) => c.id === id) || {};
   const featured = SITE.work.filter((w) => w.featured);
   const members = (field) => SITE.work.filter((w) => w.constellation === field || (w.alsoIn || []).some((a) => a.constellation === field));
-  const WALLS = ['finance', 'analytics', 'storage', 'strategy'];
+  const WALLS = ['storage', 'strategy'];
 
   const head = h('div', { class: 'beat gal-head scrim' },
     h('p', { class: 'headline', 'aria-hidden': 'true', 'data-rise': true, text: 'Gallery of creations' }),
-    h('p', { class: 'lede', 'data-rise': true, text: SITE.work.length + ' projects in ' + cons.length + ' rooms: the websites I build, then finance, analytics, energy storage and strategy. Every canvas opens its case study.' }),
+    h('p', { class: 'lede', 'data-rise': true, text: SITE.work.length + ' projects. Four worlds to land on: the websites I build, my games, finance and data. Then energy storage and strategy.' }),
     h('div', { class: 'btn-set', 'data-rise': true }, h('a', { class: 'pill pill--gold', href: '#view/projects', text: 'Search all projects' })));
 
   const gallery = h('div', { class: 'gallery' });
   const stations = [];
-  featured.forEach((w, i) => {
-    const live = (w.links || [])[0];
-    const kind = [panels.FIELD_LABEL[w.constellation], STATUS[w.status] || '', w.when].filter(has).join(' · ');
-    const canvas = h('a', { class: 'frame__canvas' + (w.cover ? '' : ' frame__canvas--plain'), href: '#projects/' + w.id, 'aria-label': w.title + (w.status === 'coming-soon' ? ', coming soon: about the project' : ': open the case study') },
-      w.cover ? RJY.picture(w.cover, { sizes: '(max-width: 860px) 86vw, 52vw', alt: 'The homepage of ' + w.title, full: true })
-        : h('span', { class: 'frame__blank' }, h('b', { text: w.title }), h('small', { text: w.status === 'coming-soon' ? 'Coming soon' : 'Still in the making' })));
-    const el = h('article', { class: 'frame frame--feature' + (i % 2 ? ' is-flipped' : '') },
-      canvas,
+  const go = (href) => (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault(); RJY.route.go(href);
+  };
+  // A world: a planet to spin on one side, what lives on it on the other. Clicking the planet opens the
+  // project index already filtered to that world.
+  function world({ theme, cls, seed, kind, title, tag, href, cta, body, side, weight }) {
+    const globe = h('a', { class: 'px-planet px-planet--' + cls, href, 'aria-label': title + ': ' + cta });
+    const planet = createPlanet(globe, { size: 104, theme, seed });
+    const el = h('article', { class: 'frame frame--feature frame--planet frame--world frame--' + cls + (side > 0 ? ' is-flipped' : '') },
+      globe,
       h('div', { class: 'frame__text' },
         h('p', { class: 'frame__kind', text: kind }),
-        h('h3', { class: 'frame__title', text: w.title }),
-        has(w.tagline) ? h('p', { class: 'frame__tag', text: w.tagline }) : null,
-        h('div', { class: 'btn-set' },
-          h('a', { class: 'pill pill--gold', href: '#projects/' + w.id, text: w.status === 'coming-soon' ? 'About the project' : 'Read the case study' }),
-          live ? h('a', { class: 'pill', href: live.url, target: '_blank', rel: 'noopener', text: live.label }) : null)));
-    // a canvas with nothing to look at yet holds the floor for less of the walk
-    stations.push({ el, weight: w.cover ? 1 : 0.7, side: i % 2 ? -1 : 1, feature: true });
+        h('h3', { class: 'frame__title', text: title }),
+        h('p', { class: 'frame__tag', text: tag }),
+        body,
+        h('div', { class: 'btn-set' }, h('a', { class: 'pill pill--gold', href, text: cta }))));
+    globe.addEventListener('click', go(href));
+    stations.push({ el, weight: weight || 1, side, planet });
+  }
+  const chips = (list) => h('ul', { class: 'world__list', role: 'list' }, list.map((w) => h('li', null,
+    h('a', { class: 'wchip', href: '#projects/' + w.id },
+      h('b', { text: w.short || w.title }),
+      h('small', { text: w.status === 'in-progress' ? 'In progress' : (w.when || '') })))));
+
+  // 1. Website World: every site I have built, as one planet of browser windows
+  world({
+    theme: 'web', cls: 'web', seed: 31, side: -1, weight: 1.35,
+    kind: 'Digital Creations · ' + featured.length + ' websites', title: 'Website World',
+    tag: 'Every website I have designed and built, on one planet. Drag it to spin it; pick a site to open its case study.',
+    href: '#view/projects.digital', cta: 'Explore Website World',
+    body: h('ul', { class: 'world__sites', role: 'list' }, featured.map((w) => h('li', null,
+      h('a', { class: 'wsite', href: '#projects/' + w.id, 'aria-label': w.title + (w.status === 'coming-soon' ? ', coming soon' : ': open the case study') },
+        w.cover ? RJY.picture(w.cover, { sizes: '(max-width: 860px) 28vw, 11vw', alt: '' }) : h('span', { class: 'wsite__blank', text: STATUS[w.status] || 'Soon' }),
+        h('b', { text: w.short || w.title })))))
   });
-  // At the end of Digital Creations: the pixel world. A small planet with a land for each game I have made;
-  // it turns by itself, can be spun by dragging, and a click on it (or the button) opens the games page.
-  let planet = null;
+
+  // 2. Pixel World: a land for each game; it turns by itself, can be spun by dragging, and a click on it
+  // (or the button) opens the games page.
   {
     const globe = h('a', { class: 'px-planet', href: 'games.html', 'aria-label': 'Pixel World: open the page of my games' });
-    planet = createPlanet(globe, { size: 104 });
+    const planet = createPlanet(globe, { size: 104 });
     const title = h('h3', { class: 'px-title' }, h('span', { class: 'visually-hidden', text: 'Pixel World' }));
     title.appendChild(pixelText('Pixel World', { shadow: true }));
     const el = h('article', { class: 'frame frame--feature frame--planet' },
@@ -66,7 +83,7 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
         h('p', { class: 'frame__tag', text: 'The games I have made, as four lands of one small planet. Drag it to spin it; click or tap it to land.' }),
         h('ul', { class: 'px-lands', role: 'list' }, BIOMES.map((b) => h('li', { style: '--land:' + b.land[0], text: b.name }))),
         h('div', { class: 'btn-set' }, h('a', { class: 'pill pill--gold', href: 'games.html', text: 'Enter the pixel world' }))));
-    stations.push({ el, weight: 1, side: -1, planet: true });
+    stations.push({ el, weight: 1, side: 1, planet });
     // Landing: the planet grows toward the visitor while big pixels close in on it, then the games page opens
     // the same way (pixel-wipe.js). A drag is not a click; a click with a modifier key opens a tab as usual.
     const land = (e) => {
@@ -80,6 +97,21 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
     globe.addEventListener('click', land);
     el.querySelector('.btn-set a').addEventListener('click', land);
   }
+
+  // 3. Finance World and 4. Data World
+  world({
+    theme: 'finance', cls: 'finance', seed: 77, side: -1, weight: 1.1,
+    kind: 'Finance · ' + members('finance').length + ' projects', title: 'Finance World',
+    tag: conOf('finance').note + ': company models, forecasts and forensic accounting, with the AI valuation tools of Sunflower Intelligence.',
+    href: '#view/projects.finance', cta: 'Explore Finance World', body: chips(members('finance'))
+  });
+  world({
+    theme: 'data', cls: 'data', seed: 101, side: 1, weight: 1.1,
+    kind: 'Analytics & AI · ' + members('analytics').length + ' projects', title: 'Data World',
+    tag: conOf('analytics').note + ': a planet of zeros and ones.',
+    href: '#view/projects.analytics', cta: 'Explore Data World', body: chips(members('analytics'))
+  });
+
   WALLS.forEach((field, i) => {
     const c = conOf(field), list = members(field);
     const el = h('section', { class: 'frame frame--wall', style: '--hue:' + (HUE[c.hue] || HUE.gold) },
@@ -88,7 +120,7 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
         h('a', { class: 'canvas', href: '#projects/' + w.id, style: '--tilt:' + (((k * 37 + i * 11) % 7) - 3) * 0.5 + 'deg' },
           h('b', { text: w.short || w.title }), h('span', { text: w.title }),
           h('small', { text: [w.when, w.org].filter(has).join(' · ') }))))));
-    stations.push({ el, weight: 0.72, side: i % 2 ? 1 : -1 });
+    stations.push({ el, weight: 0.8, side: i % 2 ? 1 : -1 });
   });
   stations.forEach((s) => gallery.appendChild(s.el));
   const rail = h('div', { class: 'beat gal-rail' }, gallery);
@@ -96,7 +128,7 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
   ui.append(head, rail, tools);
 
   // the stations share the stretch between A and B (screens into the chapter) in proportion to their weight
-  const A = 1.12, B = 6.26, total = stations.reduce((n, s) => n + s.weight, 0);
+  const A = 1.12, B = 4.26, total = stations.reduce((n, s) => n + s.weight, 0);
   let acc = 0;
   stations.forEach((s) => { s.w = (B - A) * s.weight / total; s.c = at(A + acc + s.w / 2); acc += s.w; s.shown = false; });
   // the brush writes each featured canvas's title and line once the canvas has come to rest in the centre
@@ -109,7 +141,7 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
 
   // a canvas comes forward a little before its case study opens
   gallery.addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest('.frame__canvas, .canvas');
+    const a = e.target.closest && e.target.closest('.frame__canvas, .canvas, .wchip, .wsite');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || calm) return;
     e.preventDefault(); e.stopPropagation();
     a.classList.add('is-opening');
@@ -131,7 +163,7 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
       const s = stations[i];
       const u = (t - s.c) / s.w;                 // −0.5 … 0.5 while this station holds the floor
       const far = u < -0.86 || u > 0.68;
-      if (far) { if (s.shown) { s.el.style.visibility = 'hidden'; s.shown = false; if (s.planet && planet) { planet.setActive(false); s.front = false; s.el.classList.remove('is-front'); } } continue; }
+      if (far) { if (s.shown) { s.el.style.visibility = 'hidden'; s.shown = false; if (s.planet) { s.planet.setActive(false); s.front = false; s.el.classList.remove('is-front'); } } continue; }
       if (!s.shown) { s.el.style.visibility = 'visible'; s.shown = true; }
       const hold = 0.3;
       const k = u < -hold ? (u + hold) : u > hold ? (u - hold) : 0;
@@ -164,12 +196,12 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
       st.setProperty('--glint', Math.min(1, Math.abs(ry) / 26).toFixed(3));
       st.setProperty('--sheen', (50 + ry * 1.9).toFixed(1) + '%');
       const front = Math.abs(u) < 0.5 && o > 0.6;
-      if (front !== s.front) { s.front = front; s.el.classList.toggle('is-front', front); if (s.planet && planet) planet.setActive(front); }
+      if (front !== s.front) { s.front = front; s.el.classList.toggle('is-front', front); if (s.planet) s.planet.setActive(front); }
     }
   }
 
   beat(head, 0.6, 1.3);
-  beat(rail, 1.0, 6.42, { y: 0 });
-  beat(tools, 1.35, 6.4, { y: 10 });
+  beat(rail, 1.0, 4.42, { y: 0 });
+  beat(tools, 1.35, 4.4, { y: 10 });
   return { update };
 }
