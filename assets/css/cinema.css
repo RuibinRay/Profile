@@ -420,6 +420,10 @@ body.cine ::selection { background: rgba(246, 196, 67, .4); }
 .wchip:hover, .wchip:focus-visible, .wchip.is-opening { transform: translateY(-2px); border-color: var(--gold); background: rgba(246, 196, 67, .16); }
 .frame--data .wchip { border-color: rgba(125, 255, 160, .4); }
 .frame--finance .wchip { border-color: rgba(246, 196, 67, .42); }
+.px-planet--earth { filter: drop-shadow(0 0 26px rgba(120, 190, 255, .45)); }
+.frame--earth .wchip { border-color: rgba(223, 243, 255, .45); }
+.wchip--flag { display: grid; grid-template-columns: 20px 1fr; column-gap: 8px; align-items: center; }
+.wchip--flag img { grid-row: span 2; width: 20px; height: 15px; object-fit: cover; border-radius: 3px; }
 .world__sites { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .wsite { display: block; color: var(--cream); text-decoration: none; transition: transform .25s var(--ease-out); }
 .wsite picture, .wsite img, .wsite__blank { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid rgba(246, 236, 212, .45); background: rgba(5, 10, 46, .7); }

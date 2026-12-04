@@ -21,7 +21,6 @@ import { createBrush } from './brush.js';
 import * as home from './chapters/home.js';
 import * as about from './chapters/about.js';
 import * as experience from './chapters/experience.js';
-import * as world from './chapters/world.js';
 import * as projects from './chapters/projects.js';
 import * as energy from './chapters/energy.js';
 import * as skills from './chapters/skills.js';
@@ -30,7 +29,7 @@ import * as contact from './chapters/contact.js';
 const RJY = window.RJY, SITE = window.SITE, h = RJY.h;
 const root = document.documentElement;
 const params = new URLSearchParams(location.search);
-const BUILDERS = { home, about, experience, world, projects, energy, skills, contact };
+const BUILDERS = { home, about, experience, projects, energy, skills, contact };
 
 RJY.cinema = { view: null };
 // content drawn by the shared components fades in as it enters the page on the plain portfolio; here it is simply shown
@@ -210,7 +209,7 @@ engine.onFrame((t, s, dt) => {
 // the film opens on that moment instead of the start of the chapter. (A page the browser keeps whole in its
 // back-forward cache comes back as it was anyway.)
 const RETURN = 'rjy.film.return';
-const OUTSIDE = /\/(websites|finance|data|games)\.html$|\/city\/(index\.html)?$/;
+const OUTSIDE = /\/(websites|finance|data|explored|games)\.html$|\/city\/(index\.html)?$/;
 function remember() {
   if (!engine) return;
   try { sessionStorage.setItem(RETURN, JSON.stringify({ t: engine.t, hash: location.hash, at: Date.now() })); } catch (e) {}
@@ -239,7 +238,7 @@ function startTime() {
   const back = returnTime();
   if (back != null) return back;
   const r = RJY.route.parse(location.hash);
-  const id = r ? ({ projects: 'projects', world: 'world', experience: 'experience', skills: 'skills', memories: 'world' }[r.section] || null) : location.hash.slice(1);
+  const id = r ? ({ projects: 'projects', world: 'projects', experience: 'experience', skills: 'skills', memories: 'projects' }[r.section] || null) : location.hash.slice(1);
   const c = CHAPTERS.find((x) => x.id === id);
   return c && c.id !== 'home' ? c.start + c.land : 0;
 }

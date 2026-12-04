@@ -172,6 +172,7 @@ list.forEach((w, i) => { const a = caseStudy(w, i); a.querySelector('.wcase__tit
 const others = document.getElementById('world-others');
 Object.keys(WORLDS).filter((k) => k !== KEY).forEach((k) => others.appendChild(h('li', null, h('a', { class: 'wother wother--' + k, href: WORLDS[k].page }, h('b', { text: WORLDS[k].name }), h('span', { text: WORLDS[k].kicker })))));
 others.appendChild(h('li', null, h('a', { class: 'wother wother--pixel', href: 'games.html' }, h('b', { text: 'Pixel World' }), h('span', { text: 'The games' }))));
+others.appendChild(h('li', null, h('a', { class: 'wother wother--earth', href: 'explored.html' }, h('b', { text: 'The World I’ve Explored' }), h('span', { text: 'Travel and photographs' }))));
 
 /* ---------- jumps inside the page: no history entries ---------- */
 function jump(id, instant) {

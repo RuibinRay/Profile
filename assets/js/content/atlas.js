@@ -58,7 +58,9 @@
     RJY.route.on('world', function (code) {
       // from elsewhere on the page, travel to the map first; from the map or the albums, stay put
       var fr = (root.querySelector('.map-frame') || root).getBoundingClientRect();
-      if (!RJY.cinema && (fr.bottom < 80 || fr.top > window.innerHeight - 80)) RJY.scrollTo(document.getElementById('world'), { offset: 40 });
+      // (a page can ask to stay put: explored.html opens a country over its opening, where it was chosen)
+      var to = document.getElementById('world');
+      if (!RJY.cinema && !RJY.atlasStays && to && (fr.bottom < 80 || fr.top > window.innerHeight - 80)) RJY.scrollTo(to, { offset: 40 });
       if (ready) openCountry(code.toUpperCase(), true); else { pendingOpen = code.toUpperCase(); start(); }
     });
     if ('IntersectionObserver' in window) {

@@ -570,37 +570,6 @@ SITE.work = [
 
   // ── Finance ────────────────────────────────────────────────────────────────────────────────
   {
-    id: 'ma-model', short: 'Adobe × Shutterstock M&A', constellation: 'finance', star: [0.28, 0.38], magnitude: 0.9,
-    title: 'M&A model: an Adobe × Shutterstock scenario',
-    when: 'Spring 2026', org: 'Hult International Business School · Mergers & Acquisitions',
-    context: 'The final project of the Mergers & Acquisitions course: a full merger model for a hypothetical acquisition of Shutterstock by Adobe. The deal is a class scenario: Adobe has not bid for Shutterstock.',
-    objective: 'Price the deal, decide how to pay for it, and test whether it would add to or dilute Adobe’s earnings per share.',
-    role: 'Built the merger model in Excel, from the deal assumptions to the combined statements.',
-    approach: [
-      'Offer: Shutterstock’s $32.00 share price plus a 30% premium, $41.60 a share, for an equity value of about $1.51 billion and an enterprise value of about $1.61 billion',
-      'Payment: 80% cash and 20% Adobe stock (about 0.74 million new shares at $410), funded with cash on hand, about $604 million of new seven-year senior debt and the stock',
-      'Valuation: a standalone DCF of Shutterstock, a DCF of the combined company with a WACC by terminal-growth sensitivity grid, and trading comparables',
-      'Purchase price allocation: goodwill and newly recognised intangible assets amortised over ten years',
-      'Combined income statement, balance sheet and debt schedule for FY2026–FY2030, with accretion and dilution of EPS and cash EPS year by year'
-    ],
-    tools: ['Excel'],
-    insights: [],
-    results: [
-      'A working merger model: sources and uses, purchase price allocation, standalone and combined DCFs, comparables, combined statements and an accretion/dilution analysis'
-    ],
-    background: [
-      { text: 'In January 2025 Shutterstock agreed to merge with Getty Images, a deal valued at about $3.7 billion that would have given Getty shareholders about 54.7% of the combined company.',
-        sources: [{ label: 'PetaPixel', url: 'https://petapixel.com/2025/01/07/getty-images-and-shutterstock-announce-merger-in-3-7-billion-deal' }] },
-      { text: 'That deal did not close. The UK Competition and Markets Authority said in May 2026 that it could go ahead only if Shutterstock’s whole editorial business were sold; Getty’s board chose not to, and Getty terminated the merger agreement on 7 July 2026.',
-        sources: [{ label: 'Getty Images 10-Q, Q2 2026 (SEC)', url: 'https://www.sec.gov/Archives/edgar/data/0001898496/000162828026055246/gety-20260630.htm' }] }
-    ],
-    documents: [
-      { title: 'The M&A model', kind: 'Model', note: 'Excel workbook — I can send it on request' }
-    ],
-    images: [], links: [],
-    related: ['s:finance', 'w:nvidia-model']
-  },
-  {
     id: 'nvidia-model', short: 'NVIDIA forecast model', constellation: 'finance', star: [0.56, 0.16], magnitude: 0.85,
     title: 'NVIDIA: a ten-year three-statement forecast',
     when: 'Nov 2026', org: 'Hult International Business School · Corporate Finance',
@@ -623,7 +592,7 @@ SITE.work = [
       { title: 'The NVIDIA model', kind: 'Model', note: 'Excel workbook — I can send it on request' }
     ],
     images: [], links: [],
-    related: ['s:finance', 'w:ma-model', 'w:sunflower-intelligence']
+    related: ['s:finance', 'w:sunflower-intelligence']
   },
 
   {
@@ -658,7 +627,7 @@ SITE.work = [
         preview: 'assets/docs/meta/model-preview.html', note: '16 sheets with live formulas: forecast, scenarios, checks and the statistical sales models' }
     ],
     images: [], links: [],
-    related: ['s:finance', 'w:nvidia-model', 'w:ma-model']
+    related: ['s:finance', 'w:nvidia-model']
   },
   // ── Analytics & AI ─────────────────────────────────────────────────────────────────────────
   {

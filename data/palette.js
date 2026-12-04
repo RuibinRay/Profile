@@ -10,9 +10,9 @@ window.SITE = window.SITE || {};
 SITE.palette = [
   {
     id: 'finance', name: 'Finance & financial analysis', pigment: 'gold',
-    text: 'Valuation, accounting and cost analysis — from an M&A model to a lifecycle cost comparison for energy storage.',
+    text: 'Valuation, accounting and cost analysis — from company forecast models to a lifecycle cost comparison for energy storage.',
     tools: ['Excel'],
-    seenIn: ['w:ma-model', 'w:nvidia-model', 'w:lifecycle', 'j:upenn', 'j:koch']
+    seenIn: ['w:nvidia-model', 'w:meta-forecast', 'w:lifecycle', 'j:upenn', 'j:koch']
   },
   {
     id: 'strategy', name: 'Business strategy', pigment: 'cobalt',

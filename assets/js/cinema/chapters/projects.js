@@ -1,9 +1,9 @@
 /*
  * Chapter 5 — Gallery of Creations.
  * The camera walks into the spiral library and the projects of data/work.js come toward it as
- * four worlds, each a planet to spin: Website World (every site I have built, with its real screenshot),
- * Pixel World (the games), Finance World and Data World; then a wall for energy storage and one for
- * strategy. A canvas opens its full case study (#projects/<id>); "Search all projects"
+ * five worlds, each a planet to spin: Finance World, Data World, Website World (every site I have built,
+ * with its real screenshot), Pixel World (the games) and the world I've explored (the countries of
+ * data/travel.js); then a wall for energy storage and one for strategy. A canvas opens its full case study (#projects/<id>); "Search all projects"
  * opens the index with search and filters (#view/projects).
  *
  * Each canvas starts on a shelf down the tunnel, lifts off, turns to face the visitor, rests in the
@@ -26,7 +26,7 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
 
   const head = h('div', { class: 'beat gal-head scrim' },
     h('p', { class: 'headline', 'aria-hidden': 'true', 'data-rise': true, text: 'Gallery of creations' }),
-    h('p', { class: 'lede', 'data-rise': true, text: SITE.work.length + ' projects. Four worlds to land on: the websites I build, my games, finance and data. Then energy storage and strategy.' }),
+    h('p', { class: 'lede', 'data-rise': true, text: SITE.work.length + ' projects. Five worlds to land on: finance, data, the websites I build, my games and the world I’ve explored. Then energy storage and strategy.' }),
     h('div', { class: 'btn-set', 'data-rise': true }, h('a', { class: 'pill pill--gold', href: '#view/projects', text: 'Search all projects' })));
 
   const gallery = h('div', { class: 'gallery' });
@@ -72,7 +72,21 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
       h('b', { text: w.short || w.title }),
       h('small', { text: w.status === 'in-progress' ? 'In progress' : (w.when || '') })))));
 
-  // 1. Website World: every site I have built, as one planet of browser windows
+  // 1. Finance World and 2. Data World
+  world({
+    theme: 'finance', cls: 'finance', seed: 77, side: -1, weight: 1.1,
+    kind: 'Finance · ' + members('finance').length + ' projects', title: 'Finance World',
+    tag: conOf('finance').note + ': company models, forecasts and forensic accounting, with the AI valuation tools of Sunflower Intelligence.',
+    href: 'finance.html', cta: 'Explore Finance World', body: chips(members('finance'), 'finance.html')
+  });
+  world({
+    theme: 'data', cls: 'data', seed: 101, side: 1, weight: 1.1,
+    kind: 'Analytics & AI · ' + members('analytics').length + ' projects', title: 'Data World',
+    tag: conOf('analytics').note + ': a planet of zeros and ones.',
+    href: 'data.html', cta: 'Explore Data World', body: chips(members('analytics'), 'data.html')
+  });
+
+  // 3. Website World: every site I have built, as one planet of browser windows
   world({
     theme: 'web', cls: 'web', seed: 31, side: -1, weight: 1.35,
     kind: 'Digital Creations · ' + featured.length + ' websites', title: 'Website World',
@@ -84,7 +98,7 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
         h('b', { text: w.short || w.title })))))
   });
 
-  // 2. Pixel World: a land for each game; it turns by itself, can be spun by dragging, and a click on it
+  // 4. Pixel World: a land for each game; it turns by itself, can be spun by dragging, and a click on it
   // (or the button) opens the games page.
   {
     const globe = h('a', { class: 'px-planet', href: 'games.html', 'aria-label': 'Pixel World: open the page of my games' });
@@ -114,19 +128,23 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
     el.querySelector('.btn-set a').addEventListener('click', land);
   }
 
-  // 3. Finance World and 4. Data World
-  world({
-    theme: 'finance', cls: 'finance', seed: 77, side: -1, weight: 1.1,
-    kind: 'Finance · ' + members('finance').length + ' projects', title: 'Finance World',
-    tag: conOf('finance').note + ': company models, forecasts and forensic accounting, with the AI valuation tools of Sunflower Intelligence.',
-    href: 'finance.html', cta: 'Explore Finance World', body: chips(members('finance'), 'finance.html')
-  });
-  world({
-    theme: 'data', cls: 'data', seed: 101, side: 1, weight: 1.1,
-    kind: 'Analytics & AI · ' + members('analytics').length + ' projects', title: 'Data World',
-    tag: conOf('analytics').note + ': a planet of zeros and ones.',
-    href: 'data.html', cta: 'Explore Data World', body: chips(members('analytics'), 'data.html')
-  });
+  // 5. The world I've explored: the real Earth, the countries I know in gold. Its page (explored.html) keeps
+  //    the painting and the look that chapter had in the film: the yak rider by the lake, the atlas, the albums.
+  {
+    const known = (SITE.travel && SITE.travel.countries || []).filter((c) => ({ home: 1, visited: 1, current: 1 })[c.status]);
+    const nPlaces = known.reduce((n, c) => n + (c.places || []).length, 0);
+    world({
+      theme: 'earth', cls: 'earth', seed: 5, side: -1, weight: 1.1,
+      kind: 'Travel · ' + known.length + ' countries, ' + nPlaces + ' places', title: 'The World I’ve Explored',
+      tag: 'The real Earth, with the countries I know in gold. Land on it for the atlas and the photographs, or pick a country.',
+      href: 'explored.html', cta: 'Explore the world',
+      body: h('ul', { class: 'world__list', role: 'list' }, known.map((c) => h('li', null,
+        h('a', { class: 'wchip wchip--flag', href: 'explored.html#world/' + c.code },
+          h('img', { src: RJY.flagSrc(c.code), alt: '', width: 20, height: 15, loading: 'lazy' }),
+          h('b', { text: RJY.countryName(c.code) }),
+          h('small', { text: (c.places || []).length + ((c.places || []).length === 1 ? ' place' : ' places') }))))) 
+    });
+  }
 
   WALLS.forEach((field, i) => {
     const c = conOf(field), list = members(field);
@@ -136,7 +154,7 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
         h('a', { class: 'canvas', href: '#projects/' + w.id, style: '--tilt:' + (((k * 37 + i * 11) % 7) - 3) * 0.5 + 'deg' },
           h('b', { text: w.short || w.title }), h('span', { text: w.title }),
           h('small', { text: [w.when, w.org].filter(has).join(' · ') }))))));
-    stations.push({ el, weight: 0.8, side: i % 2 ? 1 : -1 });
+    stations.push({ el, weight: 0.8, side: i % 2 ? -1 : 1 });
   });
   stations.forEach((s) => gallery.appendChild(s.el));
   const rail = h('div', { class: 'beat gal-rail' }, gallery);

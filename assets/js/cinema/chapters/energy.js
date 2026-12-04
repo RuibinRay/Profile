@@ -13,7 +13,6 @@ import { span, ease } from '../view.js';
 const STOPS = [
   { id: 'nvidia-model', x: 150, y: 250, group: 0 },
   { id: 'meta-forecast', x: 318, y: 214, group: 0 },
-  { id: 'ma-model', x: 468, y: 258, group: 0 },
   { id: 'northgate', x: 640, y: 178, group: 1 },
   { id: 'sudbury', x: 842, y: 232, group: 1 },
   { id: 'sunflower-intelligence', x: 1010, y: 196, group: 2 }
@@ -76,7 +75,7 @@ export function build({ ui, SITE, RJY, h, beat, at, stage }) {
   const cards = [
     h('div', { class: 'beat en-card glass' },
       h('h3', { class: 'subhead', 'data-rise': true, text: 'Finance: valuing companies' }),
-      h('ul', { class: 'en-list', 'data-rise': true }, row('nvidia-model', 2), row('meta-forecast', 1), row('ma-model', 1)),
+      h('ul', { class: 'en-list', 'data-rise': true }, row('nvidia-model', 2), row('meta-forecast', 2)),
       h('div', { class: 'btn-set', 'data-rise': true }, h('a', { class: 'pill', href: '#view/projects.finance', text: 'All finance projects' }))),
     h('div', { class: 'beat en-card en-card--left glass' },
       h('h3', { class: 'subhead', 'data-rise': true, text: 'Analytics: decisions from data' }),

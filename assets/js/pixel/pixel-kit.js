@@ -8,6 +8,7 @@
  *
  * Nothing here is downloaded: the font is the table below and the planet is generated from a seed.
  */
+import { EARTH } from './earth-map.js';
 
 /* ------------------------------------------------------------------ the font: 5 wide, 7 tall */
 const G = {
@@ -156,6 +157,23 @@ function themedMap(MW, MH, seed, theme) {
       });
     }
     for (let j = 0; j < 7; j++) for (let i = 0; i < MW; i++) { put(i, j, (i + j) % 5 ? gold : gold2); put(i, MH - 1 - j, (i + j) % 5 ? gold2 : gold); }   // gold caps
+  } else if (theme === 'earth') {
+    // the real Earth (earth-map.js): blue sea, green and ochre land, the countries I know in gold, ice at the poles
+    const rows = EARTH.split('/'), sea = ['#173a8f', '#1d48a6'].map(hex), shore = hex('#3f6fd0'), ice = hex('#eef4ff');
+    const land = ['#3f8f4a', '#5aa651', '#8aa24c', '#b59a5a'].map(hex), gold = ['#f6c443', '#ffd86b', '#e9a43b'].map(hex);
+    const kind = new Uint8Array(MW * MH);
+    rows.forEach((r, j) => { let i = 0; r.replace(/([slv])(\d+)/g, (m, c, n) => { for (let k = 0; k < +n; k++) kind[j * MW + i++] = c === 's' ? 0 : c === 'l' ? 1 : 2; return m; }); });
+    for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) {
+      const k = kind[j * MW + i], lat = Math.abs(j + 0.5 - MH / 2) / (MH / 2);
+      let c;
+      if (k === 2) c = gold[rnd() < 0.18 ? 1 : rnd() < 0.1 ? 2 : 0];
+      else if (k === 1) c = lat > 0.82 ? ice : land[(lat < 0.3 && rnd() < 0.35 ? 3 : 0) + (((i >> 2) + (j >> 2)) % 3 === 0 ? 1 : 0) + (rnd() < 0.08 ? 2 : 0)] || land[0];
+      else {
+        const near = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const jj = j + b; return jj >= 0 && jj < MH && kind[jj * MW + ((i + a + MW) % MW)]; });
+        c = lat > 0.9 ? ice : near ? shore : sea[((i >> 3) + (j >> 3)) % 2];
+      }
+      put(i, j, c);
+    }
   } else {
     const bg = hex('#03140b'), tones = ['#0f6b3a', '#27c06a', '#27c06a', '#7dffa0', '#d6fff0'].map(hex);
     fill(bg);
@@ -169,7 +187,7 @@ function themedMap(MW, MH, seed, theme) {
 }
 
 /**
- * A pixel planet in `host`. o.theme: 'web', 'finance' or 'data' for another surface (default: the lands of the games).
+ * A pixel planet in `host`. o.theme: 'web', 'finance', 'data' or 'earth' for another surface (default: the lands of the games).
  * o.size: the disc in true pixels (it is scaled up by CSS, pixelated).
  * It turns by itself while `setActive(true)`; dragging spins it. Returns { el, setActive, dispose }.
  */

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The World I’ve Explored · Ruibin Jin Yao</title>
+  <meta name="description" content="The countries Ruibin (Ray) Jin Yao knows: Costa Rica, China, the United States, Canada and South Korea, on an interactive atlas with the places and photographs of each.">
+  <meta name="author" content="Ruibin Jin Yao">
+  <meta name="theme-color" content="#050a2e">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://ruibinjin.com/explored.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The World I’ve Explored · Ruibin Jin Yao">
+  <meta property="og:description" content="An atlas of the countries I know, with their places and photographs.">
+  <meta property="og:url" content="https://ruibinjin.com/explored.html">
+  <meta property="og:image" content="https://ruibinjin.com/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/paintings/yak-1280.webp" as="image">
+  <link rel="stylesheet" href="assets/css/content.css?v=20261204b">
+  <link rel="stylesheet" href="assets/css/cinema.css?v=20261204b">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=20261116b">
+  <link rel="stylesheet" href="assets/css/explored.css?v=20261204b">
+  <script>document.documentElement.className = 'js is-still';</script>
+  <script>try { if (sessionStorage.getItem('px-wipe')) document.documentElement.classList.add('is-arriving'); } catch (e) {}</script>
+</head>
+<body class="plain explored">
+  <a class="skip" href="#explored-hero">Skip to content</a>
+
+  <!-- the painting of the film's chapter, still, behind the whole page: the yak rider by the lake -->
+  <div class="stage" aria-hidden="true">
+    <img class="stage__still plain-backdrop is-on" alt="" decoding="async" fetchpriority="high"
+         src="assets/paintings/yak-1280.webp" srcset="assets/paintings/yak-640.webp 640w, assets/paintings/yak-1280.webp 1280w, assets/paintings/yak-2560.webp 2560w" sizes="100vw">
+  </div>
+
+  <header class="ehud">
+    <a class="ehud__back pill" href="index.html#projects" data-back><span aria-hidden="true">&lsaquo;</span> Gallery</a>
+    <p class="ehud__now" aria-live="polite">The World I’ve Explored</p>
+    <nav class="ehud__worlds" aria-label="Worlds">
+      <a href="finance.html">Finance</a>
+      <a href="data.html">Data</a>
+      <a href="websites.html">Websites</a>
+      <a href="games.html">Pixel</a>
+      <a href="explored.html" aria-current="page">Explored</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="sec sec--first explored-hero" id="explored-hero" aria-labelledby="explored-title">
+      <div class="sec__inner explored-hero__inner">
+        <div class="explored-hero__text scrim">
+          <p class="sec__kicker">Gallery of Creations · a world to land on</p>
+          <h1 class="headline" id="explored-title">The world I’ve explored</h1>
+          <p class="lede" data-fill="lede"></p>
+          <p class="btn-set"><a class="pill pill--gold" href="#world">Open the atlas</a> <a class="pill" href="#memories-sec">The photographs</a></p>
+        </div>
+        <ul class="explored-list" data-fill="countries" aria-label="Countries I know"></ul>
+      </div>
+    </section>
+
+    <section id="world" class="sec sec--world" aria-labelledby="atlas-title">
+      <div class="sec__inner">
+        <header class="sec__head reveal">
+          <h2 class="sec__title" id="atlas-title">A world still waiting to be discovered</h2>
+          <p class="sec__lede">Countries I know light up. Select one to open its chapter and photos; the dark ones are still ahead of me.</p>
+        </header>
+        <div class="atlas reveal" data-render="atlas">
+          <div class="map"><div class="map__loading">Drawing the map…</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="memories-sec" class="sec sec--world" aria-label="Photographs">
+      <div class="sec__inner">
+        <div class="albums reveal" id="memories" data-render="albums" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="eend sec">
+    <div class="sec__inner">
+      <h2 class="eend__title">Other worlds</h2>
+      <ul class="eend__worlds" role="list">
+        <li><a href="finance.html"><b>Finance World</b><span>Models, forecasts and valuation</span></a></li>
+        <li><a href="data.html"><b>Data World</b><span>Analytics, machine learning and AI</span></a></li>
+        <li><a href="websites.html"><b>Website World</b><span>Every site I have built</span></a></li>
+        <li><a href="games.html"><b>Pixel World</b><span>The games</span></a></li>
+      </ul>
+      <p class="btn-set">
+        <a class="pill pill--gold" href="index.html#projects" data-back>Back to the gallery</a>
+        <a class="pill" href="portfolio.html#world">Plain portfolio</a>
+        <a class="pill" href="#explored-hero">To the top</a>
+      </p>
+      <p class="eend__small">Painting: the yak rider by the lake, from the film. Country borders: Natural Earth (public domain).</p>
+    </div>
+  </footer>
+
+  <!-- a country's chapter opens over the page, as in the film; photos open in the lightbox -->
+  <div class="sheet" id="sheet" inert>
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+      <button class="sheet__close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div class="sheet__body"></div>
+    </div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo"></div>
+
+  <script defer src="data/site.js?v=20261203a"></script>
+  <script defer src="data/journey.js?v=20261116b"></script>
+  <script defer src="data/work.js?v=20261204b"></script>
+  <script defer src="data/travel.js?v=20261116b"></script>
+  <script defer src="data/gallery.js?v=20261116b"></script>
+  <script defer src="assets/js/content/ui.js?v=20261204a"></script>
+  <script defer src="assets/js/content/places.js?v=20261116b"></script>
+  <script defer src="assets/js/content/sections.js?v=20261116b"></script>
+  <script defer src="assets/js/content/journey.js?v=20261116b"></script>
+  <script defer src="assets/js/content/work.js?v=20261204a"></script>
+  <script defer src="assets/js/content/viewer.js?v=20261204a"></script>
+  <script defer src="assets/js/content/atlas.js?v=20261204b"></script>
+  <script type="module" src="assets/js/worlds/explored.js?v=20261204b"></script>
+</body>
+</html>
