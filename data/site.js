@@ -123,6 +123,12 @@ SITE.about = {
     { label: 'Global outlook', value: 'Open to international connections, collaborations, and opportunities.' }
   ],
   photo: { src: '', alt: '' },                  // e.g. { src: 'assets/img/ray.jpg', alt: 'Ray in Boston' }
+  // What I make, in ranked order (the blossom painting, beside the degree). href: where each one leads.
+  makes: [
+    { title: 'AI creations', note: 'Finance and analytics tools built with AI', href: '#projects/sunflower-intelligence' },
+    { title: 'Website design', note: 'Every site in Website World', href: '#view/projects.digital' },
+    { title: 'Videogame design', note: 'The games of Pixel World', href: 'games.html' }
+  ],
   offTheClock: ['Basketball', 'Video games', 'Music production', 'Songwriting', 'Cooking', 'Movies']
 };
 

@@ -48,6 +48,9 @@ export function build({ ui, SITE, RJY, h, beat }) {
   const school = h('div', { class: 'beat about-school scrim' },
     (SITE.education || []).map((e) => h('p', { class: 'school', 'data-rise': true },
       h('b', { text: e.degree }), h('span', { text: [e.school + ', ' + e.place, e.when].concat(e.notes || []).join(' · ') }))),
+    // what I make, in order: AI creations first, then websites, then games
+    h('ol', { class: 'makes', 'aria-label': 'What I make, ranked', 'data-rise': true }, (a.makes || []).map((m, i) =>
+      h('li', null, h('a', { href: m.href }, h('i', { 'aria-hidden': 'true', text: String(i + 1) }), h('b', { text: m.title }), h('span', { text: m.note }))))),
     h('ul', { class: 'dabs', 'aria-label': 'What drives me', 'data-rise': true }, (third.list || []).map((it) =>
       h('li', { style: '--dc:' + pig(it.pigment), title: it.text, text: it.title }))),
     h('ul', { class: 'dabs dabs--quiet', 'aria-label': 'Off the clock', 'data-rise': true }, (a.offTheClock || []).map((x) => h('li', { text: x }))),
