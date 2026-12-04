@@ -7,7 +7,8 @@
 import { span, ease } from '../view.js';
 
 const KIND = { work: 'work', education: 'education', achievement: 'mark', milestone: 'mark', certification: 'cert', project: 'project' };
-const LANTERN = '<svg viewBox="0 0 56 76" aria-hidden="true"><path class="l-cord" d="M28 0v9"/><path class="l-cap" d="M17 9h22l3 6H14z"/><path class="l-body" d="M12 15h32c3 9 3 34 0 44H12c-3-10-3-35 0-44z"/><path class="l-rib" d="M21 15c-2 12-2 32 0 44M35 15c2 12 2 32 0 44M28 15v44"/><path class="l-cap" d="M15 59h26l-3 6H18z"/><path class="l-tassel" d="M28 65v10"/></svg>';
+// the lanterns are painted (Higgsfield, assets/img/lanterns/): one per kind of entry, and a dark one still to be lit
+const SPRITE = (kind, unlit) => 'assets/img/lanterns/' + (unlit ? 'unlit' : kind) + '.webp';
 
 export function build({ ui, SITE, RJY, h, beat, at, engine, calm }) {
   const entries = SITE.journey.slice().sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
@@ -34,7 +35,10 @@ export function build({ ui, SITE, RJY, h, beat, at, engine, calm }) {
     if (mark) track.appendChild(mark);
     const a = h('a', { class: 'lantern lantern--' + KIND[e.type] + (e.upcoming ? ' is-unlit' : ''), href: '#experience/' + e.id,
       'aria-label': (e.short || e.title) + ', ' + e.when + (e.upcoming ? ' (upcoming)' : '') + '. ' + (SITE.journeyTypes[e.type] || '') },
-      h('span', { class: 'lantern__light', html: LANTERN }),
+      // every lantern hangs dark; the lit painting fades in when the brush reaches it (one that is still ahead stays dark)
+      h('span', { class: 'lantern__light', style: '--i:' + i },
+        h('img', { class: 'lantern__img lantern__img--dark', src: SPRITE(KIND[e.type], true), alt: '', width: 54, height: 120, decoding: 'async' }),
+        e.upcoming ? null : h('img', { class: 'lantern__img lantern__img--lit', src: SPRITE(KIND[e.type], false), alt: '', width: 54, height: 120, decoding: 'async' })),
       h('span', { class: 'lantern__text' }, h('b', { text: e.short || e.title }), h('small', { text: e.when + (e.upcoming ? ' · upcoming' : '') })));
     track.appendChild(a);
     return { e, a, mark, i };
@@ -87,10 +91,12 @@ export function build({ ui, SITE, RJY, h, beat, at, engine, calm }) {
     // the stroke is painted as far as the middle of the screen
     const reach = ease.clamp((W * 0.5 - x + S * 0.4) / (trackW + S));
     path.style.strokeDashoffset = (len * (1 - reach)).toFixed(1);
+    // where the brush is: the head of the painted stroke. A lantern lights the moment the brush lands on it.
+    const tip = len ? path.getPointAtLength(len * reach).x + x : -1e9;
     let best = -1, bd = 1e9;
     items.forEach((it) => {
       const sx = it.x + x, d = Math.abs(sx - W * 0.5);
-      it.a.classList.toggle('is-lit', sx < W * 0.56);
+      it.a.classList.toggle('is-lit', sx <= tip + 4);
       if (d < bd) { bd = d; best = it.i; }
     });
     if (best !== near) { if (near >= 0) items[near].a.classList.remove('is-near'); near = best; if (near >= 0) items[near].a.classList.add('is-near'); }
