@@ -859,8 +859,8 @@ SITE.work = [
       'Three ranked moves: test a 10 PM weekend close, keep the evening Maps ad and cut national web ads, and protect the page that already ranks'
     ],
     documents: [
-      { title: 'The deck', kind: 'Deck · PowerPoint', url: 'assets/docs/pollo-campero/Pollo_Campero_Search_or_Maps_Deck_Ruibin_Jin_Yao.pptx', size: '13.3 MB',
-        note: '22 slides: search, Maps, the value of a click and the three moves' },
+      { title: 'The deck', kind: 'Deck · PDF', url: 'assets/docs/pollo-campero/Pollo_Campero_Search_or_Maps_Deck_Ruibin_Jin_Yao.pdf', size: '9.3 MB',
+        preview: 'assets/docs/pollo-campero/Pollo_Campero_Search_or_Maps_Deck_Ruibin_Jin_Yao.pdf', note: '22 slides: search, Maps, the value of a click, the three moves and the evidence' },
       { title: 'The search and Maps workbook', kind: 'Workbook · Excel', url: 'assets/docs/pollo-campero/Pollo_Campero_Search_and_Maps_Workbook_Ruibin_Jin_Yao.xlsx', size: '44 KB',
         note: 'Click-through studies, web and Maps data, reviews and the expected-value comparison' }
     ],
