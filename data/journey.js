@@ -99,11 +99,11 @@ SITE.journey = [
     related: ['s:marketing']
   },
   {
-    id: 'layers', short: 'Layers analytics', at: '2025-09', when: 'Sep – Dec 2025', type: 'project',
-    title: 'AI-driven marketing analytics', org: 'With Layers App', place: '', country: '',
-    summary: 'A marketing analytics project built around the Layers app.',
-    details: [], story: '', photo: { src: '', alt: '' },
-    related: ['w:layers', 's:marketing', 's:ai']
+    id: 'layers', short: 'layers challenge', at: '2025-09', when: 'Sep – Dec 2025', type: 'project',
+    title: 'Zero-budget growth challenge', org: 'Hult Business Challenge, with layers', place: 'Boston', country: 'USA',
+    summary: 'A live challenge from the founders of layers, an AI coaching app: find paying users with no budget.',
+    details: ['Team of five, ranked on revenue', 'Dropped students after 12 of 14 stopped at the paywall', 'Pivoted to young mothers with school-gate posters and a TikTok A/B test'], story: '', photo: { src: '', alt: '' },
+    related: ['w:layers', 's:marketing', 's:market-research']
   },
   {
     id: 'upenn', short: 'UPenn Accounting', at: '2026-01', when: '2026', type: 'certification',

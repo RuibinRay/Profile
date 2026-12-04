@@ -82,7 +82,7 @@ SITE.work = [
       { label: 'Open the site', url: 'https://ruibinray.github.io/sunflower-intelligence/' },
       { label: 'View the code', url: 'https://github.com/RuibinRay/sunflower-intelligence' }
     ],
-    related: ['s:finance', 's:analytics', 's:data-science', 's:marketing', 's:ai', 'w:ml-cases', 'w:ledger-lift']
+    related: ['s:finance', 's:analytics', 's:data-science', 's:marketing', 's:ai', 'w:ml-cases', 'w:oecd-tax']
   },
   {
     id: 'pura-vida', short: 'Pura Vida', constellation: 'digital', star: [0.54, 0.72], magnitude: 0.9,
@@ -346,7 +346,7 @@ SITE.work = [
     related: ['s:web', 's:ai', 'w:hola-ola']
   },
   {
-    id: 'yorai', short: 'YORAI', constellation: 'digital', star: [0.66, 0.88], magnitude: 0.9,
+    id: 'yorai', short: 'YORAI', constellation: 'digital', star: [0.42, 0.96], magnitude: 0.9,
     featured: true, status: 'live', glyph: 'ripple',
     title: 'YORAI — Café de Altura, Costa Rica',
     tagline: 'A luxury coffee site told as a scroll-driven 3D journey, from a misty plantation to the cup, with a menu, a shop and a cart',
@@ -406,7 +406,7 @@ SITE.work = [
     related: ['s:web', 's:ai']
   },
   {
-    id: 'ai-kingdom', short: 'AI Kingdom', constellation: 'digital', star: [0.88, 0.88], magnitude: 0.85,
+    id: 'ai-kingdom', short: 'AI Kingdom', constellation: 'digital', star: [0.82, 0.88], magnitude: 0.85,
     featured: true, status: 'coming-soon', glyph: 'agents',
     title: 'AI Kingdom',
     tagline: 'A multi-agent workspace',
@@ -570,9 +570,22 @@ SITE.work = [
   {
     id: 'ma-model', short: 'Adobe × Shutterstock M&A', constellation: 'finance', star: [0.28, 0.38], magnitude: 0.9,
     title: 'M&A model: an Adobe × Shutterstock scenario',
-    when: '', org: '',
-    context: 'An M&A financial model for an Adobe / Shutterstock acquisition scenario. The deal is hypothetical: Adobe has not bid for Shutterstock.',
-    objective: '', role: '', approach: [], tools: [], insights: [], results: [],
+    when: 'Spring 2026', org: 'Hult International Business School · Mergers & Acquisitions',
+    context: 'The final project of the Mergers & Acquisitions course: a full merger model for a hypothetical acquisition of Shutterstock by Adobe. The deal is a class scenario: Adobe has not bid for Shutterstock.',
+    objective: 'Price the deal, decide how to pay for it, and test whether it would add to or dilute Adobe’s earnings per share.',
+    role: 'Built the merger model in Excel, from the deal assumptions to the combined statements.',
+    approach: [
+      'Offer: Shutterstock’s $32.00 share price plus a 30% premium, $41.60 a share, for an equity value of about $1.51 billion and an enterprise value of about $1.61 billion',
+      'Payment: 80% cash and 20% Adobe stock (about 0.74 million new shares at $410), funded with cash on hand, about $604 million of new seven-year senior debt and the stock',
+      'Valuation: a standalone DCF of Shutterstock, a DCF of the combined company with a WACC by terminal-growth sensitivity grid, and trading comparables',
+      'Purchase price allocation: goodwill and newly recognised intangible assets amortised over ten years',
+      'Combined income statement, balance sheet and debt schedule for FY2026–FY2030, with accretion and dilution of EPS and cash EPS year by year'
+    ],
+    tools: ['Excel'],
+    insights: [],
+    results: [
+      'A working merger model: sources and uses, purchase price allocation, standalone and combined DCFs, comparables, combined statements and an accretion/dilution analysis'
+    ],
     background: [
       { text: 'In January 2025 Shutterstock agreed to merge with Getty Images, a deal valued at about $3.7 billion that would have given Getty shareholders about 54.7% of the combined company.',
         sources: [{ label: 'PetaPixel', url: 'https://petapixel.com/2025/01/07/getty-images-and-shutterstock-announce-merger-in-3-7-billion-deal' }] },
@@ -580,23 +593,35 @@ SITE.work = [
         sources: [{ label: 'Getty Images 10-Q, Q2 2026 (SEC)', url: 'https://www.sec.gov/Archives/edgar/data/0001898496/000162828026055246/gety-20260630.htm' }] }
     ],
     documents: [
-      { title: 'The M&A model', kind: 'Model' }
+      { title: 'The M&A model', kind: 'Model', note: 'Excel workbook — I can send it on request' }
     ],
     images: [], links: [],
-    related: ['s:finance', 'w:bbby']
+    related: ['s:finance', 'w:bbby', 'w:nvidia-model']
   },
   {
     id: 'bbby', short: 'Bed Bath & Beyond forensics', constellation: 'finance', star: [0.72, 0.64], magnitude: 0.85,
-    title: 'Bed Bath & Beyond: a forensic accounting analysis',
-    when: '', org: '',
-    context: 'A forensic accounting analysis of Bed Bath & Beyond.',
-    objective: '', role: '',
+    title: 'Bed Bath & Beyond: could the bankruptcy have been seen coming?',
+    when: 'Spring 2026', org: 'Hult International Business School · Forensic Accounting',
+    context: 'Bed Bath & Beyond filed for bankruptcy in April 2023. Using its 10-K filings for fiscal 2020 to 2022, we asked whether standard forensic accounting models would have warned of the collapse, and whether the numbers had been manipulated on the way down.',
+    objective: 'Test the company’s last three years of financial statements for bankruptcy risk, earnings manipulation and earnings quality.',
+    role: 'One of a team of four.',
     approach: [
-      'Altman Z-score — a measure of bankruptcy risk',
-      'Beneish M-score — a screen for earnings manipulation',
-      'Sloan accrual ratio — a check on earnings quality'
+      'Altman Z-score — bankruptcy risk from working capital, retained earnings, operating profit, market value and sales',
+      'Beneish M-score — eight ratios that screen for earnings manipulation',
+      'Sloan accrual ratio — how much of reported earnings is backed by cash',
+      'Read against the trend in sales, margins, cash and equity from the three 10-Ks'
     ],
-    tools: [], insights: [], results: [],
+    tools: ['Excel', 'SEC 10-K filings'],
+    insights: [
+      'The decline was visible in the statements: net sales fell from $9.23 billion to $5.34 billion (−42%), gross margin from 33.8% to 22.7%, and cash from $1.35 billion to $66 million',
+      'Distress, not manipulation: the Beneish M-score stayed well below the manipulation threshold in the years it could be measured',
+      'The large negative accrual ratio in fiscal 2022 (about −68%) comes from non-cash losses such as $1.29 billion of impairments being larger than the cash burn — a sign of write-downs, not of inflated earnings',
+      'Checking the model mattered: a re-check of the workbook found a formula that carried values from one year into the next, which had made fiscal 2021 and 2022 look safe'
+    ],
+    results: [
+      'Altman Z-score, corrected: 3.95 (safe) in fiscal 2020, 4.12 (safe) in 2021 and −2.29 (distress) in 2022',
+      'A team report and workbook with all three models for fiscal 2020–2022'
+    ],
     background: [
       { text: 'Bed Bath & Beyond filed for Chapter 11 bankruptcy on 23 April 2023 and began winding down its 360 Bed Bath & Beyond and 120 buybuy BABY stores.',
         sources: [{ label: 'Bed Bath & Beyond press release (SEC)', url: 'https://www.sec.gov/Archives/edgar/data/886158/000119312523111754/d465247dex991.htm' }] },
@@ -608,106 +633,328 @@ SITE.work = [
         ] }
     ],
     documents: [
-      { title: 'The forensic accounting analysis', kind: 'Report' }
+      { title: 'The forensic accounting report and workbook', kind: 'Report', note: 'Team work — I can send it on request' }
     ],
     images: [], links: [],
-    related: ['s:finance', 'w:ma-model']
+    related: ['s:finance', 'w:ma-model', 'w:nvidia-model']
+  },
+  {
+    id: 'nvidia-model', short: 'NVIDIA forecast model', constellation: 'finance', star: [0.56, 0.16], magnitude: 0.85,
+    title: 'NVIDIA: a ten-year three-statement forecast',
+    when: 'Nov 2026', org: 'Hult International Business School · Corporate Finance',
+    context: 'A financial model of NVIDIA built for the Corporate Finance course: linked income statement, balance sheet and cash-flow statement from fiscal 2022 to 2031, the base for a valuation in the next assignment.',
+    objective: 'Forecast NVIDIA’s statements from the size of its markets rather than from a growth rate picked by hand, and show how much the answer depends on the assumptions.',
+    role: 'Built the model in Excel.',
+    approach: [
+      'Revenue built top down: forecast spending on data-centre systems and devices (Gartner) multiplied by an assumed NVIDIA share of each market',
+      'The three statements linked, so the balance sheet balances in every year',
+      'Base, Bull and Bear cases side by side',
+      'Comparable-company multiples as a first cross-check on value'
+    ],
+    tools: ['Excel'],
+    insights: [],
+    results: [
+      'Base case: revenue from $215.9 billion (fiscal 2026, actual) to $904.3 billion in fiscal 2031, a compound growth rate of 33.2% — an assumption-driven forecast, shown beside the Bull and Bear cases',
+      'A balanced, linked three-statement model with zero balance-sheet differences in every forecast year'
+    ],
+    documents: [
+      { title: 'The NVIDIA model', kind: 'Model', note: 'Excel workbook — I can send it on request' }
+    ],
+    images: [], links: [],
+    related: ['s:finance', 'w:ma-model', 'w:sunflower-intelligence']
   },
 
   // ── Analytics & AI ─────────────────────────────────────────────────────────────────────────
   {
-    id: 'layers', short: 'Layers analytics', constellation: 'analytics', star: [0.20, 0.30], magnitude: 0.9,
-    title: 'AI-driven marketing analytics with Layers App',
-    when: 'Sep – Dec 2025', org: '',
-    context: 'A marketing analytics project built around the Layers app.',
-    objective: 'Use AI tools to improve digital marketing funnels and understand where customers come from.',
-    role: '', approach: ['Used AI tools to optimize the digital marketing funnel', 'Drew customer-acquisition insights from the data'],
-    tools: ['Layers App'], insights: [], results: [],
+    id: 'northgate', short: 'Fraud triage model', constellation: 'analytics', star: [0.74, 0.30], magnitude: 0.95,
+    title: 'Northgate Credit Union: which messages should the fraud desk see?',
+    when: 'Oct 2026', org: 'Hult International Business School · Business Analytics (BAN-0300)',
+    context: 'A credit union’s member inbox: a few messages report fraud, most are routine. Staff routed messages to the fraud desk with a 13-word keyword list. The case data are simulated: 9,000 tagged messages, 7.8% of them fraud reports.',
+    objective: 'Decide which messages to send to the fraud desk, judged in dollars: a callback costs $25 and a missed fraud report about $300.',
+    role: 'Individual: the model, the analysis and a one-page memo to the member-services manager.',
+    approach: [
+      'A Multinomial Naive Bayes model on words and two-word phrases, compared with the keyword rule, logistic regression, Bernoulli Naive Bayes and a decision tree on 2,250 held-out messages',
+      'The cut-off set at the break-even probability, 8.3% ($25 ÷ $300), instead of the default 50%',
+      'Bootstrap confidence intervals for the gain, a learning curve to see when each model wins, and a check of whether the scores can be read as probabilities'
+    ],
+    tools: ['Python', 'scikit-learn', 'pandas'],
+    insights: [
+      'The keyword list missed 72% of real fraud reports: members write “a weird text” or “a Zelle payment to somebody I don’t know”, not “fraud”; and most messages that do say “fraud” are questions about fraud alerts',
+      'The scores are not probabilities: of messages scored above 99%, only about 72% were fraud, so the score should decide whether to call, not how sure to be',
+      'With little data logistic regression wins; Naive Bayes overtakes it at about 800 to 1,600 tagged messages'
+    ],
+    results: [
+      'Recommended model: catches 94% of fraud reports (the keyword list 28%), and 70% of its callbacks are real (33%)',
+      'Worth about $935,000 a year against $234,000 for the keyword rule; cross-validated, the gain is $670,000 (95% interval $607,000–$729,000). Simulated data, so treat the dollars as a range',
+      'A one-page recommendation memo with roll-out steps and the model’s known blind spots'
+    ],
     documents: [
-      { title: 'Project materials', kind: 'Files' }
+      { title: 'Recommendation memo', kind: 'Memo', note: 'One page — I can send it on request' },
+      { title: 'The notebook', kind: 'Code', note: 'Twelve parts, from the data to the bootstrap — I can send it on request' }
     ],
     images: [], links: [],
-    related: ['j:layers', 's:marketing', 's:ai', 's:analytics']
+    related: ['s:data-science', 's:analytics', 'w:sudbury', 'w:ml-cases']
   },
   {
-    id: 'ml-cases', short: 'ML case studies', constellation: 'analytics', star: [0.52, 0.66], magnitude: 0.85,
-    title: 'Machine learning case studies',
-    when: '', org: 'Hult International Business School',
-    context: 'Case studies in supervised and unsupervised machine learning.',
-    objective: '', role: '',
-    approach: ['Supervised learning: the Breast Cancer Wisconsin case', 'Unsupervised learning: K-Means clustering and PCA, with silhouette scores to choose the number of clusters'],
-    tools: ['Python', 'Pandas', 'Seaborn', 'Google Colab'],   // from your skills list — confirm these were used here
-    insights: [], results: [],
+    id: 'sudbury', short: 'Water-main breaks', constellation: 'analytics', star: [0.62, 0.70], magnitude: 0.85,
+    title: 'Sudbury water mains: where to send the inspection crew',
+    when: 'Nov 2026', org: 'Hult International Business School · Business Analytics (BAN-0300)',
+    context: 'A city with 2,400 water-main segments and one crew that can inspect 120 a year. The case data are simulated: ten years of segment history and breaks.',
+    objective: 'Rank the segments so the crew prevents as many breaks as possible, and decide whether a second crew would pay for itself.',
+    role: 'Individual: the models, the comparison and the recommendation memo.',
+    approach: [
+      'A time-based split: trained on 2016–2022, tested on 2023–2025 (7,200 segment-years, 82 breaks)',
+      'Logistic regression, a random forest and k-nearest neighbours, against the city’s current rules (oldest pipes first; most past breaks first)',
+      'ROC and precision–recall curves, including one ROC curve calculated by hand, then each method judged at the crew’s real capacity of 120 segments a year',
+      'Bootstrap resampling to see how often the winner stays the winner'
+    ],
+    tools: ['Python', 'scikit-learn', 'pandas', 'matplotlib'],
+    insights: [
+      'The best AUC is not the best decision: logistic regression had the highest AUC (0.856), but the random forest (0.839) caught the most breaks inside the crew’s 120 slots',
+      'A second crew is not clearly worth it: the next 120 inspections are worth far less than the first, and the bootstrap range for the extra value spans zero'
+    ],
+    results: [
+      'Random forest at capacity: about 14.7 breaks prevented a year, worth about $933,000, against 12.7 and $773,000 for the current repeat-break rule',
+      'The forest beat the current rule in 96% of bootstrap resamples'
+    ],
+    documents: [
+      { title: 'The notebook and memo', kind: 'Code', note: 'I can send them on request' }
+    ],
+    images: [], links: [],
+    related: ['s:data-science', 's:analytics', 'w:northgate', 'w:oecd-tax']
+  },
+  {
+    id: 'oecd-tax', short: 'OECD tax regression', constellation: 'analytics', star: [0.64, 0.90], magnitude: 0.85,
+    title: 'Predicting tax revenue across 141 economies',
+    when: '', org: 'Hult International Business School · Data Science & Machine Learning',
+    context: 'The OECD’s Global Revenue Statistics, published on the World Bank’s Data360 platform: tax revenue for 141 economies, broken down into 63 kinds of tax.',
+    objective: 'Predict how much of GDP each kind of tax raises in a country, and test whether the models work on countries they have never seen.',
+    role: 'Individual: the data cleaning, the features, the models and the write-up.',
+    approach: [
+      'Cut about 2.06 million raw rows down to a modelling table of 11,932 rows (141 countries, 63 tax categories, 2023–2024)',
+      'Features: log GDP, whether the country has state, local and social-security levels of government, EU membership and the tax category',
+      'Split by country, not by row (112 countries to train, 29 to test), so no country appears on both sides',
+      'Ten regression models, from a baseline and linear regression to support vector regression, gradient boosting and LightGBM, compared on R², MSE and MAE, then checked with grouped cross-validation'
+    ],
+    tools: ['Python', 'pandas', 'scikit-learn', 'LightGBM'],
+    insights: [
+      'The target is hard: 39% of values are zero and the distribution is very skewed, so a country-level split gives a more honest score than a random one'
+    ],
+    results: [
+      'Best model: support vector regression, R² 0.80 on the 29 unseen countries (linear regression 0.70)',
+      'Grouped cross-validation gives it a mean R² of about 0.70, a more realistic expectation for new countries'
+    ],
+    documents: [
+      { title: 'The notebook', kind: 'Code', note: 'I can send it on request' }
+    ],
+    images: [], links: [],
+    related: ['s:data-science', 's:analytics', 'w:sudbury']
+  },
+  {
+    id: 'ml-cases', short: 'Breast cancer ML', constellation: 'analytics', star: [0.56, 0.50], magnitude: 0.85,
+    title: 'Breast cancer diagnosis: fewer features, the same accuracy',
+    when: '', org: 'Hult International Business School · Supervised Machine Learning',
+    context: 'A case study on the Breast Cancer Wisconsin (Diagnostic) data: 569 tumours, each described by 30 measurements of the cell nuclei and labelled benign or malignant.',
+    objective: 'Find out how many of the 30 measurements a classifier really needs, without letting the feature selection leak into the test.',
+    role: '',
+    approach: [
+      'A stratified 80/20 split (455 tumours to train, 114 to test) and repeated 5 × 5 cross-validation',
+      'Feature selection inside the pipeline, so it is redone in every fold: SelectKBest (F-test) and an L1-regularised (LASSO) logistic regression, plus their union and intersection',
+      'The one-standard-error rule to prefer the simpler model when scores are statistically tied, and a dummy classifier as the floor'
+    ],
+    tools: ['Python', 'pandas', 'scikit-learn', 'matplotlib', 'Seaborn'],
+    insights: [
+      'The top models are statistically tied, so the simpler one wins: the LASSO model uses 7 measurements instead of 30 for 0.7 points less cross-validated accuracy'
+    ],
+    results: [
+      'All 30 features: 97.4% cross-validated accuracy, 96.5% on the test set, AUC 0.996',
+      'LASSO, 7 features: 97.4% test accuracy, AUC 0.997; SelectKBest, 18 features: 98.2% test accuracy with no false positives',
+      'A dummy classifier scores 62.6%, the bar every model had to clear'
+    ],
     background: [
       { text: 'The Breast Cancer Wisconsin (Diagnostic) dataset has 569 cases and 30 features computed from digitized images of fine-needle aspirates of breast masses — measures of the cell nuclei such as radius, texture, smoothness and concavity — each labelled malignant or benign. It was donated to the UCI Machine Learning Repository in 1995.',
         sources: [{ label: 'UCI Machine Learning Repository', url: 'https://archive.ics.uci.edu/dataset/17/breast-cancer-wisconsin-diagnostic' }] }
     ],
     documents: [
-      { title: 'The notebooks', kind: 'Code' }
+      { title: 'The notebook', kind: 'Code', note: 'I can send it on request' }
     ],
     images: [], links: [],
-    related: ['s:data-science', 's:analytics', 'w:sunflower-intelligence']
+    related: ['s:data-science', 's:analytics', 'w:northgate', 'w:sunflower-intelligence']
   },
   {
-    id: 'ledger-lift', short: 'Ledger & Lift', constellation: 'analytics', star: [0.80, 0.34], magnitude: 0.8,
-    title: 'Ledger & Lift',
-    when: '', org: '',
-    context: 'A personal finance web app.',
-    objective: '', role: '',
-    approach: ['Built it in Lovable', 'Built a second version as a Claude artifact, with Gmail integration, email login and automated calculations'],
-    tools: ['Lovable', 'Claude'], insights: [], results: [],
-    images: [], links: [],      // add a live link: { label: 'Open the app', url: 'https://…' }
-    related: ['s:ai', 's:finance']
+    id: 'copperleaf', short: 'Copperleaf SQL case', constellation: 'analytics', star: [0.10, 0.56], magnitude: 0.8,
+    title: 'Copperleaf Roasters: from a messy order sheet to a clean database',
+    when: '', org: 'Hult International Business School · Managing Structured Data with SQL (BAN-0301)',
+    context: 'A coffee roaster’s orders kept in one flat sheet: 145 rows covering 60 orders from 14 cafés, with the same facts typed again on every row. The case company is fictional.',
+    objective: 'Find out why the totals did not agree, and redesign the data so that it cannot happen again.',
+    role: 'Individual case.',
+    approach: [
+      'Traced a £27 gap in revenue to a single typing error (158 entered for 185)',
+      'Normalised the sheet to third normal form: one fact in one place',
+      'Used a SQL window function to keep only the latest version of each record'
+    ],
+    tools: ['SQL'],
+    insights: ['Repeating a fact on every row is what made the error possible; in a normalised design the price is typed once'],
+    results: ['A normalised database design and the SQL queries to rebuild the report from it'],
+    images: [], links: [],
+    related: ['s:data-science', 's:analytics']
+  },
+  {
+    id: 'layers', short: 'layers growth challenge', constellation: 'analytics', star: [0.12, 0.34], magnitude: 0.8,
+    title: 'layers: a zero-budget growth challenge',
+    when: 'Oct – Dec 2025', org: 'Hult Business Challenge, Boston',
+    context: 'A live challenge set by the founders of layers, an AI coaching app for iPhone. Teams had no budget and their own tracking links, and were ranked on the revenue they brought in.',
+    objective: 'Find people who would pay for the app, and reach them for free.',
+    role: 'One of a team of five.',
+    approach: [
+      'Tested students first: of 14 who scanned our code, 12 stopped at the paywall, so we dropped that audience',
+      'Pivoted to young mothers: posters at elementary-school gates and a TikTok A/B test of two audiences (mothers and entrepreneurs)',
+      'Led with transparent pricing, after learning that the price was what stopped people'
+    ],
+    tools: ['TikTok', 'QR tracking links'],
+    insights: [
+      'Willingness to pay, not awareness, was the barrier: people downloaded the app but did not start a trial'
+    ],
+    results: [
+      'Our tracked funnel: 50 visits, 17 installs, no trials and no paid subscriptions',
+      'An honest result: the campaign did not reach the challenge’s 30-download qualifying mark, and the lesson about pricing came from that'
+    ],
+    images: [], links: [],
+    related: ['j:layers', 's:marketing', 's:market-research']
   },
 
   // ── Strategy & consulting ──────────────────────────────────────────────────────────────────
   {
-    id: 'mundo-bonito', short: 'Mundo Bonito', constellation: 'strategy', star: [0.22, 0.56], magnitude: 0.9,
-    title: 'Mundo Bonito: strategy for an online store',
+    id: 'mundo-bonito', short: 'Mundo Bonito', constellation: 'strategy', star: [0.22, 0.56], magnitude: 0.85,
+    title: 'Mundo Bonito: a growth plan for an online store',
     when: 'Dec 2024 – Jun 2025', org: 'Mundo Bonito E-Commerce Store, Costa Rica',
-    context: 'Consulting for Mundo Bonito, an e-commerce store in Costa Rica.',
-    objective: 'Set a go-to-market and pricing strategy for the store, and improve how its storefront converts visitors into buyers.',
-    role: 'Business Consultant',
-    approach: ['Go-to-market and pricing strategy', 'Customer segmentation', 'Competitor price analysis', 'Storefront redesign', 'Promotional testing to improve conversion'],
-    tools: [], insights: [], results: [],
+    context: 'Mundo Bonito, a small online store in Costa Rica, run by a team of four. I was in charge of marketing.',
+    objective: 'Reach break-even and then profit: sales targets of ₡5,000,000 (Costa Rican colones) for one quarter and ₡6,000,000 for the next.',
+    role: 'Marketing lead: market research, ad campaigns and TikTok growth.',
+    approach: [
+      'Content: three TikTok and Instagram videos a week, and flash sales during TikTok Lives',
+      'A referral offer of 10% off for both sides, and starter packs for resellers',
+      'Service standards for the team, such as answering customers within 30 minutes',
+      'A plan in English and Chinese setting each person’s role, hours and targets'
+    ],
+    tools: ['TikTok', 'Instagram'],
+    insights: [], results: [],
     documents: [
-      { title: 'Strategy and pricing work', kind: 'Files' }
+      { title: 'The growth plan', kind: 'Plan', note: 'I can send it on request' }
     ],
     images: [], links: [],
     related: ['j:mundo', 'c:CRI', 's:strategy', 's:marketing']
   },
   {
-    id: 'cambridgeside', short: 'CambridgeSide', constellation: 'strategy', star: [0.56, 0.24], magnitude: 0.9,
-    title: 'CambridgeSide: Hult Business Challenge',
-    when: 'Fall 2026', org: 'Hult International Business School',
-    context: 'The Hult Business Challenge semi-finals, built around CambridgeSide, a shopping center in Cambridge, MA. The challenge: events and promotions.',
-    objective: '', role: '', approach: [], tools: [], insights: [], results: [],
+    id: 'cambridgeside', short: 'CambridgeSide', constellation: 'strategy', star: [0.56, 0.22], magnitude: 0.9,
+    title: 'CambridgeSide: a destination to come back to',
+    when: 'Fall 2026', org: 'Hult Business Challenge · semi-finals',
+    context: 'CambridgeSide, a shopping centre in Cambridge, Massachusetts, has lost all its department-store anchors since 2018. In the Hult Business Challenge semi-finals our team took the brief on events and promotions: how to bring in residents, students and office workers, get them to explore, and make them come back.',
+    objective: 'Turn single-purpose trips into repeat visits, with a budget of $1 million.',
+    role: 'One of the team (Team 1).',
+    approach: [
+      'A site audit: we counted shoppers store by store — T.J. Maxx 30, Apple 27, Zara 18 — against 0 to 2 in each food-hall restaurant',
+      'A check of Cambridge’s demographics against the U.S. Census American Community Survey: for example, 80.8% of adults hold at least a bachelor’s degree',
+      'A benchmark: Boston’s Snowport holiday market (125+ small businesses and about 20 food vendors over seven weeks)'
+    ],
+    tools: ['Field audit', 'U.S. Census ACS data', 'Excel', 'PowerPoint'],
+    insights: [
+      'The anchors get in-and-out trips and the food hall is almost empty, so the problem is getting people to stay and wander, not to arrive'
+    ],
+    results: [
+      'Three proposals: a weekly Campus Night with student clubs and a $15 food-hall meal deal; a rewards app (check in, get a voucher, come back); and a winter holiday market',
+      'A $980,000 plan inside the $1 million budget: $450,000 for a lounge, $350,000 for events and $180,000 to bring the food area to life',
+      'KPIs to track it: check-ins, voucher redemptions, repeat visits, food-hall traffic against the 0–2 baseline, and time spent in the centre'
+    ],
     background: [
       { text: 'CambridgeSide opened in 1990 on the Lechmere Canal, just off the Charles River, and is run by New England Development. It has more than 80 stores in about a million square feet; several of its department-store anchors — Sears in 2018, Macy’s in 2020 — have closed, and since 2024 it has hosted Harry Potter: The Exhibition.',
         sources: [{ label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/CambridgeSide' }] }
     ],
     documents: [
-      { title: 'The team’s pitch deck', kind: 'Deck' }
+      { title: 'The team’s pitch deck', kind: 'Deck', note: 'I can send it on request' }
     ],
     images: [], links: [],
-    related: ['c:USA', 's:strategy']
+    related: ['c:USA', 's:strategy', 's:marketing', 'w:duck-tours']
   },
   {
-    id: 'duck-tours', short: 'Boston Duck Tours', constellation: 'strategy', star: [0.80, 0.72], magnitude: 0.75,
-    title: 'Boston Duck Tours: operations & supply chain',
-    when: '', org: 'Hult International Business School',
-    context: 'Course project for Operations & Supply Chain Management, built around Boston Duck Tours.',
-    objective: '', role: '',
-    approach: ['Mystery shopping', 'A customer journey map'],
-    tools: [], insights: [], results: [],
+    id: 'duck-tours', short: 'Boston Duck Tours', constellation: 'strategy', star: [0.80, 0.74], magnitude: 0.85,
+    title: 'Boston Duck Tours: the international guest’s journey',
+    when: 'Spring 2026', org: 'Hult International Business School · Operations & Supply Chain Management',
+    context: 'A brief from Boston Duck Tours: improve the experience of international guests, without multilingual tours or live translation, which the company had ruled out.',
+    objective: 'Find where the journey breaks for an international guest and fix it with operational changes.',
+    role: 'One of a team of four.',
+    approach: [
+      'Mystery shopping: tours from three departure points in April 2026, each scored on a 75-question form',
+      'A customer journey map in eight stages, from booking to leaving, with an emotion score for each',
+      'Root-cause analysis (5 Whys) of each pain point, including accessibility'
+    ],
+    tools: ['Mystery shopping', 'Customer journey mapping', '5 Whys'],
+    insights: [
+      'The low point is the wait before boarding (2 out of 10: twenty minutes outdoors in the rain) and the high point is the water (9 out of 10)',
+      'Three of the four tours we took left late',
+      'The company’s translation app, in nine languages, is never mentioned to guests, so the people who need it don’t know it exists'
+    ],
+    results: [
+      'Recommendations: a standard framework, training and reviews for the narrators; build the translation app into booking, text messages, check-in and the narrator’s opening, with QR codes and messages before arrival; and raise the perceived value of the $65 ticket',
+      'A client take-away document with the journey map and the root-cause analysis'
+    ],
     background: [
       { text: 'Boston Duck Tours was founded in 1994 by Andrew Wilson. Its tours of Boston run in replicas of World War II DUKW amphibious vehicles; the fleet numbers 28 “Ducks”, carrying about 600,000 passengers a year.',
         sources: [{ label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Boston_Duck_Tours' }] }
     ],
     documents: [
-      { title: 'The customer journey map', kind: 'Map' }
+      { title: 'The customer journey map', kind: 'Map', note: 'I can send it on request' }
     ],
     images: [], links: [],
-    related: ['c:USA', 's:strategy']
+    related: ['c:USA', 's:strategy', 'w:cambridgeside']
+  },
+  {
+    id: 'the-well', short: 'The Well on Maps', constellation: 'strategy', star: [0.40, 0.84], magnitude: 0.85,
+    title: 'The Well Coffee House: why it ranks where it does on Google Maps',
+    when: 'Nov 2026', org: 'Hult International Business School · Search & Maps',
+    context: 'A field study of The Well, a café in East Boston: where it appears when people nearby search Google Maps, and why. Data collected from 30 October to 2 November 2026.',
+    objective: 'Explain the café’s Maps ranking by Google’s three factors — relevance, distance and prominence — and say what would protect it.',
+    role: 'Individual: searches, a visit, and interviews with the café’s marketing director and three customers.',
+    approach: [
+      'Searched “coffee shop” from several spots around the café and recorded the ranking and the competing profiles',
+      'Compared The Well with the average of the top three on rating, number of reviews and photos',
+      'Interviewed the director of marketing and three customers about how reviews come in'
+    ],
+    tools: ['Google Maps', 'Google Business Profile', 'Excel'],
+    insights: [
+      'The Well ranked first for “coffee shop” with a 4.8 rating, ahead of the top-three average of 4.63, but with 112 reviews against an average of 272: prominence is its weak point',
+      'Reviews only come from social posts and a QR code: all three customers said they would leave one, and none had ever been asked',
+      'The profile had no phone number, and the café is closed on Sundays'
+    ],
+    results: [
+      'Recommendations: ask for a review at the counter, print the QR code on receipts, add photos of the room, add the phone number and Wi-Fi to the profile, and consider opening on Sundays'
+    ],
+    images: [], links: [],
+    related: ['c:USA', 's:marketing', 's:market-research', 'w:pollo-campero']
+  },
+  {
+    id: 'pollo-campero', short: 'Pollo Campero: Search or Maps', constellation: 'strategy', star: [0.88, 0.36], magnitude: 0.85,
+    title: 'Pollo Campero, East Boston: search or maps?',
+    when: 'Nov 2026', org: 'Hult International Business School · Search & Maps',
+    context: 'An audit of how the Pollo Campero restaurant in East Boston is found online: through Google search results or through Google Maps.',
+    objective: 'Decide which channel is worth more to the restaurant, and what it should do first.',
+    role: 'Individual: the keyword and Maps research, a store visit, three customer interviews and the deck.',
+    approach: [
+      'Search: eight keywords with about 1.17 million U.S. searches a month, the restaurant’s organic positions, and where it buys ads',
+      'Maps: rankings from inside East Boston and from a search centred on Logan Airport, against the top three on reviews, rating and distance',
+      'An expected-value comparison: value of a click × chance of winning it, per year, for each channel'
+    ],
+    tools: ['Google Search', 'Google Maps', 'Keyword Planner', 'Excel', 'PowerPoint'],
+    insights: [
+      'The website does not rank organically for any of the eight national keywords, only for two East Boston phrases; Campero buys ads on 10 of 15',
+      'On Maps it beats the leaders on reviews (1,146 against an average of 496) and rating (4.2 against 3.67); what holds it back is distance (3.06 km against under 1 km)',
+      'One limit stated in the deck: the weakest Maps ranking comes from a single Sunday scrape'
+    ],
+    results: [
+      'Maps is worth about 1.4 times the website: about $2,300 a year in expected value against $1,700 ($5.86 a click against $0.26)',
+      'Three ranked moves: test a 10 PM weekend close, keep the evening Maps ad and cut national web ads, and protect the page that already ranks'
+    ],
+    images: [], links: [],
+    related: ['c:USA', 's:marketing', 's:market-research', 'w:the-well']
   }
 ];
