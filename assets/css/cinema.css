@@ -115,6 +115,14 @@ body.cine ::selection { background: rgba(246, 196, 67, .4); }
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   text-shadow: none; filter: drop-shadow(0 2px 12px rgba(5, 10, 46, .55));
 }
+/* The name on the first screen keeps a full copy for screen readers (.visually-hidden). A text-clipped
+   background takes the shape of every letter inside its element, hidden ones included (Chrome, Safari on
+   phones), so that copy showed through over RUIBIN. Each visible line carries the paint itself instead. */
+.display { background: none; -webkit-text-fill-color: currentColor; }
+.display .display__line {
+  background: url(../img/paint-cream.webp) 0 50% / auto 100% repeat-x, var(--cream);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
 /* while a title is being written its mask changes every frame: the soft shadow (a filter, redone each time) waits until it is finished */
 .is-writing { filter: none !important; }
 .swash { position: absolute; display: block; pointer-events: none;
