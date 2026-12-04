@@ -21,7 +21,7 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
   const has = RJY.has, cons = SITE.constellations;
   const conOf = (id) => cons.find((c) => c.id === id) || {};
   const featured = SITE.work.filter((w) => w.featured);
-  const members = (field) => SITE.work.filter((w) => w.constellation === field || (w.alsoIn || []).some((a) => a.constellation === field));
+  const members = (field) => SITE.work.filter((w) => w.constellation === field || (w.alsoIn || []).some((a) => a.constellation === field) || (w.tags || []).includes(field));
   const WALLS = ['storage', 'strategy'];
 
   const head = h('div', { class: 'beat gal-head scrim' },
@@ -48,7 +48,19 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
         h('p', { class: 'frame__tag', text: tag }),
         body,
         h('div', { class: 'btn-set' }, h('a', { class: 'pill pill--gold', href, text: cta }))));
-    globe.addEventListener('click', go(href));
+    // Landing on a world: the planet spins up and comes forward, then its project list opens. A drag is not a
+    // click; a click with a modifier key opens a tab as usual; the calm version opens the list at once.
+    const land = (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      if (calm || el.classList.contains('is-warping')) { RJY.route.go(href); return; }
+      el.classList.add('is-warping'); planet.whirl();
+      setTimeout(() => { RJY.route.go(href); setTimeout(() => el.classList.remove('is-warping'), 400); }, 560);
+    };
+    globe.addEventListener('click', land);
+    el.querySelector('.btn-set a').addEventListener('click', land);
+    // what lives on the world arrives one piece after another once the planet has come to rest
+    el.querySelectorAll('.wchip, .wsite').forEach((a, n) => a.style.setProperty('--n', n));
     stations.push({ el, weight: weight || 1, side, planet });
   }
   const chips = (list) => h('ul', { class: 'world__list', role: 'list' }, list.map((w) => h('li', null,

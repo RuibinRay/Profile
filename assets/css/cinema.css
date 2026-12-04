@@ -427,6 +427,17 @@ body.cine ::selection { background: rgba(246, 196, 67, .4); }
 .wsite b { display: block; margin-top: 4px; font: 500 .75rem/1.2 var(--sans, inherit); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wsite:hover, .wsite:focus-visible, .wsite.is-opening { transform: translateY(-3px) scale(1.04); }
 .wsite:hover picture, .wsite:hover img, .wsite:focus-visible img { border-color: var(--gold); }
+/* transitions of the worlds: the pieces of a world arrive in turn; landing on one brings the planet forward */
+.frame--world .wchip, .frame--world .wsite { opacity: 0; translate: 0 14px; transition: opacity .45s var(--ease), translate .6s var(--ease-out), transform .25s var(--ease-out), border-color .2s, background .2s; transition-delay: 0s; }
+.frame--world.is-front .wchip, .frame--world.is-front .wsite { opacity: 1; translate: 0 0; transition-delay: calc(var(--n, 0) * 45ms), calc(var(--n, 0) * 45ms), 0s, 0s, 0s; }
+.is-calm .frame--world .wchip, .is-calm .frame--world .wsite { opacity: 1; translate: 0 0; transition: none; }
+.frame--world.is-warping .px-planet { transform: scale(1.55) rotate(-8deg); filter: brightness(1.25) drop-shadow(0 0 60px rgba(255, 240, 190, .85)); transition: transform .56s cubic-bezier(.55, 0, .9, .35), filter .4s; }
+.frame--world.is-warping .frame__text { opacity: 0; transition: opacity .3s; }
+/* chapter 6: the figure of the part being told stays lit, the other two step back */
+.energy--fab .e-solar, .energy--fab .e-battery, .energy--fab .e-grid-out { transition: filter .6s var(--ease); }
+.energy--fab[data-group="0"] .e-battery, .energy--fab[data-group="0"] .e-grid-out,
+.energy--fab[data-group="1"] .e-solar, .energy--fab[data-group="1"] .e-grid-out,
+.energy--fab[data-group="2"] .e-solar, .energy--fab[data-group="2"] .e-battery { filter: saturate(.35) brightness(.62); }
 @media (max-width: 860px) {
   .frame--world.is-flipped .px-planet { order: 0; }
   .frame--world .px-planet { width: min(22vh, 40vw); }
