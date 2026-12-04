@@ -12,13 +12,13 @@ SITE.palette = [
     id: 'finance', name: 'Finance & financial analysis', pigment: 'gold',
     text: 'Valuation, accounting and cost analysis — from an M&A model to a lifecycle cost comparison for energy storage.',
     tools: ['Excel'],
-    seenIn: ['w:ma-model', 'w:bbby', 'w:nvidia-model', 'w:lifecycle', 'j:upenn', 'j:koch']
+    seenIn: ['w:ma-model', 'w:nvidia-model', 'w:lifecycle', 'j:upenn', 'j:koch']
   },
   {
     id: 'strategy', name: 'Business strategy', pigment: 'cobalt',
     text: 'Go-to-market and pricing strategy, segmentation, and case challenges built around real companies.',
     tools: [],
-    seenIn: ['w:cambridgeside', 'w:duck-tours', 'w:mundo-bonito', 'j:hflc']
+    seenIn: ['w:duck-tours', 'j:hflc']
   },
   {
     id: 'analytics', name: 'Business analytics', pigment: 'cornflower',
@@ -42,7 +42,7 @@ SITE.palette = [
     id: 'marketing', name: 'Digital marketing', pigment: 'foam',
     text: 'Segmentation, storefronts, promotions and marketing analytics.',
     tools: ['Canva', 'Hootsuite'],
-    seenIn: ['w:the-well', 'w:pollo-campero', 'w:layers', 'w:mundo-bonito', 'j:google-dm']
+    seenIn: ['w:the-well', 'w:pollo-campero', 'j:google-dm']
   },
   {
     id: 'intl-bd', name: 'International business development', pigment: 'ember',

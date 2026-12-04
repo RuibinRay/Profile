@@ -106,7 +106,7 @@ SITE.travel = {
         { src: 'assets/media/travel/cri/cri-07.webp', w: 2048, h: 857, caption: 'Costa Rica' }
       ],
       videos: [],
-      related: ['j:ib', 'j:ccecc', 'j:mandarin-host', 'j:translator', 'j:mundo', 'w:mundo-bonito']
+      related: ['j:ib', 'j:ccecc', 'j:mandarin-host', 'j:translator', 'j:mundo']
     },
     {
       code: 'CHN', status: 'visited',
@@ -277,7 +277,7 @@ SITE.travel = {
         { src: 'assets/media/travel/usa/usa-01.webp', w: 1536, h: 2048, caption: 'Museum of Ice Cream' }
       ],
       videos: [],
-      related: ['j:deans-list', 'j:graduation', 'w:cambridgeside', 'w:duck-tours']
+      related: ['j:deans-list', 'j:graduation', 'w:duck-tours']
     },
     {
       code: 'CAN', status: 'visited',

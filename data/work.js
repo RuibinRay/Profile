@@ -129,7 +129,7 @@ SITE.work = [
       { title: 'Design system', kind: 'Design', url: 'https://github.com/RuibinRay/pura-vida/blob/main/docs/DESIGN_SYSTEM.md', note: 'Type, colour and layout rules' },
       { title: 'Art style', kind: 'Design', url: 'https://github.com/RuibinRay/pura-vida/blob/main/docs/ART_STYLE.md', note: 'How the plates and postcards are drawn' }
     ],
-    related: ['c:CRI', 's:ai', 's:data-science', 's:communication', 'w:sunflower-intelligence', 'w:mundo-bonito']
+    related: ['c:CRI', 's:ai', 's:data-science', 's:communication', 'w:sunflower-intelligence']
   },
   {
     id: 'vrfb-info', short: 'VRFB explained', constellation: 'digital', star: [0.16, 0.84], magnitude: 0.9,
@@ -596,47 +596,7 @@ SITE.work = [
       { title: 'The M&A model', kind: 'Model', note: 'Excel workbook — I can send it on request' }
     ],
     images: [], links: [],
-    related: ['s:finance', 'w:bbby', 'w:nvidia-model']
-  },
-  {
-    id: 'bbby', short: 'Bed Bath & Beyond forensics', constellation: 'finance', star: [0.72, 0.64], magnitude: 0.85,
-    title: 'Bed Bath & Beyond: could the bankruptcy have been seen coming?',
-    when: 'Spring 2026', org: 'Hult International Business School · Forensic Accounting',
-    context: 'Bed Bath & Beyond filed for bankruptcy in April 2023. Using its 10-K filings for fiscal 2020 to 2022, we asked whether standard forensic accounting models would have warned of the collapse, and whether the numbers had been manipulated on the way down.',
-    objective: 'Test the company’s last three years of financial statements for bankruptcy risk, earnings manipulation and earnings quality.',
-    role: 'One of a team of four.',
-    approach: [
-      'Altman Z-score — bankruptcy risk from working capital, retained earnings, operating profit, market value and sales',
-      'Beneish M-score — eight ratios that screen for earnings manipulation',
-      'Sloan accrual ratio — how much of reported earnings is backed by cash',
-      'Read against the trend in sales, margins, cash and equity from the three 10-Ks'
-    ],
-    tools: ['Excel', 'SEC 10-K filings'],
-    insights: [
-      'The decline was visible in the statements: net sales fell from $9.23 billion to $5.34 billion (−42%), gross margin from 33.8% to 22.7%, and cash from $1.35 billion to $66 million',
-      'Distress, not manipulation: the Beneish M-score stayed well below the manipulation threshold in the years it could be measured',
-      'The large negative accrual ratio in fiscal 2022 (about −68%) comes from non-cash losses such as $1.29 billion of impairments being larger than the cash burn — a sign of write-downs, not of inflated earnings',
-      'Checking the model mattered: a re-check of the workbook found a formula that carried values from one year into the next, which had made fiscal 2021 and 2022 look safe'
-    ],
-    results: [
-      'Altman Z-score, corrected: 3.95 (safe) in fiscal 2020, 4.12 (safe) in 2021 and −2.29 (distress) in 2022',
-      'A team report and workbook with all three models for fiscal 2020–2022'
-    ],
-    background: [
-      { text: 'Bed Bath & Beyond filed for Chapter 11 bankruptcy on 23 April 2023 and began winding down its 360 Bed Bath & Beyond and 120 buybuy BABY stores.',
-        sources: [{ label: 'Bed Bath & Beyond press release (SEC)', url: 'https://www.sec.gov/Archives/edgar/data/886158/000119312523111754/d465247dex991.htm' }] },
-      { text: 'The three models come from academic research: Edward Altman’s Z-score from a 1968 Journal of Finance paper on predicting bankruptcy; Messod Beneish’s M-score from a 1999 Financial Analysts Journal paper, which reported that it flagged about half of the manipulators before the manipulation was made public; and Richard Sloan’s 1996 Accounting Review paper on accruals, which found that earnings driven by accruals tend to persist less than earnings backed by cash.',
-        sources: [
-          { label: 'Journal of Finance, Sep 1968', url: 'https://afajof.org/issue/volume-23-issue-4/' },
-          { label: 'Financial Analysts Journal, 1999', url: 'https://rpc.cfainstitute.org/research/financial-analysts-journal/1999/the-detection-of-earnings-manipulation' },
-          { label: 'UC Berkeley Haas on Sloan (1996)', url: 'https://newsroom.haas.berkeley.edu/prof-richard-sloan-honored-top-accounting-award/' }
-        ] }
-    ],
-    documents: [
-      { title: 'The forensic accounting report and workbook', kind: 'Report', note: 'Team work — I can send it on request' }
-    ],
-    images: [], links: [],
-    related: ['s:finance', 'w:ma-model', 'w:nvidia-model']
+    related: ['s:finance', 'w:nvidia-model']
   },
   {
     id: 'nvidia-model', short: 'NVIDIA forecast model', constellation: 'finance', star: [0.56, 0.16], magnitude: 0.85,
@@ -810,83 +770,8 @@ SITE.work = [
     images: [], links: [],
     related: ['s:data-science', 's:analytics']
   },
-  {
-    id: 'layers', short: 'layers growth challenge', constellation: 'analytics', star: [0.12, 0.34], magnitude: 0.8,
-    title: 'layers: a zero-budget growth challenge',
-    when: 'Oct – Dec 2025', org: 'Hult Business Challenge, Boston',
-    context: 'A live challenge set by the founders of layers, an AI coaching app for iPhone. Teams had no budget and their own tracking links, and were ranked on the revenue they brought in.',
-    objective: 'Find people who would pay for the app, and reach them for free.',
-    role: 'One of a team of five.',
-    approach: [
-      'Tested students first: of 14 who scanned our code, 12 stopped at the paywall, so we dropped that audience',
-      'Pivoted to young mothers: posters at elementary-school gates and a TikTok A/B test of two audiences (mothers and entrepreneurs)',
-      'Led with transparent pricing, after learning that the price was what stopped people'
-    ],
-    tools: ['TikTok', 'QR tracking links'],
-    insights: [
-      'Willingness to pay, not awareness, was the barrier: people downloaded the app but did not start a trial'
-    ],
-    results: [
-      'Our tracked funnel: 50 visits, 17 installs, no trials and no paid subscriptions',
-      'An honest result: the campaign did not reach the challenge’s 30-download qualifying mark, and the lesson about pricing came from that'
-    ],
-    images: [], links: [],
-    related: ['j:layers', 's:marketing', 's:market-research']
-  },
 
   // ── Strategy & consulting ──────────────────────────────────────────────────────────────────
-  {
-    id: 'mundo-bonito', short: 'Mundo Bonito', constellation: 'strategy', star: [0.22, 0.56], magnitude: 0.85,
-    title: 'Mundo Bonito: a growth plan for an online store',
-    when: 'Dec 2024 – Jun 2025', org: 'Mundo Bonito E-Commerce Store, Costa Rica',
-    context: 'Mundo Bonito, a small online store in Costa Rica, run by a team of four. I was in charge of marketing.',
-    objective: 'Reach break-even and then profit: sales targets of ₡5,000,000 (Costa Rican colones) for one quarter and ₡6,000,000 for the next.',
-    role: 'Marketing lead: market research, ad campaigns and TikTok growth.',
-    approach: [
-      'Content: three TikTok and Instagram videos a week, and flash sales during TikTok Lives',
-      'A referral offer of 10% off for both sides, and starter packs for resellers',
-      'Service standards for the team, such as answering customers within 30 minutes',
-      'A plan in English and Chinese setting each person’s role, hours and targets'
-    ],
-    tools: ['TikTok', 'Instagram'],
-    insights: [], results: [],
-    documents: [
-      { title: 'The growth plan', kind: 'Plan', note: 'I can send it on request' }
-    ],
-    images: [], links: [],
-    related: ['j:mundo', 'c:CRI', 's:strategy', 's:marketing']
-  },
-  {
-    id: 'cambridgeside', short: 'CambridgeSide', constellation: 'strategy', star: [0.56, 0.22], magnitude: 0.9,
-    title: 'CambridgeSide: a destination to come back to',
-    when: 'Fall 2026', org: 'Hult Business Challenge · semi-finals',
-    context: 'CambridgeSide, a shopping centre in Cambridge, Massachusetts, has lost all its department-store anchors since 2018. In the Hult Business Challenge semi-finals our team took the brief on events and promotions: how to bring in residents, students and office workers, get them to explore, and make them come back.',
-    objective: 'Turn single-purpose trips into repeat visits, with a budget of $1 million.',
-    role: 'One of the team (Team 1).',
-    approach: [
-      'A site audit: we counted shoppers store by store — T.J. Maxx 30, Apple 27, Zara 18 — against 0 to 2 in each food-hall restaurant',
-      'A check of Cambridge’s demographics against the U.S. Census American Community Survey: for example, 80.8% of adults hold at least a bachelor’s degree',
-      'A benchmark: Boston’s Snowport holiday market (125+ small businesses and about 20 food vendors over seven weeks)'
-    ],
-    tools: ['Field audit', 'U.S. Census ACS data', 'Excel', 'PowerPoint'],
-    insights: [
-      'The anchors get in-and-out trips and the food hall is almost empty, so the problem is getting people to stay and wander, not to arrive'
-    ],
-    results: [
-      'Three proposals: a weekly Campus Night with student clubs and a $15 food-hall meal deal; a rewards app (check in, get a voucher, come back); and a winter holiday market',
-      'A $980,000 plan inside the $1 million budget: $450,000 for a lounge, $350,000 for events and $180,000 to bring the food area to life',
-      'KPIs to track it: check-ins, voucher redemptions, repeat visits, food-hall traffic against the 0–2 baseline, and time spent in the centre'
-    ],
-    background: [
-      { text: 'CambridgeSide opened in 1990 on the Lechmere Canal, just off the Charles River, and is run by New England Development. It has more than 80 stores in about a million square feet; several of its department-store anchors — Sears in 2018, Macy’s in 2020 — have closed, and since 2024 it has hosted Harry Potter: The Exhibition.',
-        sources: [{ label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/CambridgeSide' }] }
-    ],
-    documents: [
-      { title: 'The team’s pitch deck', kind: 'Deck', note: 'I can send it on request' }
-    ],
-    images: [], links: [],
-    related: ['c:USA', 's:strategy', 's:marketing', 'w:duck-tours']
-  },
   {
     id: 'duck-tours', short: 'Boston Duck Tours', constellation: 'strategy', star: [0.80, 0.74], magnitude: 0.85,
     title: 'Boston Duck Tours: the international guest’s journey',
@@ -917,7 +802,7 @@ SITE.work = [
       { title: 'The customer journey map', kind: 'Map', note: 'I can send it on request' }
     ],
     images: [], links: [],
-    related: ['c:USA', 's:strategy', 'w:cambridgeside']
+    related: ['c:USA', 's:strategy']
   },
   {
     id: 'the-well', short: 'The Well on Maps', constellation: 'strategy', star: [0.40, 0.84], magnitude: 0.85,

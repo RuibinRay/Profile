@@ -89,7 +89,7 @@ SITE.journey = [
     summary: 'Strategy work for a Costa Rican online store.',
     details: ['Go-to-market and pricing strategy', 'Customer segmentation', 'Storefront redesign', 'Promotional testing'],
     story: '', photo: { src: '', alt: '' },
-    related: ['w:mundo-bonito', 'c:CRI', 's:strategy', 's:marketing']
+    related: ['c:CRI', 's:strategy', 's:marketing']
   },
   {
     id: 'google-dm', short: 'Google Digital Marketing', at: '2025-04', when: '2025', type: 'certification',
@@ -103,7 +103,7 @@ SITE.journey = [
     title: 'Zero-budget growth challenge', org: 'Hult Business Challenge, with layers', place: 'Boston', country: 'USA',
     summary: 'A live challenge from the founders of layers, an AI coaching app: find paying users with no budget.',
     details: ['Team of five, ranked on revenue', 'Dropped students after 12 of 14 stopped at the paywall', 'Pivoted to young mothers with school-gate posters and a TikTok A/B test'], story: '', photo: { src: '', alt: '' },
-    related: ['w:layers', 's:marketing', 's:market-research']
+    related: ['s:marketing', 's:market-research']
   },
   {
     id: 'upenn', short: 'UPenn Accounting', at: '2026-01', when: '2026', type: 'certification',
