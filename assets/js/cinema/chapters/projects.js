@@ -49,13 +49,12 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
         body,
         h('div', { class: 'btn-set' }, h('a', { class: 'pill pill--gold', href, text: cta }))));
     // Landing on a world: the planet spins up and comes forward while the pixels close in on it, then the
-    // world's page opens. A drag is not a click; a click with a modifier key opens a tab as usual; the calm
-    // version simply goes there.
+    // world's page opens. A drag is not a click; a click with a modifier key opens a tab as usual.
     const land = (e) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
       e.preventDefault();
       if (el.classList.contains('is-warping')) return;
-      if (calm) { window.dispatchEvent(new CustomEvent('rjy:leaving')); location.href = href; return; }
+      // every planet lands through the pixel cover, as Pixel World does, in the calm version too
       el.classList.add('is-warping'); planet.whirl();
       const r = globe.getBoundingClientRect();
       document.documentElement.classList.add('is-landing');
@@ -181,7 +180,6 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
     const href = a.getAttribute('href');
     if (href.charAt(0) !== '#') {
       e.preventDefault(); e.stopPropagation();
-      if (calm) { window.dispatchEvent(new CustomEvent('rjy:leaving')); location.href = href; return; }
       const r = a.getBoundingClientRect(), w = a.closest('[data-world-name]');
       a.classList.add('is-opening');
       leaveTo(href, { x: r.left + r.width / 2, y: r.top + r.height / 2 }, true, w ? w.dataset.worldName : '');

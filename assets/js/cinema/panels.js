@@ -146,6 +146,8 @@ export function createPanels({ RJY, SITE, h, engine, hooks }) {
     const list = SITE.journey.slice().sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0)), i = list.indexOf(e);
     RJY.sheet.open({
       kind: 'drawer', label: e.title,
+      // back on the film, at the lantern of the entry last read (← and → may have moved on from the one clicked)
+      onClose(why) { if (why === 'closed' && RJY.showLantern) setTimeout(() => RJY.showLantern(e.id), 90); },
       render(el) {
         const place = e.country ? h('a', { class: 'link', href: '#world/' + e.country, text: e.place || RJY.countryName(e.country) }) : (e.place || '');
         el.appendChild(h('div', { class: 'entry' },

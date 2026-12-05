@@ -148,7 +148,7 @@
   };
 
   /* ---------- sheet: country drawer or full chapter ---------- */
-  var sheet = null, lastFocus = null, onCloseCb = null;
+  var sheet = null, lastFocus = null, onCloseCb = null, sheetY = null, sheetRestore = null;
   function focusables(root) {
     return Array.prototype.filter.call(root.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'), function (el) { return el.offsetParent !== null || el === document.activeElement; });
   }
@@ -164,7 +164,12 @@
       var title = body.querySelector('h2, h1');
       if (title) { title.id = 'sheet-title'; }
       panel.setAttribute('aria-label', opts.label || (title ? title.textContent : 'Details'));
-      if (!wasOpen) { lastFocus = document.activeElement; RJY.lockScroll(true); }
+      if (!wasOpen) {
+        lastFocus = document.activeElement; sheetY = window.scrollY; RJY.lockScroll(true);
+        // while a detail is open the page decides where it stands: the browser's own scroll restoring on Back
+        // would otherwise put it back, a moment later, where the detail was first opened
+        if ('scrollRestoration' in history && sheetRestore == null) { sheetRestore = history.scrollRestoration; try { history.scrollRestoration = 'manual'; } catch (e) {} }
+      }
       sheet.inert = false; sheet.removeAttribute('inert');
       sheet.classList.add('is-open');
       panel.scrollTop = 0;
@@ -176,6 +181,11 @@
       sheet.classList.remove('is-open');
       sheet.inert = true; sheet.setAttribute('inert', '');
       RJY.lockScroll(false);
+      // closing by Back steps the address to a section (#experience), and the browser jumps to that anchor:
+      // put the page back where it was when the detail opened
+      var y = sheetY; sheetY = null;
+      if (y != null) { RJY.scrollNow(y); requestAnimationFrame(function () { RJY.scrollNow(y); }); setTimeout(function () { RJY.scrollNow(y); }, 60); }
+      setTimeout(function () { if (sheetRestore != null && !(sheet && sheet.classList.contains('is-open'))) { try { history.scrollRestoration = sheetRestore; } catch (e) {} sheetRestore = null; } }, 1500);
       var cb = onCloseCb; onCloseCb = null;
       if (cb) cb('closed');
       if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }

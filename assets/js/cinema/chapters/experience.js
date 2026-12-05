@@ -120,6 +120,14 @@ export function build({ ui, SITE, RJY, h, beat, at, engine, calm }) {
     const u = Math.min(1, Math.max(0, (it.x + W * 0.12) / (trackW - W * 0.5 + S * 0.35 + W * 0.12)));
     engine.travel(at(A + (B - A) * u), { cut: Math.abs(engine.t - at(A + (B - A) * u)) > 1.6 });
   }));
+  // a closed entry returns to its lantern: the camera stands with that lantern in the middle of the screen
+  RJY.showLantern = (id) => {
+    const it = items.find((x) => x.e.id === id); if (!it || !engine.travel) return;
+    const sx = it.a.getBoundingClientRect().left;
+    if (Math.abs(sx - W * 0.5) < S * 0.6 && engine.chapter && engine.chapter.id === 'experience') return;   // already there
+    const u = Math.min(1, Math.max(0, (it.x + W * 0.12) / (trackW - W * 0.5 + S * 0.35 + W * 0.12)));
+    engine.travel(at(A + (B - A) * u));
+  };
   void uOf; void calm;
 
   beat(head, 0.6, 1.5);
