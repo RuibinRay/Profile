@@ -64,16 +64,16 @@ export const SHOTS = [
   // 2a. About. Out of the star into the night sky beside the flying house, under the crescent moon; a slow
   // arc round the house, then in toward the two people at its window and on its steps.
   { id: 'house', painting: 'house', detail: 'star', keys: [
-    k('home', 1.9, { x: 0.74, y: 0.22, z: 3.2, d: 0.0, ex: 1.25 }),
-    k('about', 0.35, { x: 0.60, y: 0.40, z: 1.22, d: 0.0, dim: 0.05, ox: -0.45 }),
+    k('home', 1.9, { x: 0.755, y: 0.215, z: 6.0, d: 0.0, ex: 1.4 }),
+    k('about', 0.35, { x: 0.64, y: 0.34, z: 1.75, d: 0.0, dim: 0.05, ox: -0.45 }),
     k('about', 0.9, { x: 0.50, y: 0.48, z: 1.04, d: 0.1, dim: 0.26, ox: -0.1, f: 0.45, b: 1.0 }),
     k('about', 1.55, { x: 0.50, y: 0.50, z: 1.22, d: 0.25, dim: 0.30, ox: 0.3, f: 0.45, b: 1.4 }),
     k('about', 2.0, { x: 0.50, y: 0.55, z: 1.6, d: 0.4, dim: 0.16, ox: 0.5, f: 0.62, b: 1.0 }),
-    k('about', 2.65, { x: 0.49, y: 0.62, z: 2.1, d: 0.5, ox: 0.6, f: 0.62 })
+    k('about', 2.65, { x: 0.36, y: 0.50, z: 3.4, d: 0.5, ox: 0.6, f: 0.62 })
   ] },
   // 2b. The blossom tree: focus on the tree, then a pan to the mountains with the focus pulled out to them.
   { id: 'blossom', painting: 'blossom', detail: 'sun', keys: [
-    k('about', 2.0, { x: 0.30, y: 0.62, z: 1.55, d: 0.0, ox: -0.5 }),
+    k('about', 2.0, { x: 0.30, y: 0.40, z: 3.0, d: 0.0, ox: -0.5 }),
     k('about', 2.65, { x: 0.30, y: 0.58, z: 1.30, d: 0.1, dim: 0.26, ox: -0.3, f: 0.9, b: 1.2 }),
     k('about', 3.3, { x: 0.33, y: 0.60, z: 1.42, d: 0.25, dim: 0.30, ox: 0.0, f: 0.9, b: 1.6 }),
     k('about', 3.85, { x: 0.62, y: 0.40, z: 1.25, d: 0.2, dim: 0.34, ox: 0.4, f: 0.1, b: 1.6 }),
@@ -107,11 +107,11 @@ export const SHOTS = [
     k('energy', 2.0, { x: 0.60, y: 0.50, z: 1.22, d: 0.35, dim: 0.44, ox: 0.2, f: 0.5, b: 1.2, warm: 0.35 }),
     k('energy', 3.6, { x: 0.45, y: 0.54, z: 1.28, d: 0.4, dim: 0.44, ox: 0.5, f: 0.5, b: 1.2, warm: 0.4 }),
     k('energy', 3.75, { x: 0.45, y: 0.56, z: 1.3, d: 0.4, dim: 0.25, ox: 0.4, b: 0.6, warm: 0.45 }),
-    k('skills', 0.3, { x: 0.45, y: 0.66, z: 1.6, d: 0.5, warm: 0.5 })
+    k('skills', 0.3, { x: 0.33, y: 0.16, z: 3.2, d: 0.5, warm: 0.5 })
   ] },
   // 7. Skills. Down the terraces with the water, then a tilt up from the pools to the stars.
   { id: 'terraces', painting: 'terraces', detail: 'star', keys: [
-    k('energy', 3.75, { x: 0.50, y: 0.60, z: 1.5, d: 0.0 }),
+    k('energy', 3.75, { x: 0.50, y: 0.72, z: 2.6, d: 0.0 }),
     k('skills', 0.3, { x: 0.50, y: 0.55, z: 1.08, d: 0.1, dim: 0.22, ox: -0.4 }),
     k('skills', 1.1, { x: 0.44, y: 0.58, z: 1.3, d: 0.3, dim: 0.46, ox: -0.1, f: 0.5, b: 1.2 }),
     k('skills', 2.6, { x: 0.60, y: 0.66, z: 1.35, d: 0.35, dim: 0.48, ox: 0.3, f: 0.65, b: 1.2 }),
@@ -122,7 +122,7 @@ export const SHOTS = [
   // 8. Contact. Back through a star to the night ocean; the camera pulls out to the whole sky, where every
   //    star is a way to get in touch, and on to the first frame.
   { id: 'return', painting: 'ocean', detail: 'spiral', keys: [
-    k('skills', 3.3, { x: 0.49, y: 0.30, z: 3.2, d: 0.0, glow: 1.5 }),
+    k('skills', 3.3, { x: 0.49, y: 0.30, z: 5.0, d: 0.0, glow: 1.5 }),
     k('contact', 0.35, { x: 0.50, y: 0.30, z: 1.20, d: 0.1, dim: 0.22, glow: 1.6, sat: 1.12 }),
     k('contact', 1.0, { x: 0.50, y: 0.40, z: 1.06, d: 0.12, dim: 0.30, glow: 1.6, sat: 1.12 }),
     k('contact', 2.0, { x: 0.50, y: 0.48, z: 1.02, d: 0.08, dim: 0.34, glow: 1.5, sat: 1.1, px: 0.30 }),
@@ -134,16 +134,16 @@ export const SHOTS = [
 // the light opens from `a`, and the new painting is first seen around `b`. `edge` is the colour of
 // the transition's leading edge at its start and at its end.
 export const TRANSITIONS = [
-  { from: 'night',    to: 'house',    type: 'portal',  a: 'star',   b: 'star',   span: [T('home', 1.9),       T('about', 0.35)],      edge: ['#fff1c2', '#f9c84a'] },
-  { from: 'house',    to: 'blossom',  type: 'brush',   dir: [1, 0.18],           span: [T('about', 2.0),      T('about', 2.65)],      edge: ['#f9c84a', '#ffb3cd'] },
-  { from: 'blossom',  to: 'lanterns', type: 'petals',  dir: [1, 0.35],           span: [T('about', 4.2),      T('experience', 0.3)],  edge: ['#ff9dc0', '#ffcf7a'] },
+  { from: 'night',    to: 'house',    type: 'nova',    a: 'star',   b: 'star',   span: [T('home', 1.9),       T('about', 0.35)],      edge: ['#fff1c2', '#f9c84a'], hold: true },
+  { from: 'house',    to: 'blossom',  type: 'gust',    a: 'swirl',  b: 'crown',  dir: [1, 0.18], span: [T('about', 2.0), T('about', 2.65)], edge: ['#e9dcff', '#ffb3cd'], hold: true },
+  { from: 'blossom',  to: 'lanterns', type: 'petals',  a: 'crown',  dir: [1, 0.35],           span: [T('about', 4.2),      T('experience', 0.3)],  edge: ['#ff9dc0', '#ffcf7a'] },
   { from: 'lanterns', to: 'bookshop', type: 'lantern', a: 'gaze',   b: 'tunnel', span: [T('experience', 4.2), T('projects', 0.3)],   edge: ['#ffcf7a', '#f9c84a'] },
   { from: 'bookshop', to: 'field',    type: 'portal',  a: 'tunnel', b: 'sun',    span: [T('projects', 4.4),   T('energy', 0.35)],     edge: ['#ffe9a8', '#f9c84a'] },
-  { from: 'field',    to: 'terraces', type: 'pour',    dir: [0.12, 1],           span: [T('energy', 3.75),    T('skills', 0.3)],      edge: ['#f6c443', '#7fdbe6'] },
-  { from: 'terraces', to: 'return',   type: 'star',    a: 'star',   b: 'spiral', span: [T('skills', 3.3),     T('contact', 0.35)],    edge: ['#fff6d6', '#f6c443'] }
+  { from: 'field',    to: 'terraces', type: 'gust',    a: 'cloud',  b: 'pools',  dir: [1, 0.1], span: [T('energy', 3.75), T('skills', 0.3)], edge: ['#fff1c9', '#f3c24a'], hold: true },
+  { from: 'terraces', to: 'return',   type: 'nova',    a: 'star',   b: 'spiral', span: [T('skills', 3.3),     T('contact', 0.35)],    edge: ['#fff6d6', '#f6c443'], hold: true }
 ];
-// the lighter stage knows three ways to change pictures; every transition belongs to one of them
-const FAMILY = { portal: 'portal', star: 'portal', lantern: 'portal', swirl: 'swirl', brush: 'wipe', pour: 'wipe', petals: 'wipe' };
+// the lighter stage knows five ways to change pictures; every transition belongs to one of them
+const FAMILY = { portal: 'portal', star: 'portal', lantern: 'portal', swirl: 'swirl', brush: 'wipe', pour: 'wipe', petals: 'wipe', nova: 'nova', gust: 'gust' };
 
 SHOTS.forEach((s, i) => { s.index = i; s.in = s.keys[0].t; s.out = s.keys[s.keys.length - 1].t; });
 TRANSITIONS.forEach((tr) => {

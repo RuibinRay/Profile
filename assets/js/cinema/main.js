@@ -18,7 +18,7 @@ import { createChrome } from './chrome.js';
 import { createPanels } from './panels.js?v=20261204j';
 import { buildBrushwork } from './brush-motifs.js';
 import { createBrush } from './brush.js';
-import * as home from './chapters/home.js';
+import * as home from './chapters/home.js?v=20261207e';
 import * as about from './chapters/about.js?v=20261204g';
 import * as experience from './chapters/experience.js?v=20261204j';
 import * as projects from './chapters/projects.js?v=20261204j';

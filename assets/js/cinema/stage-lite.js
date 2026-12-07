@@ -15,6 +15,7 @@ import { best } from './formats.js';
 import { createFlatGlobe } from './globe-flat.js';
 
 // one jagged edge, reused for every brush sweep: how far each "bristle" runs ahead (fractions of the screen)
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const BRISTLES = [0.00, 0.07, 0.02, 0.11, 0.05, 0.14, 0.03, 0.09, 0.01, 0.12, 0.06, 0.10, 0.04];
 
 export function createLiteStage(root, opts = {}) {
@@ -23,7 +24,12 @@ export function createLiteStage(root, opts = {}) {
   root.innerHTML = '';
   const ring = document.createElement('div'); ring.className = 'lite__ring';
   const dimEl = document.createElement('div'); dimEl.className = 'lite__dim';
-  root.appendChild(ring); root.appendChild(dimEl);
+  // the burst of a star and the cloud of a gust, with a handful of petals blown across it
+  const burst = document.createElement('div'); burst.className = 'lite__burst';
+  const cloud = document.createElement('div'); cloud.className = 'lite__cloud';
+  const petals = [];
+  for (let i = 0; i < 16; i++) { const e = document.createElement('i'); e.className = 'lite__petal'; cloud.appendChild(e); petals.push({ e, x: rnd(i), y: rnd(i + 40), s: 0.6 + rnd(i + 80) * 0.8, v: 0.7 + rnd(i + 120) * 0.6 }); }
+  root.appendChild(ring); root.appendChild(burst); root.appendChild(cloud); root.appendChild(dimEl);
   // the globe of chapter four, drawn without WebGL (globe-flat.js)
   const globe = createFlatGlobe(root);
   let W = 1, H = 1;
@@ -106,8 +112,40 @@ export function createLiteStage(root, opts = {}) {
       const tr = sc.tr, m = sc.mix, g = ease.smooth(m);
       dim = lerp(camA.dim, camB.dim, g);
       state.shotB = sc.b; state.camB = camB; state.mix = g;
-      let clip = '', op = 1, ringOp = 0;
+      let clip = '', op = 1, ringOp = 0, burstOp = 0, cloudOp = 0;
       if (calm) op = g;
+      else if (tr.family === 'nova' || tr.family === 'gust') {
+        // the camera falls into a point (a star, a cloud) and the next painting comes out of it
+        const o = toScreen(camA, PAINTINGS[sc.a.painting].aspect, W, H, anchorOf(sc.a.painting, tr.a));
+        const ox = Math.min(W, Math.max(0, o.x)), oy = Math.min(H, Math.max(0, o.y));
+        const at = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
+        A.el.style.transformOrigin = at; B.el.style.transformOrigin = at;
+        const zin = ease.smooth(Math.min(1, m / (tr.family === 'nova' ? 0.5 : 0.62)));
+        const out = 1 - Math.pow(1 - ease.smooth(Math.max(0, (m - 0.4) / 0.6)), 2.2);
+        if (tr.family === 'nova') {
+          A.el.style.transform = `scale(${(1 + zin * zin * 1.6).toFixed(3)})`;
+          B.el.style.transform = `scale(${(2.6 - out * 1.6).toFixed(3)})`;
+          const r = Math.pow(ease.smooth(Math.max(0, (m - 0.42) / 0.58)), 1.25) * Math.hypot(W, H) * 1.1;
+          clip = `circle(${Math.max(0, r).toFixed(1)}px at ${at})`;
+          const boom = ease.smooth(Math.min(1, Math.max(0, (m - 0.34) / 0.13))) * (1 - ease.smooth(Math.min(1, Math.max(0, (m - 0.52) / 0.34))));
+          burstOp = Math.max(boom, zin * 0.35 * (m < 0.5 ? 1 : 0));
+          burst.style.transform = `translate3d(${ox.toFixed(1)}px,${oy.toFixed(1)}px,0) scale(${(0.4 + boom * 3.2 + zin).toFixed(3)})`;
+          ringOp = m > 0.4 ? Math.sin(Math.PI * Math.min(1, (m - 0.4) / 0.55)) : 0;
+          ring.style.transform = `translate3d(${ox.toFixed(1)}px,${oy.toFixed(1)}px,0) scale(${(Math.max(0, r) / 100).toFixed(3)})`;
+        } else {
+          A.el.style.transform = `rotate(${(zin * zin * 12).toFixed(2)}deg) scale(${(1 + zin * zin * 1.5).toFixed(3)})`;
+          const z = 1 - out;
+          B.el.style.transform = `rotate(${(-z * z * 10).toFixed(2)}deg) scale(${(1 + z * z * 1.6).toFixed(3)})`;
+          op = ease.smooth(Math.min(1, Math.max(0, (m - 0.4) / 0.22)));
+          cloudOp = Math.sin(Math.PI * m);
+          cloud.style.setProperty('--tint', tr.edge ? tr.edge[1] : '#ffb3cd');
+          const dir = tr.dir || [1, 0];
+          petals.forEach((pt, i) => {
+            const k = (pt.x + m * 1.9 * pt.v) % 1.4 - 0.2, y = pt.y + Math.sin(m * 6 + i) * 0.04 + dir[1] * m * 0.4;
+            pt.e.style.transform = `translate3d(${(k * W).toFixed(1)}px,${(y * H).toFixed(1)}px,0) rotate(${((m * 540 + i * 47) % 360).toFixed(0)}deg) scale(${pt.s.toFixed(2)})`;
+          });
+        }
+      }
       else if (tr.family === 'portal') {
         const o = toScreen(camA, PAINTINGS[sc.a.painting].aspect, W, H, anchorOf(sc.a.painting, tr.a));
         const ox = lerp(Math.min(W, Math.max(0, o.x)), W / 2, g * 0.6), oy = lerp(Math.min(H, Math.max(0, o.y)), H / 2, g * 0.6);
@@ -123,9 +161,11 @@ export function createLiteStage(root, opts = {}) {
       B.el.style.clipPath = clip; B.el.style.webkitClipPath = clip;
       B.el.style.opacity = op;
       ring.style.opacity = ringOp;
-    } else ring.style.opacity = 0;
-    const swirling = !!(sc.b && !calm && sc.tr.family === 'swirl');
-    if (!swirling && wasSwirling) Object.keys(pool).forEach((id) => { pool[id].el.style.transform = ''; });
+      burst.style.opacity = burstOp.toFixed(3);
+      cloud.style.opacity = cloudOp.toFixed(3);
+    } else { ring.style.opacity = 0; burst.style.opacity = 0; cloud.style.opacity = 0; }
+    const swirling = !!(sc.b && !calm && /^(swirl|nova|gust)$/.test(sc.tr.family));
+    if (!swirling && wasSwirling) Object.keys(pool).forEach((id) => { pool[id].el.style.transform = ''; pool[id].el.style.transformOrigin = ''; });
     wasSwirling = swirling;
     // show only the layers on stage, the incoming one on top
     if (shownA !== A || shownB !== B) {

@@ -48,7 +48,7 @@ const DUST = {
   terraces: ['#e8fbff', '#bfe9ff', 0.28, 4, 0.006, 0.008, 1.0, 0],
   return:   ['#f6c443', '#fff6d6', 0.70, 6, 0.003, 0.008, 1.0, 0]
 };
-const TYPE = { portal: 0, brush: 1, pour: 1, swirl: 2, star: 3, petals: 4, lantern: 5 };
+const TYPE = { portal: 0, brush: 1, pour: 1, swirl: 2, star: 3, petals: 4, lantern: 5, nova: 7, gust: 8 };
 
 export function createGLStage(canvas, opts = {}) {
   let renderer;
@@ -454,12 +454,13 @@ export function createGLStage(canvas, opts = {}) {
       const tr = sc.tr, kind = TYPE[tr.type] || 0;
       // the portals and the petals pace themselves; the sweeps ease in and out
       mix = (kind === 0 || kind >= 3) ? sc.mix : ease.smooth(sc.mix);
+      // the star and the cloud keep their point still: the camera falls straight into it
       uniforms.uType.value = kind;
       if (opts.reduced) { mix = ease.smooth(sc.mix); uniforms.uType.value = 6; }      // the gentle film cross-fades
       if (tr.a) {
         const o = toScreen(camA, PAINTINGS[sc.a.painting].aspect, W, H, anchorOf(sc.a.painting, tr.a));
         // the light opens where the old painting's anchor is, and drifts to the centre as it grows
-        const k = ease.smooth(sc.mix);
+        const k = tr.hold ? 0 : ease.smooth(sc.mix);
         uniforms.uOrigin.value.set(lerp(Math.min(1.1, Math.max(-0.1, o.x / W)), 0.5, k * 0.6), lerp(Math.min(1.1, Math.max(-0.1, 1 - o.y / H)), 0.5, k * 0.6));
       } else uniforms.uOrigin.value.set(0.5, 0.5);
       if (tr.dir) uniforms.uDir.value.set(tr.dir[0], -tr.dir[1]);
@@ -474,6 +475,7 @@ export function createGLStage(canvas, opts = {}) {
       dShape = lerp(dShape, db[7], ease.smooth(span(sc.mix, 0.6, 1)));
       // blossom and poured gold fill the air while they carry one painting into the next
       if (tr.type === 'petals' || tr.type === 'pour') { const surge = Math.sin(Math.PI * sc.mix); dAmt *= 1 + 2.2 * surge; dSize *= 1 + 0.5 * surge; }
+      if (tr.type === 'gust') dAmt *= 1 - 0.8 * Math.sin(Math.PI * sc.mix);      // the cloud swallows the dust
       state.shotB = sc.b; state.camB = camB;
     }
     state.mix = mix; state.dim = dim;

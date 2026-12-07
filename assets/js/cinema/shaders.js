@@ -224,6 +224,26 @@ float petals(vec2 suv, float m, float scale, float seed, vec2 dir, out float rim
   return mask;
 }
 
+// petals (or golden chaff) carried on the wind: a scatter of small turning shapes sliding along dir
+float flyers(vec2 suv, float m, float scale, float seed, vec2 dir) {
+  vec2 q = suv * vec2(uAspect, 1.0) * scale - dir * vec2(1.0, 1.0) * (m * scale * 1.8) + seed;
+  q.y += sin(q.x * 0.9 + m * 7.0) * 0.25;
+  vec2 cell = floor(q), f = fract(q) - 0.5;
+  float h1 = hash(cell + seed), h2 = hash(cell * 1.31 + seed + 7.0);
+  if (h1 > 0.3) return 0.0;
+  vec2 r = rot(f - (vec2(h1 * 2.0, h2) - 0.5) * 0.5, h2 * 6.2832 + m * 9.0);
+  float d = length(vec2(r.x, r.y * 2.1 + abs(r.x) * 0.5));
+  return 1.0 - smoothstep(0.11, 0.15, d);
+}
+// streaks of light running out from a point, like stars seen at warp speed
+float warp(float ang, float dist, float m) {
+  float a = ang * 0.15915 + 0.5;
+  float n = texture2D(tNoise, vec2(a * 3.0, 0.13)).r * 0.6 + texture2D(tNoise, vec2(a * 11.0, 0.61)).g * 0.4;
+  float line = smoothstep(0.55, 0.95, n);
+  float run = fract(dist * 1.6 - m * 3.0 + n * 3.0);
+  return line * smoothstep(0.0, 0.25, run) * (1.0 - smoothstep(0.25, 0.9, run)) * smoothstep(0.02, 0.25, dist);
+}
+
 void main() {
   vec2 suv = vUv;
   vec3 col;
@@ -237,9 +257,62 @@ void main() {
     float dist = length(p);
     float ang = atan(p.y, p.x);
     vec2 sa = suv, sb = suv;
-    float mask = 0.0, edge = 0.0, bloom = 0.0, flood = 0.0;
+    float mask = 0.0, edge = 0.0, bloom = 0.0, flood = 0.0, fog = 0.0;
+    vec3 add = vec3(0.0), fogCol = vec3(1.0), col0 = vec3(1.0);
+    float flyA = 0.0;
     vec3 ecol = mix(uEdgeA, uEdgeB, m);
-    if (uType > 5.5) {
+    if (uType > 6.5 && uType < 7.5) {
+      // nova: the camera falls into a star, the star bursts, and the new painting opens out of the light
+      float zin = smoothstep(0.0, 0.5, m);
+      vec2 pa = p / (1.0 + zin * zin * 1.6); pa.x /= uAspect; sa = uOrigin + pa;
+      add += ecol * warp(ang, dist, m) * zin * (1.0 - smoothstep(0.42, 0.55, m)) * 1.6;
+      bloom = exp(-dist * dist * 90.0 / (1.0 + zin * 9.0)) * zin * (1.0 - smoothstep(0.4, 0.5, m)) * 2.2;
+      // the burst: a white-hot core, a shock ring, and rays
+      float boom = smoothstep(0.34, 0.47, m) * (1.0 - smoothstep(0.52, 0.86, m));
+      float rs = max(0.0, m - 0.40) * 3.2;
+      float ring = exp(-abs(dist - rs) * 26.0) * step(0.40, m) * (1.0 - smoothstep(0.62, 0.95, m));
+      float rays = pow(texture2D(tNoise, vec2(ang * 0.32 + 0.5, 0.27)).r, 3.0) * exp(-dist * (2.6 - boom * 1.6));
+      vec3 hot = mix(vec3(1.0, 0.97, 0.9), ecol, 0.35);
+      add += hot * (ring * 1.4 + rays * boom * 1.6);
+      add += vec3(0.62, 0.48, 1.0) * ring * 0.5 * smoothstep(0.5, 0.7, m);
+      flood = boom * (0.55 + 0.45 * exp(-dist * 1.8));
+      // the new painting expands out of the point of light and settles
+      float g = smoothstep(0.42, 1.0, m);
+      float n = texture2D(tNoise, vec2(ang * 0.55, dist * 1.3)).r;
+      float e = dist - pow(g, 1.25) * 2.2 * max(uAspect, 1.0) + (n - 0.5) * 0.22 * (0.3 + g);
+      mask = 1.0 - smoothstep(-0.05, 0.05, e);
+      edge = exp(-abs(e) * 12.0) * (1.0 - g * 0.5);
+      vec2 pb = p / mix(2.6, 1.0, 1.0 - pow(1.0 - g, 2.2)); pb.x /= uAspect; sb = uOrigin + pb;
+    } else if (uType > 7.5) {
+      // gust: the camera is drawn into a cloud that winds up like the sky, the wind blows through
+      // carrying petals, and the next painting is found on the other side of the cloud
+      vec2 dir = normalize(uDir);
+      float fall = exp(-dist * 1.6);
+      float zin = smoothstep(0.0, 0.62, m);
+      vec2 pa = rot(p, zin * zin * 2.4 * fall) / (1.0 + zin * zin * 1.5); pa.x /= uAspect; sa = uOrigin + pa;
+      float zout = 1.0 - smoothstep(0.38, 1.0, m);
+      vec2 pb = rot(p, -zout * zout * 1.8 * fall) / (1.0 + zout * zout * 1.6); pb.x /= uAspect; sb = uOrigin + pb;
+      vec2 pp = (suv - 0.5) * vec2(uAspect, 1.0);
+      float along = dot(pp, dir), across = dot(pp, vec2(-dir.y, dir.x));
+      float dens = sin(3.14159 * m);
+      // soft billows of cloud (three octaves of the noise, large and slow), thickening towards the middle
+      // of the change and thinning as the new place appears
+      float cl = texture2D(tNoise, pp * 0.045 - dir * m * 0.05).g * 0.5 + texture2D(tNoise, pp * 0.1 + dir * m * 0.09 + 0.3).b * 0.3
+               + texture2D(tNoise, pp * 0.22 - dir * m * 0.2 + 0.6).r * 0.2;
+      float thick = pow(dens, 1.6);
+      fog = smoothstep(0.95 - thick * 0.75, 1.25 - thick * 0.75, cl + exp(-dist * 2.4) * 0.3 * thick) * 0.92;
+      // lit from above and warm at the rims, shadowed underneath, like Van Gogh's clouds
+      float lit = texture2D(tNoise, pp * 0.1 + dir * m * 0.09 + vec2(0.3, 0.32)).b - texture2D(tNoise, pp * 0.1 + dir * m * 0.09 + 0.3).b;
+      fogCol = mix(vec3(0.62, 0.64, 0.86), vec3(1.0, 0.98, 0.95), smoothstep(0.25, 0.75, cl)) + uEdgeB * clamp(lit * 1.5, -0.1, 0.25);
+      fogCol = mix(fogCol, mix(uEdgeA, uEdgeB, m), 0.15);
+      mask = smoothstep(0.42, 0.58, m + (cl - 0.5) * 0.55);
+      // wind lines, long and thin like brush strokes in the sky
+      float wl = texture2D(tNoise, vec2(along * 0.05 - m * 0.35, across * 0.9)).r;
+      add += vec3(1.0, 0.98, 0.96) * smoothstep(0.72, 0.92, wl) * dens * 0.35 * (1.0 - fog * 0.6);
+      float fl = max(flyers(suv, m, 6.0, 1.0, dir), flyers(suv + 0.31, m * 1.25, 10.0, 5.0, dir) * 0.85);
+      vec3 petal = uEdgeB * (0.85 + 0.15 * hash(floor(suv * 40.0)));
+      col0 = petal; flyA = fl * smoothstep(0.05, 0.25, m) * (1.0 - smoothstep(0.82, 1.0, m));
+    } else if (uType > 5.5) {
       // the gentle film: one painting simply fades into the next
       mask = m;
     } else if (uType < 0.5 || (uType > 2.5 && uType < 3.5) || uType > 4.5) {
@@ -261,6 +334,7 @@ void main() {
       sa = uOrigin + pr;
       bloom = exp(-dist * dist * (7.0 - 5.0 * m)) * sin(3.14159 * m);
       if (uType > 4.5) flood = pow(sin(3.14159 * m), 1.4) * (0.55 + 0.45 * exp(-dist * 1.4));
+      add += ecol * warp(ang, dist, m) * sin(3.14159 * min(1.0, m * 1.6)) * (1.0 - mask) * 1.2;
     } else if (uType < 1.5) {
       // brush / pour: a loaded brush sweeps across, every bristle running a little ahead or behind
       vec2 dir = normalize(uDir);
@@ -294,6 +368,7 @@ void main() {
       float m2 = petals(suv + 0.37, m, 8.5, 11.0, dir, r2);
       mask = max(m1, m2);
       edge = max(r1, r2) * (1.0 - mask * 0.6);
+      add += ecol * flyers(suv, m, 9.0, 2.0, dir) * sin(3.14159 * m) * 0.9;
     }
     vec3 ca = mask < 1.0 ? paintA(sa) : vec3(0.0);
     vec3 cb = mask > 0.0 ? paintB(sb) : vec3(0.0);
@@ -302,6 +377,9 @@ void main() {
     col += ecol * edge * lit * 0.6;
     col += ecol * bloom * 0.7;
     col = mix(col, ecol * 1.08, flood * 0.72);
+    col = mix(col, fogCol, fog);
+    col += add;
+    col = mix(col, col0, flyA);
   }
   float l = lum(col);
   col = mix(vec3(l), col, uGrade.y);
