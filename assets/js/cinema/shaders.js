@@ -34,7 +34,8 @@ uniform vec4 uDetA, uDetB;     // close-up: left, top, size (fractions of the pa
 uniform vec4 uLensA, uLensB;   // orbit x, orbit y, depth in focus, softness of the rest
 uniform vec2 uPar;             // pointer parallax
 uniform float uAspect, uTime, uFlowT, uMix, uType, uRelief, uMotion, uWarm;
-uniform vec2 uOrigin, uDir;    // where the transition opens (screen uv, y up) and which way it sweeps
+uniform vec2 uOrigin, uDir;
+uniform vec2 uOriginB;           // where the incoming painting's own anchor (its star) is on screen    // where the transition opens (screen uv, y up) and which way it sweeps
 uniform vec4 uGrade;           // dim, saturation, vignette, exposure
 uniform vec3 uGold, uEdgeA, uEdgeB;
 // the paint the brush has laid into each painting (brush.js): one texture holding two layers side by side
@@ -282,7 +283,14 @@ void main() {
       float e = dist - pow(g, 1.25) * 2.2 * max(uAspect, 1.0) + (n - 0.5) * 0.22 * (0.3 + g);
       mask = 1.0 - smoothstep(-0.05, 0.05, e);
       edge = exp(-abs(e) * 12.0) * (1.0 - g * 0.5);
-      vec2 pb = p / mix(2.6, 1.0, 1.0 - pow(1.0 - g, 2.2)); pb.x /= uAspect; sb = uOrigin + pb;
+      // the new painting's own star sits in the heart of the burst, and the camera pulls back from it
+      float w = 1.0 - pow(1.0 - g, 2.2), zb = mix(2.6, 1.0, w);
+      vec2 pb = p / zb; pb.x /= uAspect; sb = mix(uOriginB, uOrigin, w) + pb;
+      vec2 sp = uOrigin + (uOriginB - mix(uOriginB, uOrigin, w)) * zb;
+      vec2 ds = (suv - sp) * vec2(uAspect, 1.0);
+      float sd = dot(ds, ds);
+      float twinkle = exp(-sd * 260.0) + 0.35 * exp(-abs(ds.x) * 90.0 - abs(ds.y) * 9.0) + 0.35 * exp(-abs(ds.y) * 90.0 - abs(ds.x) * 9.0);
+      add += hot * twinkle * mask * smoothstep(0.42, 0.55, m) * (1.0 - smoothstep(0.7, 1.0, m)) * 1.6;
     } else if (uType > 7.5) {
       // gust: the camera is drawn into a cloud that winds up like the sky, the wind blows through
       // carrying petals, and the next painting is found on the other side of the cloud

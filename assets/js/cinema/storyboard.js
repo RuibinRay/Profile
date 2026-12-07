@@ -65,7 +65,7 @@ export const SHOTS = [
   // arc round the house, then in toward the two people at its window and on its steps.
   { id: 'house', painting: 'house', detail: 'star', keys: [
     k('home', 1.9, { x: 0.755, y: 0.215, z: 6.0, d: 0.0, ex: 1.4 }),
-    k('about', 0.35, { x: 0.64, y: 0.34, z: 1.75, d: 0.0, dim: 0.05, ox: -0.45 }),
+    k('about', 0.35, { x: 0.72, y: 0.25, z: 2.6, d: 0.0, dim: 0.05, ox: -0.45 }),
     k('about', 0.9, { x: 0.50, y: 0.48, z: 1.04, d: 0.1, dim: 0.26, ox: -0.1, f: 0.45, b: 1.0 }),
     k('about', 1.55, { x: 0.50, y: 0.50, z: 1.22, d: 0.25, dim: 0.30, ox: 0.3, f: 0.45, b: 1.4 }),
     k('about', 2.0, { x: 0.50, y: 0.55, z: 1.6, d: 0.4, dim: 0.16, ox: 0.5, f: 0.62, b: 1.0 }),

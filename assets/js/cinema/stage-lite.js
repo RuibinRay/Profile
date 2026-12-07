@@ -124,11 +124,14 @@ export function createLiteStage(root, opts = {}) {
         const out = 1 - Math.pow(1 - ease.smooth(Math.max(0, (m - 0.4) / 0.6)), 2.2);
         if (tr.family === 'nova') {
           A.el.style.transform = `scale(${(1 + zin * zin * 1.6).toFixed(3)})`;
-          B.el.style.transform = `scale(${(2.6 - out * 1.6).toFixed(3)})`;
+          // the house's own star is held in the heart of the burst, then the camera pulls back from it
+          const ob = toScreen(camB, PAINTINGS[sc.b.painting].aspect, W, H, anchorOf(sc.b.painting, tr.b));
+          const zb = 2.6 - out * 1.6, tx = -(1 - out) * zb * (ob.x - ox), ty = -(1 - out) * zb * (ob.y - oy);
+          B.el.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${zb.toFixed(3)})`;
           const r = Math.pow(ease.smooth(Math.max(0, (m - 0.42) / 0.58)), 1.25) * Math.hypot(W, H) * 1.1;
           clip = `circle(${Math.max(0, r).toFixed(1)}px at ${at})`;
           const boom = ease.smooth(Math.min(1, Math.max(0, (m - 0.34) / 0.13))) * (1 - ease.smooth(Math.min(1, Math.max(0, (m - 0.52) / 0.34))));
-          burstOp = Math.max(boom, zin * 0.35 * (m < 0.5 ? 1 : 0));
+          burstOp = Math.max(boom, zin * 0.35 * (m < 0.5 ? 1 : 0), m > 0.45 ? 0.55 * (1 - out) : 0);
           burst.style.transform = `translate3d(${ox.toFixed(1)}px,${oy.toFixed(1)}px,0) scale(${(0.4 + boom * 3.2 + zin).toFixed(3)})`;
           ringOp = m > 0.4 ? Math.sin(Math.PI * Math.min(1, (m - 0.4) / 0.55)) : 0;
           ring.style.transform = `translate3d(${ox.toFixed(1)}px,${oy.toFixed(1)}px,0) scale(${(Math.max(0, r) / 100).toFixed(3)})`;

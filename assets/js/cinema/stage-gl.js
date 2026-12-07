@@ -235,7 +235,7 @@ export function createGLStage(canvas, opts = {}) {
     tNoise: { value: noise },
     uPar: { value: new THREE.Vector2() }, uAspect: { value: 1.78 }, uTime: { value: 0 }, uFlowT: { value: 0 },
     uMix: { value: 0 }, uType: { value: 0 }, uRelief: { value: tier.relief }, uMotion: { value: 1 }, uWarm: { value: 0 },
-    uOrigin: { value: new THREE.Vector2(0.5, 0.5) }, uDir: { value: new THREE.Vector2(1, 0) },
+    uOrigin: { value: new THREE.Vector2(0.5, 0.5) }, uDir: { value: new THREE.Vector2(1, 0) }, uOriginB: { value: new THREE.Vector2(0.5, 0.5) },
     uGrade: v4(0, 1, 0.55, 1), uGold: { value: new THREE.Color(0xf9c84a) },
     uEdgeA: { value: new THREE.Color(0xf9c84a) }, uEdgeB: { value: new THREE.Color(0xf9c84a) }
   };
@@ -463,6 +463,10 @@ export function createGLStage(canvas, opts = {}) {
         const k = tr.hold ? 0 : ease.smooth(sc.mix);
         uniforms.uOrigin.value.set(lerp(Math.min(1.1, Math.max(-0.1, o.x / W)), 0.5, k * 0.6), lerp(Math.min(1.1, Math.max(-0.1, 1 - o.y / H)), 0.5, k * 0.6));
       } else uniforms.uOrigin.value.set(0.5, 0.5);
+      if (tr.b) {
+        const ob = toScreen(camB, PAINTINGS[sc.b.painting].aspect, W, H, anchorOf(sc.b.painting, tr.b));
+        uniforms.uOriginB.value.set(Math.min(1.1, Math.max(-0.1, ob.x / W)), Math.min(1.1, Math.max(-0.1, 1 - ob.y / H)));
+      } else uniforms.uOriginB.value.copy(uniforms.uOrigin.value);
       if (tr.dir) uniforms.uDir.value.set(tr.dir[0], -tr.dir[1]);
       if (!tr._edge) tr._edge = [new THREE.Color((tr.edge && tr.edge[0]) || '#f9c84a'), new THREE.Color((tr.edge && tr.edge[1]) || '#f9c84a')];
       uniforms.uEdgeA.value.copy(tr._edge[0]); uniforms.uEdgeB.value.copy(tr._edge[1]);
