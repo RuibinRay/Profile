@@ -27,6 +27,10 @@ export function createLiteStage(root, opts = {}) {
   // the burst of a star and the cloud of a gust, with a handful of petals blown across it
   const burst = document.createElement('div'); burst.className = 'lite__burst';
   const cloud = document.createElement('div'); cloud.className = 'lite__cloud';
+  const puffFar = document.createElement('div'); puffFar.className = 'lite__puff lite__puff--far';
+  const puffNear = document.createElement('div'); puffNear.className = 'lite__puff';
+  cloud.appendChild(puffFar); cloud.appendChild(puffNear);
+  let tint = '';
   const petals = [];
   for (let i = 0; i < 16; i++) { const e = document.createElement('i'); e.className = 'lite__petal'; cloud.appendChild(e); petals.push({ e, x: rnd(i), y: rnd(i + 40), s: 0.6 + rnd(i + 80) * 0.8, v: 0.7 + rnd(i + 120) * 0.6 }); }
   root.appendChild(ring); root.appendChild(burst); root.appendChild(cloud); root.appendChild(dimEl);
@@ -117,7 +121,8 @@ export function createLiteStage(root, opts = {}) {
       else if (tr.family === 'nova' || tr.family === 'gust') {
         // the camera falls into a point (a star, a cloud) and the next painting comes out of it
         const o = toScreen(camA, PAINTINGS[sc.a.painting].aspect, W, H, anchorOf(sc.a.painting, tr.a));
-        const ox = Math.min(W, Math.max(0, o.x)), oy = Math.min(H, Math.max(0, o.y));
+        // the pivot stays well inside the screen, so a turning layer never uncovers a strip at an edge
+        const ox = Math.min(W * 0.82, Math.max(W * 0.18, o.x)), oy = Math.min(H * 0.82, Math.max(H * 0.18, o.y));
         const at = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
         A.el.style.transformOrigin = at; B.el.style.transformOrigin = at;
         const zin = ease.smooth(Math.min(1, m / (tr.family === 'nova' ? 0.5 : 0.62)));
@@ -139,10 +144,16 @@ export function createLiteStage(root, opts = {}) {
           A.el.style.transform = `rotate(${(zin * zin * 12).toFixed(2)}deg) scale(${(1 + zin * zin * 1.5).toFixed(3)})`;
           const z = 1 - out;
           B.el.style.transform = `rotate(${(-z * z * 10).toFixed(2)}deg) scale(${(1 + z * z * 1.6).toFixed(3)})`;
-          op = ease.smooth(Math.min(1, Math.max(0, (m - 0.4) / 0.22)));
-          cloudOp = Math.sin(Math.PI * m);
-          cloud.style.setProperty('--tint', tr.edge ? tr.edge[1] : '#ffb3cd');
+          // the swap happens while the cloud is thickest, so it is never seen
+          op = ease.smooth(Math.min(1, Math.max(0, (m - 0.34) / 0.32)));
+          cloudOp = Math.pow(Math.sin(Math.PI * m), 0.65);
+          const want = tr.edge ? tr.edge[1] : '#ffb3cd';
+          if (want !== tint) { tint = want; cloud.style.setProperty('--tint', want); }       // once per transition, never per frame
           const dir = tr.dir || [1, 0];
+          // the banks of cloud blow past with the wind, the near one faster, and swell as the camera enters
+          const sw = 1 + Math.sin(Math.PI * m) * 0.25;
+          puffFar.style.transform = `translate3d(${((0.07 - m * 0.14) * W * dir[0]).toFixed(1)}px,${((0.04 - m * 0.08) * H).toFixed(1)}px,0) scale(${sw.toFixed(3)})`;
+          puffNear.style.transform = `translate3d(${((0.13 - m * 0.26) * W * dir[0]).toFixed(1)}px,${((0.04 - m * 0.08) * H).toFixed(1)}px,0) scale(${(sw * 1.1).toFixed(3)})`;
           petals.forEach((pt, i) => {
             const k = (pt.x + m * 1.9 * pt.v) % 1.4 - 0.2, y = pt.y + Math.sin(m * 6 + i) * 0.04 + dir[1] * m * 0.4;
             pt.e.style.transform = `translate3d(${(k * W).toFixed(1)}px,${(y * H).toFixed(1)}px,0) rotate(${((m * 540 + i * 47) % 360).toFixed(0)}deg) scale(${pt.s.toFixed(2)})`;
@@ -168,7 +179,9 @@ export function createLiteStage(root, opts = {}) {
       cloud.style.opacity = cloudOp.toFixed(3);
     } else { ring.style.opacity = 0; burst.style.opacity = 0; cloud.style.opacity = 0; }
     const swirling = !!(sc.b && !calm && /^(swirl|nova|gust)$/.test(sc.tr.family));
-    if (!swirling && wasSwirling) Object.keys(pool).forEach((id) => { pool[id].el.style.transform = ''; pool[id].el.style.transformOrigin = ''; });
+    // while a layer zooms and turns it lives on its own compositor layer, so the phone does not repaint it every frame
+    if (swirling) { A.el.classList.add('is-moving'); if (B) B.el.classList.add('is-moving'); }
+    if (!swirling && wasSwirling) Object.keys(pool).forEach((id) => { const el = pool[id].el; el.style.transform = ''; el.style.transformOrigin = ''; el.classList.remove('is-moving'); });
     wasSwirling = swirling;
     // show only the layers on stage, the incoming one on top
     if (shownA !== A || shownB !== B) {

@@ -408,6 +408,167 @@ SITE.work = [
     related: ['s:web', 's:ai']
   },
   {
+    id: 'racimo', short: 'Racimo', constellation: 'digital', star: [0.30, 0.28], magnitude: 0.85,
+    featured: true, status: 'live', glyph: 'sun',
+    title: 'Racimo — Ripeness Is the Recipe',
+    tagline: 'A concept plantain chip brand from Talamanca, Costa Rica: one bunch cut on four days as it ripens, four chips, and a site that ripens as you scroll',
+    when: 'Nov 2026', org: 'Personal project · web design',
+    cover: { src: 'assets/media/work/racimo/hero.webp', w: 2048, h: 1280 },
+    context: 'Racimo is a concept brand, not a real company. It sells plantain chips from Talamanca, Costa Rica. One bunch of plantains (a racimo) is cut on four different days as it ripens, and each day makes a different chip: Verde (day 1), Pintón (day 5), Maduro (day 9) and Miel (day 12). The prices, nutrition figures and grower details on the site are placeholders.',
+    objective: 'Build a brand and a site where the product idea, ripeness, drives the design: the colours, the pack and the main scroll scene all follow the plantain from green to honey.',
+    role: 'Designed and built the brand and the site: the pack drawn in code, a 3D bag, a scroll-film engine, a page for each chip, and a script that generates the photos and films with AI.',
+    approach: [
+      'The hero is a time-lapse film of the bunch ripening, scrubbed frame by frame as you scroll',
+      'Every bag is a real-time three.js 3D bag wrapped in the label drawn in code: drag it to spin it, double-click to flip it, and it falls back to the flat drawing without WebGL',
+      'The four peel colours were sampled from the generated photos, so each photo, drawn bag and section background match; the scroll between days is blended in OKLab',
+      'All 33 photos and both scroll films were generated on Higgsfield (GPT Image, Soul Cinematic, Kling); the bag fronts drawn in code went in as reference images, so the label in every photo is the real design',
+      'A page for each chip, plus a breakdown page explaining every design decision and a shot sheet listing every prompt'
+    ],
+    tools: ['HTML & CSS', 'JavaScript', 'three.js', 'Lenis', 'Node.js', 'sharp', 'ffmpeg', 'Higgsfield (GPT Image, Kling)'],
+    insights: [],
+    results: ['Live: the home page, four chip pages, a design breakdown and a shot sheet'],
+    images: [],
+    links: [
+      { label: 'Open the site', url: 'https://ruibinray.github.io/WebDesign3/' },
+      { label: 'View the code', url: 'https://github.com/RuibinRay/WebDesign3' }
+    ],
+    related: ['s:web', 's:ai', 'c:CRI']
+  },
+  {
+    id: 'holdfast', short: 'Holdfast', constellation: 'digital', star: [0.62, 0.30], magnitude: 0.85,
+    featured: true, status: 'live', glyph: 'ripple',
+    title: 'Holdfast — Shoes That Don’t Let Go',
+    tagline: 'A concept shoe brand whose ten soles copy animals that grip, from kelp and geckos to cheetahs, with scroll films and 3D shoes that come apart',
+    when: 'Nov 2026', org: 'Personal project · web design',
+    cover: { src: 'assets/media/work/holdfast/hero.webp', w: 2048, h: 1280 },
+    context: 'Holdfast is a concept shoe brand, named after the root-like knot a kelp uses to grip bare rock through storms. It has two lines. Shore has four shoes that copy animals which never slip on wet ground: kelp, gecko, octopus and limpet. Sport has six, for running, basketball, soccer, hiking, trail and court, each copying an animal that grips at speed. The prices, grip ratings and friction figures are placeholders.',
+    objective: 'Turn the brief “Grip, or a better name” into a brand story and a site where each shoe’s tread is explained by the animal it was learned from.',
+    role: 'Designed and built the brand and the site: the tread system, the 3D shoe, the scroll scenes, one shoe page for all ten models, and the pipeline that generates the images, films and 3D models.',
+    approach: [
+      'The treads are defined once as data, and that one source draws both the 2D tread drawings and the lugs on the 3D shoe',
+      'A real-time three.js Kelp shoe comes apart layer by layer as you scroll (lugs, midsole, footbed, knit upper) and settles on the nearest step when you stop',
+      'The pinned Sport stage turns each sport’s textured 3D model (made with Tripo) from front to back while a large outlined word slides past and the tread draws itself',
+      'The Grip Lab plays a five-second film of each animal (gecko toes on glass, octopus suckers sealing) while that shoe’s tread draws line by line; phones get their own vertical hero film',
+      'About 76 images, films and 3D models were generated on Higgsfield and reviewed one by one; failed shots (snails instead of limpets, a mirrored end frame) were prompted again, and the 3D models were compressed from about 45 MB to 1–4.5 MB'
+    ],
+    tools: ['HTML & CSS', 'JavaScript', 'three.js', 'glTF-Transform', 'View Transitions API', 'Lenis', 'Node.js', 'sharp', 'ffmpeg', 'Higgsfield (GPT Image, Kling, Tripo)'],
+    insights: [],
+    results: ['Live: the home page with five pinned scroll scenes, and a page for each of the ten shoes'],
+    images: [],
+    links: [
+      { label: 'Open the site', url: 'https://ruibinray.github.io/WebDesign4/' },
+      { label: 'View the code', url: 'https://github.com/RuibinRay/WebDesign4' }
+    ],
+    related: ['s:web', 's:ai']
+  },
+  {
+    id: 'kalypt', short: 'Kalypt', constellation: 'digital', star: [0.90, 0.58], magnitude: 0.85,
+    featured: true, status: 'live', glyph: 'shot',
+    title: 'Kalypt — Cover Up',
+    tagline: 'A concept cyberpunk hoodie brand in pixel art: one cut, eight palettes, and Hex, a pixel chameleon who walks the site with you as you scroll',
+    when: 'Nov 2026', org: 'Personal project · web design',
+    cover: { src: 'assets/media/work/kalypt/hero.webp', w: 2048, h: 1280 },
+    context: 'Kalypt is a concept hoodie brand. The name comes from the Greek kalyptein, to cover. It sells one cut of hoodie in eight palettes, and its mascot is Hex, a veiled chameleon (Chamaeleo calyptratus, from the same root). The site is built like a game: a title screen, four “levels” and a stat sheet. The prices, fabric weights, sizes and drop date are placeholders.',
+    objective: 'Build a playful store where a palette swap, the old video-game trick, is the product idea itself, and the mascot answers every scroll.',
+    role: 'Designed and built the brand, the logo set and the site: a pixel engine in JavaScript, a store, a page for each hoodie and item, and the AI image and film pipeline.',
+    approach: [
+      'A pixel engine draws Hex from parts (tail, legs, body, head, hood, eye, arm) on a 48 × 51 grid; sprites use indexed colour, so a palette swap is a lookup, not a redraw',
+      'In Level 01, scrolling picks one of 132 frames of Hex finding the hoodie, pulling up the hood and lighting its piping; a small Hex walks the bottom rail and turns round when you scroll up',
+      'The title screen is a film that falls from a rooftop to the street and breaks into pixels; Level 03 turns the hoodie front to back with a second scroll film',
+      'The store has category tabs and a palette picker that recolours the whole shop; every pixel scene has a text version for screen readers',
+      'All 31 photos and both films were generated on Higgsfield, and a local script cuts the studio backdrop out of the hoodie photos'
+    ],
+    tools: ['HTML & CSS', 'JavaScript', 'Canvas', 'Lenis', 'Node.js', 'sharp', 'Higgsfield (GPT Image, Kling)'],
+    insights: [],
+    results: ['Live: the home page, an about page, the store, hoodie and item pages, and a brand breakdown'],
+    images: [],
+    links: [
+      { label: 'Open the site', url: 'https://ruibinray.github.io/WebDesign5/' },
+      { label: 'View the code', url: 'https://github.com/RuibinRay/WebDesign5' }
+    ],
+    related: ['s:web', 's:ai']
+  },
+  {
+    id: 'fragua', short: 'Fragua', constellation: 'digital', star: [0.27, 0.68], magnitude: 0.85,
+    featured: true, status: 'live', glyph: 'sun',
+    title: 'Fragua — Fire, Folded',
+    tagline: 'A concept forge of four Damascus kitchen knives, each named for the colour its steel is tempered to, with the folding and tempering played out by scroll',
+    when: 'Nov 2026', org: 'Personal project · web design',
+    cover: { src: 'assets/media/work/fragua/hero.webp', w: 2048, h: 1280 },
+    context: 'Fragua (Spanish for “forge”) is a concept brand for a two-smith forge that makes Damascus kitchen knives. Polished steel turns straw, gold, bronze and then blue as it is tempered, and each of the four knives (Paja, Oro, Bronce, Azul) is named for its temper colour and keeps it on its spine. The temper colours are real physics; the prices, hardness figures and forge details are placeholders.',
+    objective: 'Build a site where the craft itself, folding and tempering steel, is the interaction, drawn in code rather than only shown in photos.',
+    role: 'Designed and built the brand and the site: the Damascus pattern generator, four pinned scroll scenes, one knife page for all four knives, and the AI image and film pipeline.',
+    approach: [
+      'In the pinned hero, scrolling folds a glowing bar seven times, from 2 layers to 256, with sparks and a hammer jolt on every fold, until the etched pattern appears',
+      'In the temper scene, scrolling raises the heat from 175 to 293 °C and the blade takes on the oxide colour of that temperature; another scene zooms a blade cross-section from actual size to 1000×',
+      'Every blade is computed in the browser from a seed in one of four Damascus patterns, at true relative size; “Fold another” draws a new one, and every drawn knife can be dragged and flipped',
+      'A pinned knife-roll scene unrolls a canvas roll and drops the four knives into their pockets',
+      'Photos and four scroll films were generated on Higgsfield; the optimiser finds each photo’s subject so the page crops on it, and shows a blurred preview while it loads'
+    ],
+    tools: ['HTML & CSS', 'JavaScript', 'Canvas', 'Lenis', 'GitHub Actions', 'Node.js', 'sharp', 'Higgsfield (GPT Image, Kling)'],
+    insights: [],
+    results: ['Live: the home page with four pinned scenes, a page for each knife, and a design breakdown'],
+    images: [],
+    links: [
+      { label: 'Open the site', url: 'https://ruibinray.github.io/WebDesign6/' },
+      { label: 'View the code', url: 'https://github.com/RuibinRay/WebDesign6' }
+    ],
+    related: ['s:web', 's:ai']
+  },
+  {
+    id: 'longhand', short: 'Longhand', constellation: 'digital', star: [0.62, 0.90], magnitude: 0.85,
+    featured: true, status: 'live', glyph: 'flow',
+    title: 'Longhand — Pulled Eight Times, to Order',
+    tagline: 'A concept hand-pulled noodle shop where scrolling pulls one rope of dough into 256 strands, with a 3D bowl and ordering by location',
+    when: 'Nov 2026', org: 'Personal project · web design',
+    cover: { src: 'assets/media/work/longhand/hero.webp', w: 2048, h: 1280 },
+    context: 'Longhand is a concept noodle shop. After you order, one rope of dough is pulled eight times into 256 strands. That doubling (1, 2, 4 … 256) runs through the whole brand: it is the hero, a menu option and the pricing rule. The shop is planned with more than one location (“benches”); the addresses, hours, prices and map are placeholders.',
+    objective: 'Let the visitor do the pulling by scrolling, and build an ordering flow that works across several locations.',
+    role: 'Designed and built the brand and the site: the pull scene drawn in code, a 3D bowl, the menu and bowl pages, the order flow for each location, and the AI image and film pipeline.',
+    approach: [
+      'On load, a single strand writes the name; scrolling then pulls it into a rope and through eight pulls, with a 正 tally and a counter whose typeface widens with each pull, ending in a curtain of 256 strands that parts',
+      'A three.js bowl built from the menu data comes apart one layer at a time as you scroll and can be dragged on every bowl page; changing the pull rebuilds the noodles',
+      'Ordering belongs to a location: the menu, prices, hours and pickup or delivery come from the chosen bench, and a new shop is one object in the data file; nothing is sent or charged',
+      '31 photos and two scroll films were generated on Higgsfield, with renders of the 3D bowl as reference images so the bowl in the photos matches the one on the site'
+    ],
+    tools: ['HTML & CSS', 'JavaScript', 'three.js', 'Canvas', 'Lenis', 'GitHub Actions', 'Node.js', 'sharp', 'Higgsfield (GPT Image, Kling)'],
+    insights: [],
+    results: ['Live: the home page, six bowl pages, an order flow, a brand breakdown and a shot sheet'],
+    images: [],
+    links: [
+      { label: 'Open the site', url: 'https://ruibinray.github.io/WebDeign7/' },
+      { label: 'View the code', url: 'https://github.com/RuibinRay/WebDeign7' }
+    ],
+    related: ['s:web', 's:ai']
+  },
+  {
+    id: 'horae', short: 'Horæ', constellation: 'digital', star: [0.07, 0.50], magnitude: 0.85,
+    featured: true, status: 'live', glyph: 'orbit',
+    title: 'Horæ — Every Hour Has a Name',
+    tagline: 'A concept luxury watch brand with four watches for four named Greek hours, where scrolling runs a full day from first light to night',
+    when: 'Nov 2026', org: 'Personal project · web design',
+    cover: { src: 'assets/media/work/horae/hero.webp', w: 2048, h: 1280 },
+    context: 'Horæ is a concept luxury watch brand. Before hours were numbers the Greeks named them, and Hyginus lists twelve Horae. The brand makes one watch for each of four of those hours: Anatole (sunrise), Mesembria (noon), Hesperis (evening) and Arktos (night). The hour sets each watch’s dial, metal and thickness. Prices, dimensions, movements and production numbers are placeholders.',
+    objective: 'Build a luxury product site where scrolling is the clock, and the watches on screen are photographs that still tell the visitor’s own time.',
+    role: 'Designed and built the brand and the site: the scroll-driven day, live watch faces, the calibre and presentation-box scenes, one watch page for all four, a wrist-fit tool, and the AI image and film pipeline.',
+    approach: [
+      'In the pinned “One day” scene the page opens on the visitor’s own time, winds back to dawn and runs the day: the sky changes, the hands cast real shadows and the dial changes watch at each one’s hour, over three chained day films',
+      'Each watch is an AI-generated photo with its hands removed and its background cut out; the hands are drawn in code on top, so it tells the time, and the Arktos lume glows at night',
+      'A 4K scroll film takes the Arktos apart into nine labelled layers, and the presentation box opens on film while the four watches drop into its cushions',
+      'An “On your wrist” slider compares each watch’s lug-to-lug length with your wrist size; View Transitions carry the clicked watch into its page',
+      'Speed work cut the first load from 23.5 MB to about 5 MB by loading film frames coarse-first and only when needed'
+    ],
+    tools: ['HTML & CSS', 'JavaScript', 'SVG', 'View Transitions API', 'Lenis', 'GitHub Actions', 'Node.js', 'sharp', 'ffmpeg', 'Higgsfield (GPT Image, Kling)'],
+    insights: [],
+    results: ['Live: the home page, four watch pages, a brand breakdown and a custom 404 page'],
+    images: [],
+    links: [
+      { label: 'Open the site', url: 'https://ruibinray.github.io/WebDesign8/' },
+      { label: 'View the code', url: 'https://github.com/RuibinRay/WebDesign8' }
+    ],
+    related: ['s:web', 's:ai']
+  },
+  {
     id: 'ai-kingdom', short: 'AI Kingdom', constellation: 'digital', star: [0.82, 0.88], magnitude: 0.85,
     featured: true, status: 'coming-soon', glyph: 'agents',
     title: 'AI Kingdom',
