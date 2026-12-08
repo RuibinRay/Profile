@@ -11,7 +11,7 @@
  */
 import { pixelText, createPlanet } from '../pixel/pixel-kit.js?v=20261204a';
 import { pixelReveal, arriving } from '../pixel/pixel-wipe.js?v=20261204a';
-import { startBackdrop } from './backdrop.js?v=20261204a';
+import { startBackdrop } from './backdrop.js?v=20261208b';
 
 const RJY = window.RJY, SITE = window.SITE, h = RJY.h, has = RJY.has;
 const root = document.documentElement, body = document.body;

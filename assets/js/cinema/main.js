@@ -2,7 +2,7 @@
  * main.js — puts the film together.
  *
  *   1. choose a stage: WebGL (Three.js) on capable screens; the lighter layered stage on phones,
- *      low-power devices and without WebGL 2; the calm stage when the visitor prefers reduced motion
+ *      low-power devices and without WebGL 2; the calm stage when the visitor picks the calm version
  *   2. build the engine (one scroll-scrubbed timeline), the eight chapters, the interface and the panels
  *   3. load the first painting, then let the page be scrolled
  *
@@ -36,15 +36,13 @@ RJY.cinema = { view: null };
 RJY.reveal = (scope) => (scope || document).querySelectorAll('.reveal:not(.is-in)').forEach((el) => el.classList.add('is-in'));
 
 /* ---------- 1. which stage ---------- */
-// A device can ask for less motion (macOS: Accessibility → Display → Reduce motion). The film then plays
-// in its gentle form: the same paintings, alive, but the camera stays put and pictures cross-fade. A
-// visitor's own choice on this site ("Play the full film" / "Calm version") outranks the device setting
-// and is remembered.
-const prefersLess = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Every visitor gets the full film, on every device, whatever the system's reduce-motion setting says.
+// The calm form (the same paintings, alive, but the camera stays put and pictures cross-fade) is one
+// click away in the menu ("Calm version"), and that choice is remembered.
 let choice = null;
 try { choice = localStorage.getItem('rjy.motion'); } catch (e) {}
 if (params.has('gl')) choice = 'full';
-const reduced = params.has('calm') || (choice === 'full' ? false : choice === 'gentle' ? true : prefersLess);
+const reduced = params.has('calm') || choice === 'gentle';
 const small = window.matchMedia('(max-width: 820px), (pointer: coarse) and (max-width: 1100px)').matches;
 const lowPower = (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (navigator.connection && navigator.connection.saveData);
 let why = '';
@@ -131,8 +129,8 @@ if (painter) {
 }
 
 /* ---------- the motion switch ---------- */
-// Shown only where it means something: on a device that asks for less motion, or after a choice was made.
-if (prefersLess || choice) {
+// Always in the menu; in the top bar only once the calm form was chosen, as the way back.
+{
   const set = (v) => {
     try { localStorage.setItem('rjy.motion', v); } catch (e) {}
     const here = engine.chapter && engine.chapter.id !== 'home' ? '#' + engine.chapter.id : '';
@@ -142,10 +140,10 @@ if (prefersLess || choice) {
     else location.replace(url.toString());
   };
   const say = reduced ? 'Play the full film' : 'Calm version';
-  root.classList.add('has-switch');
-  const tools = document.querySelector('.topbar__tools');
+  const tools = reduced ? document.querySelector('.topbar__tools') : null;
+  if (tools) root.classList.add('has-switch');
   const btn = h('button', { type: 'button', class: 'topbar__link topbar__motion', text: say,
-    title: reduced ? 'This device asks for less motion, so the camera is holding still. Play everything instead.' : 'Hold the camera still and cross-fade between paintings.' });
+    title: reduced ? 'The camera is holding still. Play everything instead.' : 'Hold the camera still and cross-fade between paintings.' });
   btn.addEventListener('click', () => set(reduced ? 'full' : 'gentle'));
   if (tools) tools.insertBefore(btn, tools.firstChild);
   // the same switch in the menu, where a phone (which has no room for it in the top bar) finds it
@@ -154,15 +152,6 @@ if (prefersLess || choice) {
     const item = h('a', { href: location.pathname, role: 'button' }, say, h('span', { text: reduced ? 'every camera move' : 'the camera holds still' }));
     item.addEventListener('click', (e) => { e.preventDefault(); set(reduced ? 'full' : 'gentle'); });
     quick.appendChild(h('li', null, item));
-  }
-  if (reduced && prefersLess) {
-    // and once, in words, on the first screen: why nothing is flying
-    const foot = document.querySelector('.home-foot');
-    if (foot) {
-      const go = h('button', { type: 'button', class: 'textlink home-note__go', text: 'Play the full film' });
-      go.addEventListener('click', () => set('full'));
-      foot.appendChild(h('p', { class: 'home-note' }, 'Your device asks for less motion, so the camera is holding still. ', go));
-    }
   }
 }
 

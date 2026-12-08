@@ -182,7 +182,7 @@ export async function boot(def) {
   const ctx = cv.getContext('2d');
   ctx.imageSmoothingEnabled = false;
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = (() => { try { return localStorage.getItem('rjy.motion') === 'gentle'; } catch (e) { return false; } })();
   const core = createCore(def, { ctx, store, calm, seed: (Date.now() ^ (Math.random() * 1e9)) >>> 0, manual: /[?&]manual\b/.test(window.location.search) });
   const { G, T } = core;
   window.G = G; window.T = T;
@@ -231,7 +231,7 @@ export async function boot(def) {
 
   /* in and out through the towers, like the rest of the city */
   try {
-    const wipe = await import('../../assets/js/pixel/city-wipe.js?v=20261117a');
+    const wipe = await import('../../assets/js/pixel/city-wipe.js?v=20261208b');
     const label = wipe.cityArriving();
     if (label || root.classList.contains('is-arriving')) { wipe.cityReveal({ card: label || def.name }); root.classList.remove('is-arriving'); }
     document.querySelectorAll('a[data-back]').forEach((a) => a.addEventListener('click', (e) => {

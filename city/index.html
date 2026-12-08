@@ -16,10 +16,11 @@
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="preload" href="../assets/fonts/instrument-sans-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/games.css?v=20261117b">
-  <link rel="stylesheet" href="city.css?v=20261117d">
+  <link rel="stylesheet" href="../assets/css/games.css?v=20261208b">
+  <link rel="stylesheet" href="city.css?v=20261208b">
   <!-- Arrived through the towers from the pixel world: start covered, so nothing flashes before they sink -->
   <script>try { if (sessionStorage.getItem('px-city')) document.documentElement.classList.add('is-arriving'); } catch (e) {}</script>
+  <script>try { if (localStorage.getItem('rjy.motion') === 'gentle') document.documentElement.classList.add('less-motion'); } catch (e) {}</script>
 </head>
 <body>
   <a class="skip" href="#plaza">Skip to the games</a>
@@ -79,6 +80,6 @@
     <form method="dialog" class="lot__close"><button class="btn" value="close">Close</button></form>
   </dialog>
 
-  <script type="module" src="city.js?v=20261117f"></script>
+  <script type="module" src="city.js?v=20261208b"></script>
 </body>
 </html>

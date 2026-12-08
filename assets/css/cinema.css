@@ -299,7 +299,7 @@ body.cine ::selection { background: rgba(246, 196, 67, .4); }
 .dabs { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .dabs li { padding: 8px 14px 9px; border-radius: 14px 18px 13px 20px / 18px 13px 20px 14px; font: 500 .9375rem/1.1 var(--sans); color: var(--ink); background: var(--dc, var(--cream)); }
 .dabs--quiet li { background: rgba(246, 236, 212, .14); color: var(--cream); }
-@media (prefers-reduced-motion: reduce) { .postcard, .pflag { animation: none; } }
+html.less-motion { .postcard, .pflag { animation: none; } }
 .is-calm .postcard, .is-calm .pflag { animation: none; }
 @media (max-width: 860px) {
   .about-open { width: auto; right: var(--edge); top: calc(var(--bar) + 2vh); }
@@ -341,7 +341,7 @@ body.cine ::selection { background: rgba(246, 196, 67, .4); }
 @keyframes lantern-kindle { 0% { opacity: 0; transform: scale(.3); } 35% { opacity: 1; transform: scale(1.35); } 100% { opacity: .8; transform: scale(1); } }
 @keyframes lantern-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 .lantern.is-unlit .lantern__img--dark { opacity: .85; }
-@media (prefers-reduced-motion: reduce) { .lantern__img, .lantern .lantern__light::before { animation: none !important; } }
+html.less-motion { .lantern__img, .lantern .lantern__light::before { animation: none !important; } }
 .is-calm .lantern__img, .is-calm .lantern .lantern__light::before { animation: none !important; }
 .lantern__text { position: absolute; left: -86px; top: 134px; width: 172px; padding: 9px 10px 10px; text-align: center; pointer-events: auto; border-radius: 10px;
   background: rgba(6, 10, 38, .74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-top: 3px solid var(--lc); box-shadow: 0 10px 24px rgba(5, 10, 46, .45); transition: background .3s, transform .45s var(--ease-out); }
@@ -763,12 +763,12 @@ html:not(.is-loading) .loader { opacity: 0; visibility: hidden; }
 .curtain { position: fixed; inset: 0; z-index: 16; background: var(--ink); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .26s var(--ease), visibility 0s .26s; }
 .curtain.is-on { opacity: 1; visibility: visible; transition: opacity .24s var(--ease); }
 .is-paused .home-cue i, .is-paused .loader__star, .is-paused .e-pipe, .is-paused .e-flow--spark { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  html:not(.is-full) .home-cue i, html:not(.is-full) .loader__star, html:not(.is-full) .e-pipe, html:not(.is-full) .e-flow--spark { animation: none; }
-  html:not(.is-full) .sky__dot::after { animation: none; transform: none; opacity: .35; }
-  html:not(.is-full) .menu__chapters a { transition-delay: 0s; transform: none; }
+html.less-motion {
+  &:not(.is-full) .home-cue i, &:not(.is-full) .loader__star, &:not(.is-full) .e-pipe, &:not(.is-full) .e-flow--spark { animation: none; }
+  &:not(.is-full) .sky__dot::after { animation: none; transform: none; opacity: .35; }
+  &:not(.is-full) .menu__chapters a { transition-delay: 0s; transform: none; }
 }
-/* the motion switch: only on a device that asks for less motion, or after a choice was made */
+/* the motion switch: in the top bar once the calm version was chosen (always in the menu) */
 .topbar__motion { background: var(--sun); color: var(--ink); font-weight: 600; }
 @media (max-width: 1120px) { .has-switch .topbar__chapter { display: none; } }   /* the extra button needs the room */
 .topbar__motion:hover { background: #ffdc7a; color: var(--ink); }

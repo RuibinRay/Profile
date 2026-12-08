@@ -227,7 +227,7 @@ p { margin: 0 0 1em; }
 .hstar:hover svg, .hstar:focus-visible svg { transform: rotate(45deg) scale(1.35); }
 @keyframes hstarTwinkle { 0%, 100% { opacity: .85; } 50% { opacity: 1; filter: drop-shadow(0 0 7px var(--hue, var(--gold))); } }
 .is-paused .hstar svg { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .hstar svg { animation: none; } }
+html.less-motion { .hstar svg { animation: none; } }
 .cta {
   position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 8px 0 12px;
   font-size: var(--t-2xs); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--ivory);
@@ -405,7 +405,7 @@ p.about__closing {
 .glance__cv-icon svg { width: 16px; height: 16px; }
 .glance__cv:hover .glance__cv-icon svg { animation: cvNudge .7s var(--ease-out); }
 @keyframes cvNudge { 40% { transform: translateY(2px); } }
-@media (prefers-reduced-motion: reduce) { .glance__cv:hover .glance__cv-icon svg { animation: none; } }
+html.less-motion { .glance__cv:hover .glance__cv-icon svg { animation: none; } }
 .glance__cv-text { display: grid; gap: 1px; line-height: 1.25; }
 .glance__cv-text b { font-weight: 500; font-size: var(--t-sm); }
 .glance__cv-text small { font-size: var(--t-2xs); color: var(--ivory-3); letter-spacing: .04em; }
@@ -741,7 +741,7 @@ p.about__closing {
   .feat { padding-top: 72px; }
   .feat__star { width: 104px; height: 104px; margin-left: -52px; }
 }
-@media (prefers-reduced-motion: reduce) {
+html.less-motion {
   .fstar__spark { animation: none; }
   .feat:hover .fstar--sun .fstar__fx, .feat:hover .fstar--orbit .moon-arm, .feat:hover .fstar--ripple .ring, .feat:hover .fstar--flow .loop, .feat:hover .fstar--shot .arc, .feat:hover .fstar--shot .hoop, .feat:hover .fstar--goal .arc, .feat:hover .fstar--goal .hoop, .feat:hover .fstar--agents .moon-arm { animation: none; }
   .feat:hover .fstar--shot .arc, .feat:hover .fstar--goal .arc { stroke-dashoffset: 0; }
@@ -1271,8 +1271,8 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .draft-badge { position: fixed; left: 16px; bottom: 16px; z-index: 70; padding: 8px 14px; border-radius: 999px; background: var(--gold); color: var(--abyss); font-size: var(--t-xs); font-weight: 600; box-shadow: 0 4px 18px rgba(0, 0, 0, .3); text-decoration: none; }
 
 /* 15. Motion preferences ------------------------------------------------------ */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+html.less-motion {
+  & { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
   .hero__name .line > span { transform: none; }

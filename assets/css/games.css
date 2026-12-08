@@ -139,8 +139,8 @@ main { position: relative; z-index: 1; }
   .world .shot { margin-right: 12px; }
   .reel { grid-template-columns: 1fr; margin-right: 12px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+html.less-motion {
+  & { scroll-behavior: auto; }
   .start__go { animation: none; }
-  .js .world .world__text, .js .world .shot, .js .world .reel { opacity: 1; transform: none; transition: none; }
+  &.js .world .world__text, &.js .world .shot, &.js .world .reel { opacity: 1; transform: none; transition: none; }
 }

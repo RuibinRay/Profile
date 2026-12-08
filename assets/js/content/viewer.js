@@ -106,6 +106,6 @@
     '.viewer__img{display:block;max-width:100%;max-height:100%;margin:auto;object-fit:contain}' +
     '.viewer__loading{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#cfd5df;font:14px system-ui,sans-serif}' +
     '.viewer.is-loaded .viewer__loading{display:none}' +
-    '@media (prefers-reduced-motion:reduce){.viewer{transition:none}}';
+    'html.less-motion .viewer{transition:none}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 })();

@@ -11,7 +11,7 @@
   /* ---------- environment ---------- */
   var params = new URLSearchParams(location.search);
   RJY.draft = params.has('draft');
-  RJY.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  RJY.reducedMotion = (function () { try { return localStorage.getItem('rjy.motion') === 'gentle'; } catch (e) { return false; } })();
   RJY.finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ---------- element builder ---------- */

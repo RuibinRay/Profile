@@ -24,7 +24,7 @@ const TOWERS = [
   { wall: [18, 50, 70], roof: [88, 230, 255], win: [255, 224, 138] }       // Skyline Center
 ];
 const DARK = [11, 12, 46];
-const calm = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm = () => (() => { try { return localStorage.getItem('rjy.motion') === 'gentle'; } catch (e) { return false; } })();
 let layer = null;
 
 function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }

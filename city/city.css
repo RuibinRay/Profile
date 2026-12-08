@@ -71,7 +71,7 @@
   .lot__art { width: 72px; }
   .map__tip { font-size: .6875rem; }
 }
-@media (prefers-reduced-motion: reduce) {
+html.less-motion {
   .lot-card, .filter { transition: none; }
   .lot-card.is-found { animation: none; box-shadow: 0 0 0 4px var(--d), 6px 6px 0 4px rgba(4, 4, 20, .8); }
 }

@@ -5,7 +5,7 @@
    painting behind each section, no film.
    ========================================================================== */
 html { scroll-behavior: smooth !important; scroll-padding-top: 72px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
+html.less-motion { & { scroll-behavior: auto !important; } }
 body.plain { background: var(--ink); }
 
 /* the paintings, still: two layers that cross-fade as the sections change */

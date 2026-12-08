@@ -195,7 +195,7 @@ a.wcase__cover:hover img { transform: scale(1.025); }
 /* arriving one after another */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.is-in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
+html.less-motion {
   .reveal { opacity: 1; transform: none; transition: none; }
   .wtape__run { animation: none; }
   [data-world="data"] .wcase__chrome span::after { animation: none; }

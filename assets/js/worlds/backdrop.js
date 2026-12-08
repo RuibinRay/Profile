@@ -8,7 +8,7 @@
  */
 export function startBackdrop(canvas, theme) {
   const g = canvas.getContext('2d');
-  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = (() => { try { return localStorage.getItem('rjy.motion') === 'gentle'; } catch (e) { return false; } })();
   let W = 0, H = 0, S = 4, raf = 0, t0 = performance.now(), hidden = false;
   const hex = (s) => [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
   const css = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a == null ? 1 : a) + ')';

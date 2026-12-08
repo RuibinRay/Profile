@@ -14,11 +14,12 @@
   <meta property="og:description" content="Turn the rings of a pixel planet until its strips of land join into whole continents.">
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="stylesheet" href="../../../assets/css/games.css?v=20261117b">
+  <link rel="stylesheet" href="../../../assets/css/games.css?v=20261208b">
   <link rel="stylesheet" href="../../kit/ui.css?v=20261117a">
   <style>:root { --accent: #f6c443; --accent-ink: #0b0c2e; }</style>
   <!-- Arrived through the towers from the city: start covered, so nothing flashes before they sink -->
   <script>try { if (sessionStorage.getItem('px-city')) document.documentElement.classList.add('is-arriving'); } catch (e) {}</script>
+  <script>try { if (localStorage.getItem('rjy.motion') === 'gentle') document.documentElement.classList.add('less-motion'); } catch (e) {}</script>
 </head>
 <body class="game">
   <header class="hud">
@@ -36,7 +37,7 @@
     <noscript><p class="lead game-nojs">Planet Spin is drawn and played with JavaScript. Turn it on to play.</p></noscript>
   </main>
   <script type="module">
-    import { boot } from '../../kit/shell.js?v=20261117a';
+    import { boot } from '../../kit/shell.js?v=20261208b';
     import def from './game.js?v=20261117a';
     boot(def);
   </script>

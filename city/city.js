@@ -11,9 +11,9 @@
 import { pixelText } from '../assets/js/pixel/pixel-kit.js?v=20261116a';
 import { SCENES, traveller } from '../assets/js/pixel/scenes.js?v=20261117a';
 import { drawCity, drawBuilding, shapeOf, hitTest, citySky } from '../assets/js/pixel/city-draw.js?v=20261117a';
-import { enterCity, cityArriving, cityReveal } from '../assets/js/pixel/city-wipe.js?v=20261117a';
+import { enterCity, cityArriving, cityReveal } from '../assets/js/pixel/city-wipe.js?v=20261208b';
 import { createTrail } from '../assets/js/pixel/pixel-trail.js?v=20261116a';
-import { GAMES, DISTRICTS, TYPES, districtOf } from './data/games.js?v=20261117d';
+import { GAMES, DISTRICTS, TYPES, districtOf } from './data/games.js?v=20261208b';
 
 /* the City Pass: the games finished in this browser, stamped by each game (city/kit/shell.js keeps it under city:pass) */
 let pass = {};
@@ -21,7 +21,7 @@ try { const p = JSON.parse(localStorage.getItem('city:pass') || 'null'); if (p &
 
 const root = document.documentElement;
 root.classList.remove('no-js'); root.classList.add('js');
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm = (() => { try { return localStorage.getItem('rjy.motion') === 'gentle'; } catch (e) { return false; } })();
 const CITY = { accent: '#ff6fae', ink: '#1c0616', name: 'Game City' };
 
 function h(tag, attrs = {}, ...kids) {
