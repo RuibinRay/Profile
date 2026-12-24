@@ -497,6 +497,11 @@ html.less-motion { .lantern__img, .lantern .lantern__light::before { animation: 
 .wchip--flag { display: grid; grid-template-columns: 20px 1fr; column-gap: 8px; align-items: center; }
 .wchip--flag img { grid-row: span 2; width: 20px; height: 15px; object-fit: cover; border-radius: 3px; }
 .world__sites { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+/* the headline site stands two by two, so seventeen sites fill five columns by four rows */
+.world__big { grid-column: span 2; grid-row: span 2; }
+.world__big .wsite { height: 100%; display: flex; flex-direction: column; }
+.world__big .wsite picture { flex: 1; min-height: 0; aspect-ratio: auto; }
+.world__big .wsite img { height: 100%; aspect-ratio: auto; }
 .wsite { display: block; color: var(--cream); text-decoration: none; transition: transform .25s var(--ease-out); }
 .wsite picture, .wsite img, .wsite__blank { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid rgba(246, 236, 212, .45); background: rgba(5, 10, 46, .7); }
 .wsite__blank { display: grid; place-items: center; font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; opacity: .8; }

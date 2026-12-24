@@ -21,7 +21,7 @@ import { createBrush } from './brush.js';
 import * as home from './chapters/home.js?v=20261207e';
 import * as about from './chapters/about.js?v=20261204g';
 import * as experience from './chapters/experience.js?v=20261204j';
-import * as projects from './chapters/projects.js?v=20261204j';
+import * as projects from './chapters/projects.js?v=20261224a';
 import * as energy from './chapters/energy.js';
 import * as skills from './chapters/skills.js';
 import * as contact from './chapters/contact.js';

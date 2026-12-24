@@ -91,9 +91,9 @@ export function build({ ui, SITE, RJY, h, beat, at, panels, calm, engine }) {
     kind: 'Digital Creations · ' + featured.length + ' websites', title: 'Website World',
     tag: 'Every website I have designed and built, on one planet. Drag it to spin it; land on it, or pick a site to read its case study.',
     href: 'websites.html', cta: 'Explore Website World',
-    body: h('ul', { class: 'world__sites', role: 'list' }, featured.map((w) => h('li', null,
+    body: h('ul', { class: 'world__sites', role: 'list' }, featured.map((w) => h('li', w.id === 'ray32' ? { class: 'world__big' } : null,
       h('a', { class: 'wsite', href: 'websites.html#' + w.id, 'aria-label': w.title + (w.status === 'coming-soon' ? ', coming soon' : ': open the case study') },
-        w.cover ? RJY.picture(w.cover, { sizes: '(max-width: 860px) 28vw, 11vw', alt: '' }) : h('span', { class: 'wsite__blank', text: STATUS[w.status] || 'Soon' }),
+        w.cover ? RJY.picture(w.cover, { sizes: w.id === 'ray32' ? '(max-width: 860px) 40vw, 22vw' : '(max-width: 860px) 28vw, 11vw', alt: '' }) : h('span', { class: 'wsite__blank', text: STATUS[w.status] || 'Soon' }),
         h('b', { text: w.short || w.title })))))
   });
 

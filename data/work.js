@@ -49,6 +49,34 @@ SITE.constellations = [
 SITE.work = [
   // ── Digital Creations (websites) ──────────────────────────────────────────────────────────────
   {
+    id: 'ray32', short: 'RAY[32]', constellation: 'digital', star: [0.94, 0.08], magnitude: 1,
+    featured: true, status: 'live', glyph: 'sun',
+    title: 'RAY[32] — Thirty-two Things AI Can Do with a Website',
+    tagline: 'One white ray goes into the A of RAY and thirty-two rooms come out: a slime, a town in a box, a black hole, a neural network, a cat. Every one has Ray in its name',
+    when: 'Dec 2026', org: 'Personal project',
+    cover: { src: 'assets/media/work/ray32/hero.webp', w: 2048, h: 1280 },
+    context: 'Thirty-two rooms on one site, each a different answer to one question: what can AI do with a website? Every room is a real word with R-A-Y inside it (X-RAY, FORAY, TRAY … HOORAY), and the room does what its word says. They are counted like an array, 0 to 31, and stand in the order of the spectrum, because the A in RAY is a prism.',
+    objective: 'Show the range of what one person can build for the web with AI, by making thirty-two finished pieces that share a name, a frame and one idea instead of a list of demos.',
+    role: 'Set the idea and the brief, including ten of the rooms (the ninja, the flight, web design, the town in a box, product design, slime, coding, app design, liquid and the snow globe). Claude suggested the other twenty-two, and the site was built with it.',
+    approach: [
+      'The homepage is the walk through the light: into the prism, then through 32 coloured halls with a film of each room on the wall, down to the whole list',
+      'The rooms are drawn live: three.js where there are models, and WebGL2, Canvas 2D, SVG and WebAudio for everything else. Every sound is worked out while you listen',
+      'TRAY is a town in a box where every shop is one of my websites; FLOAT32ARRAY is a real neural network shown in full on the page; COSMIC RAY is a black hole that bends the light behind it',
+      'What had to be made beforehand comes from scripts: Blender lights the halls, the town and the snow globe, and Higgsfield made the 20 pictures and 8 films behind X-RAY and FORAY',
+      'Every room has a “How it works” note, a sound switch, a Reduce motion switch that is remembered, and an autopilot that plays the room until somebody touches it',
+      'The project’s own scripts open the rooms on desktop and phone sizes and report errors, frame rate, contrast and text that is covered or too small'
+    ],
+    tools: ['HTML & CSS', 'JavaScript (ES modules)', 'three.js', 'WebGL2 (GLSL)', 'Canvas 2D', 'WebAudio', 'SVG', 'Blender', 'Node.js', 'Higgsfield (GPT Image, Kling)', 'Claude'],
+    insights: [],
+    results: ['Live: 32 rooms, the walk through the prism that connects them, and a trailer in wide and upright versions'],
+    images: [],
+    links: [
+      { label: 'Walk in', url: 'https://ruibinray.github.io/Ray32/' },
+      { label: 'View the code', url: 'https://github.com/RuibinRay/Ray32' }
+    ],
+    related: ['s:web', 's:ai']
+  },
+  {
     id: 'sunflower-intelligence', short: 'Sunflower Intelligence', constellation: 'digital', star: [0.22, 0.42], magnitude: 1,
     featured: true, status: 'live', glyph: 'sun', tags: ['finance', 'analytics'],
     title: 'Sunflower Intelligence',

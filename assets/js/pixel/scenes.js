@@ -239,6 +239,9 @@ function city(g, w, h, time, travel) {
 
 export const SCENES = { space, 'shattered-worlds': shattered, moonkeeper: moon, 'blood-of-the-north': north, 'neo-earth': neo, 'game-city': city };
 
+// the brushes these scenes are painted with, for the scenes of Website World (worlds/web-scenes.js)
+export { rolls, ridge, sky, stars, hills, skyline, ground };
+
 /** The traveller: a small figure who walks the bottom of the screen as the page is scrolled. */
 export function traveller(g, x, y, step, facing, tint) {
   const f = step % 2, s = facing < 0 ? -1 : 1, px = (dx, dy, w, hh, c) => { g.fillStyle = c; g.fillRect(x + (s > 0 ? dx : 7 - dx - w), y + dy, w, hh); };

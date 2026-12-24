@@ -68,7 +68,7 @@ export function startBackdrop(canvas, theme) {
       const shift = (t * 4 + sc * 0.5) % 6, first = Math.floor((t * 4 + sc * 0.5) / 6);
       let avg = null;
       for (let k = 0; k * 6 - shift < W + 6; k++) {
-        const c = candles[(first + k) % candles.length], x = Math.round(k * 6 - shift), up = c.c <= c.o;
+        const c = candles[(((first + k) % candles.length) + candles.length) % candles.length], x = Math.round(k * 6 - shift), up = c.c <= c.o;
         g.fillStyle = up ? 'rgba(47,208,122,.75)' : 'rgba(240,82,90,.75)';
         g.fillRect(x + 1, Math.round(c.hi), 1, Math.max(1, Math.round(c.lo - c.hi)));
         g.fillRect(x, Math.round(Math.min(c.o, c.c)), 3, Math.max(2, Math.round(Math.abs(c.c - c.o))));
