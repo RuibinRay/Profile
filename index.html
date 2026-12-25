@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Edwin Ruibin Jin Yao — Beyond the Frame</title>
-  <meta name="description" content="Edwin Ruibin (Ray) Jin Yao — BBA in Finance & Business Analytics at Hult International Business School, Boston. Finance, analytics, energy storage and international business development, told as a walk through eight living paintings. English, Español, 中文.">
+  <meta name="description" content="Edwin Ruibin (Ray) Jin Yao — BBA in Finance & Business Analytics at Hult International Business School, Boston. Finance, analytics, energy storage and international business development, told as a walk through seven living paintings. English, Español, 中文.">
   <meta name="author" content="Edwin Ruibin Jin Yao">
   <meta name="theme-color" content="#050a2e">
   <meta name="color-scheme" content="dark">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Edwin Ruibin Jin Yao">
   <meta property="og:title" content="Edwin Ruibin Jin Yao — Beyond the Frame">
-  <meta property="og:description" content="Every journey adds another brushstroke to who I am. Finance, analytics, energy and international business, as a walk through eight living paintings.">
+  <meta property="og:description" content="Every journey adds another brushstroke to who I am. Finance, analytics, energy and international business, as a walk through seven living paintings.">
   <meta property="og:url" content="https://ruibinjin.com/">
   <meta property="og:image" content="https://ruibinjin.com/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -28,8 +28,8 @@
 
   <link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/content.css?v=20261208b">
-  <link rel="stylesheet" href="assets/css/cinema.css?v=20261224a">
+  <link rel="stylesheet" href="assets/css/content.css?v=20261224c">
+  <link rel="stylesheet" href="assets/css/cinema.css?v=20261224c">
   <script>document.documentElement.className = 'js is-loading';</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Edwin Ruibin Jin Yao","alternateName":["Ray","Ruibin Jin Yao"],"url":"https://ruibinjin.com/","alumniOf":[{"@type":"CollegeOrUniversity","name":"Hult International Business School"},{"@type":"School","name":"Lincoln School, Costa Rica"}],"knowsLanguage":["en","es","zh"],"email":"mailto:ruibinjinyao@gmail.com","sameAs":["https://www.linkedin.com/in/edwin-ruibin-jin-yao-a6b050239","https://github.com/RuibinRay","https://www.instagram.com/ruibin.jin/","https://x.com/RuibinJin","https://www.facebook.com/ruibin.jin.9"]}
@@ -62,8 +62,11 @@
     <div class="menu__inner">
       <ol class="menu__chapters" id="menu-chapters"></ol>
       <div class="menu__side">
-        <p class="menu__lede">Eight paintings, one story. Go straight to the part you came for, or read everything on one plain page.</p>
-        <ul class="menu__quick" id="menu-quick"></ul>
+        <p class="menu__lede">Seven paintings, one story. Six began as my photographs: hold the picture button to see them.</p>
+        <h2 class="menu__head" id="menu-worlds-title">The worlds</h2>
+        <ul class="menu__worlds" id="menu-worlds" aria-labelledby="menu-worlds-title"></ul>
+        <h2 class="menu__head" id="menu-quick-title">Straight to</h2>
+        <ul class="menu__quick" id="menu-quick" aria-labelledby="menu-quick-title"></ul>
       </div>
     </div>
   </nav>
@@ -82,17 +85,17 @@
           </h1>
           <p class="home-tagline" aria-hidden="true">Building Beyond the Horizon.</p>
         </div>
-        <div class="beat home-foot scrim" data-beat="intro">
+        <div class="beat home-foot scrim scrim--even" data-beat="intro">
           <p class="home-intro" data-fill="intro"></p>
           <p class="home-facts" data-fill="facts"></p>
           <div class="btn-set">
-            <a class="pill pill--gold" href="#about" data-travel="about">Begin the journey</a>
-            <a class="pill" href="portfolio.html">Skip experience</a>
+            <a class="pill pill--gold" id="hero-play" href="#about" data-travel="about" data-play>Begin the journey</a>
+            <a class="pill" href="portfolio.html"><span class="for-wide">Skip to the portfolio</span><span class="for-narrow">Portfolio</span></a>
           </div>
         </div>
         </div>
         <p class="beat statement home-line" data-beat="line">Every journey adds another brushstroke to who I am.</p>
-        <p class="beat home-cue" data-beat="cue" aria-hidden="true"><span>Scroll into the painting</span><i></i></p>
+        <p class="beat home-cue" data-beat="cue" aria-hidden="true"><span>or scroll into the painting</span><i></i></p>
       </div>
     </section>
 
@@ -141,13 +144,23 @@
 
   <!-- The wall label of the painting on stage -->
   <aside class="placard" id="placard" aria-label="About this painting">
-    <p class="placard__title" id="placard-title"></p>
-    <p class="placard__label" id="placard-label"></p>
-    <button class="placard__photo" id="placard-photo" type="button" hidden>See the photograph</button>
+    <div class="placard__text">
+      <p class="placard__title" id="placard-title"></p>
+      <p class="placard__label" id="placard-label"></p>
+      <button class="placard__whole" id="placard-whole" type="button" hidden>See the whole photograph</button>
+    </div>
+    <button class="hold" id="placard-photo" type="button" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13.5l3.6-4.2 2.6 2.8 2-2 2.9 3.4z" fill="currentColor"/><circle cx="13.4" cy="7.4" r="1.4" fill="currentColor"/></svg>
+      <span id="placard-photo-text">Hold to see the photograph</span><kbd aria-hidden="true">P</kbd>
+    </button>
   </aside>
 
   <!-- Progress: a golden brushstroke that grows with the scroll, with a mark for each chapter -->
   <div class="progress" id="progress">
+    <button class="progress__play" id="play-toggle" type="button" data-play aria-label="Play the film from here"></button>
+    <button class="progress__photo" id="strip-photo" type="button" aria-label="Hold to see the photograph" disabled>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13.5l3.6-4.2 2.6 2.8 2-2 2.9 3.4z" fill="currentColor"/><circle cx="13.4" cy="7.4" r="1.4" fill="currentColor"/></svg>
+    </button>
     <button class="progress__step" id="prev-chapter" type="button" aria-label="Previous chapter">
       <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
@@ -209,12 +222,12 @@
   <script defer src="assets/js/content/ui.js?v=20261208b"></script>
   <script defer src="assets/js/content/brush.js?v=20261115e"></script>
   <script defer src="assets/js/content/places.js?v=20261115e"></script>
-  <script defer src="assets/js/content/sections.js?v=20261204c"></script>
+  <script defer src="assets/js/content/sections.js?v=20261224c"></script>
   <script defer src="assets/js/content/journey.js?v=20261115e"></script>
   <script defer src="assets/js/content/work.js?v=20261204a"></script>
   <script defer src="assets/js/content/viewer.js?v=20261208b"></script>
   <script defer src="assets/js/content/atlas.js?v=20261204b"></script>
   <!-- The film -->
-  <script type="module" src="assets/js/cinema/main.js?v=20261224a"></script>
+  <script type="module" src="assets/js/cinema/main.js?v=20261224c"></script>
 </body>
 </html>

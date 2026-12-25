@@ -37,3 +37,11 @@ export const ROOMS = [
   { id: 'spray', word: 'SPRAY', line: 'A wall, eight cans, nobody watching.' },
   { id: 'hooray', word: 'HOORAY', line: 'You reached the end of the array.' }
 ];
+
+/** The spectrum the rooms stand in, and the colour of room `i` in it. */
+export const SPECTRUM = ['#ff5a4c', '#ff7a45', '#ffa032', '#ffd22e', '#c8ec38', '#5edc7a', '#35dcb0', '#45d8e8', '#48a8ff', '#6f86ff', '#9a78f8', '#da76ea'];
+export function hue(i) {
+  const x = i / (ROOMS.length - 1) * (SPECTRUM.length - 1), n = Math.min(SPECTRUM.length - 2, Math.floor(x));
+  const c = (k, at) => parseInt(SPECTRUM[k].slice(at, at + 2), 16);
+  return 'rgb(' + [1, 3, 5].map((at) => Math.round(c(n, at) + (c(n + 1, at) - c(n, at)) * (x - n))).join(', ') + ')';
+}

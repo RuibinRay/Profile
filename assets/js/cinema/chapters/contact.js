@@ -47,7 +47,7 @@ export function build({ ui, SITE, RJY, h, beat, at, stage, engine }) {
     sky.appendChild(w.el);
   });
 
-  const head = h('div', { class: 'beat sky-head scrim' },
+  const head = h('div', { class: 'beat sky-head scrim scrim--even' },
     h('p', { class: 'headline', 'aria-hidden': 'true', 'data-rise': true, text: 'Beyond the horizon' }),
     h('p', { class: 'lede', 'data-rise': true, text: 'The same sky as the first painting. Every star is a way to reach me.' }));
 
@@ -72,7 +72,7 @@ export function build({ ui, SITE, RJY, h, beat, at, stage, engine }) {
   }
   let ways = null;
   const closing = ((SITE.about.chapters || []).find((c) => has(c.closing)) || {}).closing;
-  const invite = h('div', { class: 'beat invite scrim' },
+  const invite = h('div', { class: 'beat invite scrim scrim--even' },
     h('p', { class: 'headline', 'aria-hidden': 'true', 'data-rise': true, text: 'Let’s talk' }),
     h('p', { class: 'statement', 'data-rise': true, text: P.contactLine }),
     h('div', { class: 'invite__main', 'data-rise': true },
@@ -80,7 +80,7 @@ export function build({ ui, SITE, RJY, h, beat, at, stage, engine }) {
       // the same ways as the stars, as a list: shown where the sky does not fit (a phone), and for any
       // star that a very wide or very narrow screen leaves outside the picture. Each carries a small
       // star of light, not a logo.
-      (ways = h('ul', { class: 'invite__ways', role: 'list' }, stars.filter((w) => !w.hub).map((w) => (w.li = h('li', null,
+      (ways = h('ul', { class: 'invite__ways', role: 'list' }, stars.filter((w) => !w.hub).map((w) => (w.li = h('li', { class: w.phones && w.phones.length > 1 ? 'way--pair' : null },
         w.phones ? w.phones.map((ph) => h('a', { class: 'way', href: tel(ph.number) }, h('i', { class: 'way__star', 'aria-hidden': 'true' }), h('span', null, h('b', { text: ph.number }), h('small', { text: ph.label }))))
           : linkOf(w, 'way', [h('i', { class: 'way__star', 'aria-hidden': 'true' }), h('span', null, h('b', { text: w.label }), w.sub ? h('small', { text: w.sub }) : null)])))))),
       h('div', { class: 'btn-set' }, h('button', { type: 'button', class: 'pill', onclick: vcard, text: 'Save my contact card' }))),

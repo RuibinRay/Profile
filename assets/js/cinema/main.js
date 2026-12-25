@@ -11,20 +11,22 @@
  *   ?step  no scroll smoothing (the film is exactly where the scrollbar is)
  */
 import { CHAPTERS, T, TRANSITIONS, setPortrait } from './storyboard.js';
-import { createEngine } from './engine.js';
+import { createEngine } from './engine.js?v=20261224c';
 import { createLiteStage } from './stage-lite.js';
 import { formatsReady } from './formats.js';
-import { createChrome } from './chrome.js';
-import { createPanels } from './panels.js?v=20261204j';
+import { createChrome } from './chrome.js?v=20261224c';
+import { createPanels } from './panels.js?v=20261224c';
 import { buildBrushwork } from './brush-motifs.js';
 import { createBrush } from './brush.js';
-import * as home from './chapters/home.js?v=20261207e';
-import * as about from './chapters/about.js?v=20261204g';
+import { createPhotograph } from './photograph.js';
+import { createPlayer } from './play.js';
+import * as home from './chapters/home.js?v=20261224c';
+import * as about from './chapters/about.js?v=20261224c';
 import * as experience from './chapters/experience.js?v=20261204j';
 import * as projects from './chapters/projects.js?v=20261224a';
-import * as energy from './chapters/energy.js';
+import * as energy from './chapters/energy.js?v=20261224c';
 import * as skills from './chapters/skills.js';
-import * as contact from './chapters/contact.js';
+import * as contact from './chapters/contact.js?v=20261224c';
 
 const RJY = window.RJY, SITE = window.SITE, h = RJY.h;
 const root = document.documentElement;
@@ -117,7 +119,10 @@ CHAPTERS.forEach((c) => {
     controllers.push(ctl);
   } catch (e) { console.error('Could not build chapter ' + c.id, e); }
 });
-chrome = createChrome({ engine, RJY, SITE, h, getStage: () => stage, panels });
+const lightbox = document.getElementById('lightbox');
+const photo = createPhotograph({ root: document.querySelector('.cine-stage'), getStage: () => stage, img: RJY.img, calm });
+const player = createPlayer({ engine, blocked: () => panels.isOpen() || RJY.sheet.isOpen() || !lightbox.hidden || (chrome && chrome.isMenuOpen()) });
+chrome = createChrome({ engine, RJY, SITE, h, getStage: () => stage, panels, photo, player, calm });
 // the painter's brush: after the chapters, so it knows everything it has to write
 if (painter) {
   try {
@@ -149,7 +154,7 @@ if (painter) {
   // the same switch in the menu, where a phone (which has no room for it in the top bar) finds it
   const quick = document.getElementById('menu-quick');
   if (quick) {
-    const item = h('a', { href: location.pathname, role: 'button' }, say, h('span', { text: reduced ? 'every camera move' : 'the camera holds still' }));
+    const item = h('a', { href: location.pathname, role: 'button' }, say, h('span', { text: reduced ? 'Every camera move' : 'The camera holds still' }));
     item.addEventListener('click', (e) => { e.preventDefault(); set(reduced ? 'full' : 'gentle'); });
     quick.appendChild(h('li', null, item));
   }
@@ -175,8 +180,10 @@ let lastPrep = 0, hidden = false;
 document.addEventListener('visibilitychange', () => { hidden = document.hidden; });
 engine.onFrame((t, s, dt) => {
   if (!stage || hidden) return;
+  player.update(dt);
   if (panels.isOpen() || chrome.isMenuOpen()) { if (brush) brush.cover(true); return; }      // the film is covered: nothing to draw
-  if (brush) brush.cover(false);
+  photo.update(dt);
+  if (brush) brush.cover(photo.showing());       // the brush steps aside while the photograph is up
   const moving = Math.abs(t - lastT) > 1e-5;
   // the WebGL paintings move by themselves; the lighter stage only changes when the page is scrolled
   if (stage.kind === 'gl' || moving) stage.render(t, s);
@@ -256,7 +263,7 @@ async function boot() {
   }
 }
 // for the console and for tests: RJY.film.engine.travel(12), RJY.film.stage.info()
-RJY.film = { get engine() { return engine; }, get stage() { return stage; }, get brushwork() { return brushwork; }, panels, controllers };
+RJY.film = { get engine() { return engine; }, get stage() { return stage; }, get brushwork() { return brushwork; }, panels, controllers, photo, player };
 window.addEventListener('hashchange', () => {
   if (RJY.route.parse(location.hash)) return;
   const c = CHAPTERS.find((x) => x.id === location.hash.slice(1));

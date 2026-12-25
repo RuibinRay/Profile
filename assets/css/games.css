@@ -98,6 +98,16 @@ main { position: relative; z-index: 1; }
 .btn:hover, .btn:focus-visible { transform: translate(2px, 2px); box-shadow: 2px 2px 0 rgba(4, 4, 20, .8); }
 .btn--play:hover, .btn--play:focus-visible { box-shadow: 0 0 0 2px var(--accent), 4px 4px 0 2px rgba(4, 4, 20, .8); }
 .end .btns { justify-content: center; margin-top: 14px; }
+/* the way to the other worlds, by a picture of each */
+.others__head { margin: 40px 0 14px; font: 600 .9375rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--paper); text-shadow: 2px 2px 0 rgba(4, 4, 20, .85); }
+.others { list-style: none; margin: 0; padding: 0; width: min(100%, 780px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+/* each world in its own frame, its name on a solid ground: these screens have stars and lit windows behind them */
+.others a { box-sizing: border-box; height: 100%; display: grid; align-content: start; gap: 9px; padding-bottom: 10px; border: 2px solid var(--paper); background: #0b0c2e; box-shadow: 4px 4px 0 rgba(4, 4, 20, .8); text-decoration: none; color: var(--paper); font: 500 .875rem/1.3 var(--mono); }
+.others img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.others a:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 rgba(4, 4, 20, .8); }
+@media (hover: hover) and (pointer: fine) { .others a:hover { color: var(--accent); border-color: var(--accent); } }
+.city-end .small { padding: 8px 14px; background: #0b0c2e; }        /* the skyline and the kerb pass behind it */
+@media (max-width: 700px) { .others { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; } }
 
 /* the game's own screen, in a cabinet frame */
 .shot { display: block; position: relative; border: 3px solid var(--paper); background: #05061c; box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--accent), 12px 12px 0 6px rgba(4, 4, 20, .75); transition: transform .12s steps(3); }

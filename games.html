@@ -13,10 +13,15 @@
   <meta property="og:title" content="Pixel World — the games of Edwin Ruibin Jin Yao">
   <meta property="og:description" content="Four games, four lands of one pixel world. Scroll to travel; every one plays in the browser.">
   <meta property="og:url" content="https://ruibinjin.com/games.html">
+  <meta property="og:image" content="https://ruibinjin.com/assets/img/share/games.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A small pixel planet among the stars, above the words Pixel World.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="preload" href="assets/fonts/instrument-sans-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/games.css?v=20261208b">
+  <link rel="stylesheet" href="assets/css/games.css?v=20261224c">
   <!-- Arrived through the pixel transition from the gallery: start covered, so nothing flashes before it opens -->
   <script>try { if (sessionStorage.getItem('px-wipe') || sessionStorage.getItem('px-city')) document.documentElement.classList.add('is-arriving'); } catch (e) {}</script>
   <script>try { if (localStorage.getItem('rjy.motion') === 'gentle') document.documentElement.classList.add('less-motion'); } catch (e) {}</script>
@@ -194,10 +199,17 @@
         <a class="btn" href="portfolio.html">Plain portfolio</a>
         <a class="btn" href="#start">To the top</a>
       </p>
+      <h3 class="others__head">Other worlds</h3>
+      <ul class="others" role="list" data-worlds>
+        <li><a href="websites.html" data-opens="Website World"><img src="assets/img/worlds/websites.webp" width="640" height="400" alt="" loading="lazy" decoding="async">Website World</a></li>
+        <li><a href="finance.html" data-opens="Finance World"><img src="assets/img/worlds/finance.webp" width="640" height="400" alt="" loading="lazy" decoding="async">Finance World</a></li>
+        <li><a href="data.html" data-opens="Data World"><img src="assets/img/worlds/data.webp" width="640" height="400" alt="" loading="lazy" decoding="async">Data World</a></li>
+        <li><a href="explored.html" data-opens="The World I’ve Explored"><img src="assets/img/worlds/explored.webp" width="640" height="400" alt="" loading="lazy" decoding="async">The World I’ve Explored</a></li>
+      </ul>
       <p class="small">Screenshots are the games' own title screens. The pixel landscapes and the planet on this page are drawn in code.</p>
     </section>
   </main>
 
-  <script type="module" src="assets/js/pixel/games.js?v=20261208b"></script>
+  <script type="module" src="assets/js/pixel/games.js?v=20261224c"></script>
 </body>
 </html>

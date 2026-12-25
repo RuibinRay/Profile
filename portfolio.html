@@ -14,6 +14,9 @@
   <meta property="og:description" content="Finance, analytics, energy storage and international business: every project, job, skill and certificate on one page.">
   <meta property="og:url" content="https://ruibinjin.com/portfolio.html">
   <meta property="og:image" content="https://ruibinjin.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A figure sits on driftwood under a swirling Van Gogh–style night sky above the ocean, with the name Edwin Ruibin Jin Yao.">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -23,14 +26,14 @@
 
   <link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/content.css?v=20261208b">
-  <link rel="stylesheet" href="assets/css/cinema.css?v=20261224a">
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=20261208b">
+  <link rel="stylesheet" href="assets/css/content.css?v=20261224c">
+  <link rel="stylesheet" href="assets/css/cinema.css?v=20261224c">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=20261224c">
   <script>document.documentElement.className = 'js is-still';</script>
-  <script>try { if (localStorage.getItem('rjy.motion') === 'gentle') document.documentElement.classList.add('less-motion'); } catch (e) {}</script>
+  <script>try { if (localStorage.getItem('rjy.motion') === 'gentle') document.documentElement.classList.add('less-motion'); if (localStorage.getItem('rjy-motion') === 'paused') document.documentElement.classList.add('is-paused'); } catch (e) {}</script>
 </head>
 <body class="plain">
-  <a class="skip" href="#about">Skip to content</a>
+  <a class="skip" href="#projects">Skip to the projects</a>
 
   <!-- The paintings, still, behind the page: each section sits on its own one -->
   <div class="stage" aria-hidden="true">
@@ -46,9 +49,9 @@
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav class="nav__menu" id="menu" aria-label="Sections">
       <ul class="nav__list">
-        <li><a class="nav__link" href="#about">About</a></li>
-        <li><a class="nav__link" href="#experience">Experience</a></li>
         <li><a class="nav__link" href="#projects">Projects</a></li>
+        <li><a class="nav__link" href="#experience">Experience</a></li>
+        <li><a class="nav__link" href="#about">About</a></li>
         <li><a class="nav__link" href="#skills">Skills</a></li>
         <li><a class="nav__link" href="#world">World</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
@@ -69,14 +72,21 @@
       </div>
     </section>
 
-    <section id="about" class="sec sec--about" aria-labelledby="about-title" data-painting="house">
+    <section id="projects" class="sec sec--work" aria-labelledby="work-title" data-painting="bookshop">
       <div class="sec__inner">
         <header class="sec__head reveal">
-          <h2 class="sec__title" id="about-title">Beyond the Horizon</h2>
+          <h2 class="sec__title" id="work-title">Projects</h2>
         </header>
-        <div class="about" data-render="about"></div>
-        <div class="edu reveal" data-render="education"></div>
-        <div class="offclock reveal" data-render="offclock"></div>
+        <!-- the newest and biggest: RAY[32], with its own prism (assets/js/worlds/prism.js) -->
+        <article class="ray" data-render="ray32" aria-labelledby="ray-title"></article>
+        <!-- all of them on one screen (assets/js/cinema/project-index.js) -->
+        <div class="reveal" id="all-projects" data-render="index"></div>
+        <!-- the six worlds (assets/js/content/worlds.js) -->
+        <div class="worlds reveal" id="worlds">
+          <h3 class="worlds__title">Worlds to walk into</h3>
+          <ul class="worlds__list" role="list" data-render="worlds"></ul>
+          <p class="worlds__games">The games in Pixel World: <a class="link" href="games.html#shattered-worlds">Shattered Worlds</a>, <a class="link" href="games.html#moonkeeper">MoonKeeper</a>, <a class="link" href="games.html#blood-of-the-north">Blood of the North</a> and <a class="link" href="games.html#neo-earth">Neo Earth 2226</a>.</p>
+        </div>
       </div>
     </section>
 
@@ -90,30 +100,14 @@
       </div>
     </section>
 
-    <section id="projects" class="sec sec--work" aria-labelledby="work-title" data-painting="bookshop">
+    <section id="about" class="sec sec--about" aria-labelledby="about-title" data-painting="house">
       <div class="sec__inner">
         <header class="sec__head reveal">
-          <h2 class="sec__title" id="work-title">Projects</h2>
-          <p class="sec__lede">Search every project, or filter by field. Each row opens the full case study; the constellations below show how the work groups together.</p>
+          <h2 class="sec__title" id="about-title">Beyond the Horizon</h2>
         </header>
-        <div class="index reveal" data-render="index"></div>
-        <div data-render="work"></div>
-        <!-- The pixel world: the games. A planet to spin (assets/js/pixel/pixel-kit.js); it and the button open games.html -->
-        <div class="pxw reveal" id="pixel-world">
-          <a class="px-planet" href="games.html" aria-label="Pixel World: open the page of my games"></a>
-          <div class="pxw__text">
-            <p class="pxw__kind">Games</p>
-            <h3 class="pxw__title" data-px="Pixel World">Pixel World</h3>
-            <p class="pxw__say">I also make games. Four of them play in the browser, and each is a land of this small planet. Drag it to spin it; click or tap it to land.</p>
-            <ul class="px-lands" role="list">
-              <li style="--land:#6a2fb8"><a href="games.html#shattered-worlds">Shattered Worlds</a></li>
-              <li style="--land:#b9bcc8"><a href="games.html#moonkeeper">MoonKeeper</a></li>
-              <li style="--land:#eef4ff"><a href="games.html#blood-of-the-north">Blood of the North</a></li>
-              <li style="--land:#1fb8a8"><a href="games.html#neo-earth">Neo Earth 2226</a></li>
-            </ul>
-            <p><a class="pxw__go" href="games.html">Enter the pixel world</a></p>
-          </div>
-        </div>
+        <div class="about" data-render="about"></div>
+        <div class="edu reveal" data-render="education"></div>
+        <div class="offclock reveal" data-render="offclock"></div>
       </div>
     </section>
 
@@ -192,32 +186,12 @@
   <script defer src="assets/js/content/ui.js?v=20261208b"></script>
   <script defer src="assets/js/content/brush.js?v=20261116b"></script>
   <script defer src="assets/js/content/places.js?v=20261116b"></script>
-  <script defer src="assets/js/content/sections.js?v=20261204c"></script>
+  <script defer src="assets/js/content/sections.js?v=20261224c"></script>
   <script defer src="assets/js/content/journey.js?v=20261116b"></script>
   <script defer src="assets/js/content/work.js?v=20261204a"></script>
   <script defer src="assets/js/content/viewer.js?v=20261208b"></script>
   <script defer src="assets/js/content/atlas.js?v=20261204b"></script>
   <script defer src="assets/js/content/constellation.js?v=20261116b"></script>
-  <script type="module" src="assets/js/portfolio.js?v=20261116b"></script>
-  <script type="module">
-    // the pixel world block: the planet, its title in pixels, and the same way in as from the film
-    import { pixelText, createPlanet } from './assets/js/pixel/pixel-kit.js?v=20261116b';
-    import { leaveTo } from './assets/js/pixel/pixel-wipe.js?v=20261116b';
-    const box = document.getElementById('pixel-world'), globe = box && box.querySelector('.px-planet');
-    if (globe) {
-      const planet = createPlanet(globe, { size: 104 });
-      const t = box.querySelector('[data-px]'), label = document.createElement('span');
-      label.className = 'visually-hidden'; label.textContent = t.textContent; t.textContent = ''; t.append(label, pixelText('Pixel World', { shadow: true }));
-      if ('IntersectionObserver' in window) new IntersectionObserver((es) => planet.setActive(es[0].isIntersecting)).observe(globe); else planet.setActive(true);
-      const land = (e) => {
-        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-        e.preventDefault();
-        const r = globe.getBoundingClientRect();
-        planet.whirl();
-        leaveTo(e.currentTarget.getAttribute('href'), { x: r.left + r.width / 2, y: r.top + r.height / 2 }, true);
-      };
-      box.querySelectorAll('a[href^="games.html"]').forEach((a) => a.addEventListener('click', land));
-    }
-  </script>
+  <script type="module" src="assets/js/portfolio.js?v=20261224c"></script>
 </body>
 </html>

@@ -1,11 +1,11 @@
 # Beyond the Frame — the painted universe of Ray
 
-The portfolio of **Edwin Ruibin (Ray) Jin Yao**, told as a walk through eight living Van Gogh-style paintings.
+The portfolio of **Edwin Ruibin (Ray) Jin Yao**, told as a walk through seven living Van Gogh-style paintings.
 
 > Every journey adds another brushstroke to who I am.
 
-- **The film:** `index.html` — a scroll-driven journey in eight chapters.
-- **The plain portfolio:** `portfolio.html` — the same content on one ordinary, fast page (the film's *View portfolio* and *Skip experience* go here).
+- **The film:** `index.html` — a scroll-driven journey in seven chapters. **Play the film** scrolls it by itself (`assets/js/cinema/play.js`); holding the picture button, or the P key, shows the photograph a painting was made from (`photograph.js`).
+- **The plain portfolio:** `portfolio.html` — the same content on one ordinary, fast page (the film's *View portfolio* and *Skip to the portfolio* go here).
 - **Storyboard:** [`docs/STORYBOARD.md`](docs/STORYBOARD.md) — every chapter, camera move and transition, in words.
 - **What the cinematic rebuild changed:** [`docs/CINEMATIC-REBUILD.md`](docs/CINEMATIC-REBUILD.md); the image-quality audit is [`docs/ASSET-AUDIT.md`](docs/ASSET-AUDIT.md).
 
@@ -20,11 +20,21 @@ Plain HTML, CSS and JavaScript modules. No build step, no framework, no backend,
 | 1. Enter the Painting | `#home` | The name over the night ocean; the camera pushes into a star. | `data/site.js` → `profile` |
 | 2. Where My Story Begins | `#about` | Three cultures, three languages, school, what drives me; the full biography opens from here. | `data/site.js` → `about`, `education`, `profile.languages` |
 | 3. My Journey | `#experience` | Every job, school and milestone as a lantern on one golden stroke. Something still ahead is an unlit lantern. | `data/journey.js` |
-| 4. The World I've Explored | `#world` | A painted globe and the countries I know; each opens its places and photographs. | `data/travel.js`, `data/gallery.js` |
-| 5. Gallery of Creations | `#projects` | Every project as a framed canvas: the featured websites, then the pixel planet that leads to the games page, then a wall per field. | `data/work.js` |
-| 6. Energy and International Business | `#energy` | The HJAT internship as an energy landscape with six stops. | `data/journey.js` (`hjat`), `data/work.js` (`storage`) |
-| 7. My Palette of Skills | `#skills` | Skills as brushstrokes: tools and the work where each shows. Languages and certificates. | `data/palette.js`, `data/site.js` → `certifications`, `coursework`, `awards` |
-| 8. Beyond the Horizon | `#contact` | Every painted star is a button for one way to get in touch, then the invitation. | `data/site.js` → `links` |
+| 4. Gallery of Creations | `#projects` | Every project as a framed canvas, and five planets that open the worlds below. | `data/work.js` |
+| 5. Finance, Business Analytics and AI | `#energy` | Company models, data projects and AI tools as stops on one line across the golden field. | `data/work.js` |
+| 6. My Palette of Skills | `#skills` | Skills as brushstrokes: tools and the work where each shows. Languages and certificates. | `data/palette.js`, `data/site.js` → `certifications`, `coursework`, `awards` |
+| 7. Beyond the Horizon | `#contact` | Every painted star is a button for one way to get in touch, then the invitation. | `data/site.js` → `links` |
+
+**The worlds** are pages of their own. The menu, the gallery and `portfolio.html` open them, from the one list in `assets/js/content/worlds.js`:
+
+| Page | World |
+|---|---|
+| `websites.html` | Website World: every website I built, each with its own landscape; RAY[32] opens it |
+| `finance.html` | Finance World: company forecasts and three-statement models |
+| `data.html` | Data World: data, machine learning and automation |
+| `games.html` | Pixel World: the games |
+| `city/` | Game City: fifty small games, one building each |
+| `explored.html` | The world I've explored: the atlas, places and photographs (`data/travel.js`, `data/gallery.js`) |
 
 **Full views** open over the film and close back to where you were:
 
@@ -126,7 +136,7 @@ What `assets/paintings/` contains for each painting:
 | `<id>-bg-1280`, `<id>-fg-1280.webp` | the two flat layers of the lighter, no-WebGL stage |
 | `manifest.json` (and `assets/js/cinema/manifest.js`) | sizes, formats, layer depths, close-up regions, colours, a tiny blurred preview, the wall label, the photograph it was painted from, and hand-placed anchor points (stars, the tunnel's end, the sun) that cameras and portals aim at |
 
-The ocean of chapters 1 and 8 is put together from two supplied pictures: the empty night ocean (`ocean-back.png`) and the figure on his log on a transparent ground (`ocean-element.png`), laid in at the position given in `PAINTINGS`. The element is that painting's near layer and the empty ocean is what is behind it. Other versions that were supplied are in `tools/source/paintings/ocean-alternates/`.
+The ocean of the first and the last chapter is put together from two supplied pictures: the empty night ocean (`ocean-back.png`) and the figure on his log on a transparent ground (`ocean-element.png`), laid in at the position given in `PAINTINGS`. The element is that painting's near layer and the empty ocean is what is behind it. Other versions that were supplied are in `tools/source/paintings/ocean-alternates/`.
 
 Depth comes from Depth Anything V2 (small). None of the three models is in the repository; the top of each script has the commands to fetch them and set up Python. [`docs/ASSET-AUDIT.md`](docs/ASSET-AUDIT.md) records what the assets were, what was done and what the limits are.
 
@@ -154,7 +164,7 @@ assets/js/cinema/
   brush-motifs.js   what the brush paints, where and when: Van Gogh's swirls, halos, wheat, petals, eddies, stroke by stroke
   formats.js        AVIF or WebP, and which file of a painting to fetch
   clips.js          transition clips that are installed (generated)
-  globe.js          the painted globe of chapter 4
+  globe.js          the painted globe of the first version's world chapter (not on stage since that became explored.html)
   stage-lite.js     the lighter stage: layered images, CSS transforms and clip-paths, no WebGL
   view.js           camera maths shared by both stages
   manifest.js       the paintings (generated)
@@ -169,14 +179,14 @@ assets/js/portfolio.js   the plain portfolio
 assets/css/         content.css (components) · cinema.css (the film) · portfolio.css (the plain page)
 ```
 
-- **Everything is a function of the scroll position.** The timeline never plays by itself, so scrolling back reverses every camera move, transition and piece of text.
+- **Everything is a function of the scroll position.** *Play the film* only moves the scroll position for the visitor (any wheel, touch or key takes it back), so scrolling back reverses every camera move, transition and piece of text.
 - **The painter's brush.** A paintbrush goes through the whole film. It writes every heading and paragraph, line by line, as they appear (and the name on the first screen when the page opens); it paints Van Gogh-style strokes (the vortex of the sky, rings of light round the stars, the moon and the sun, wheat, petals, eddies) into each painting; it paints the golden stroke of the journey and lays the colours of the palette; and it rides the brush and pour transitions. Scrolling back lifts the paint and the words off again. What it paints and when is in `brush-motifs.js`; the table is in `docs/STORYBOARD.md`.
 - **Three stages, one film.** WebGL on capable screens. The lighter stage on phones, small touch screens, low-memory devices and when WebGL 2 is missing; it is also where the WebGL stage hands over if it cannot keep up after stepping its resolution down twice. All content is the same in all three.
-- **Reduce motion.** A device that asks for less motion (on a Mac: System Settings → Accessibility → Display → Reduce motion) gets the **gentle film**: the same WebGL paintings, with the paint still flowing, but the camera never flies in or swings round and one painting fades into the next. On phones and low-power devices it gets the calm stage (still pictures, plain cross-fades). A gold **Play the full film** button in the top bar, in the menu and on the first screen switches everything on; the choice is remembered in that browser (`localStorage` key `rjy.motion`), and the button then reads **Calm version**.
+- **Reduce motion.** Every device gets the full film at first. **Calm version** in the menu switches to the **gentle film**: the same WebGL paintings, with the paint still flowing, but the camera never flies in or swings round and one painting fades into the next. On phones and low-power devices it is the calm stage (still pictures, plain cross-fades). A gold **Play the full film** button in the top bar, in the menu and on the first screen switches everything on; the choice is remembered in that browser (`localStorage` key `rjy.motion`), and the button then reads **Calm version**.
 - **Memory.** Only the paintings on stage and their neighbours hold textures (at most four; at the 3840 px size, only the one ahead in the direction of travel); the rest are released. Pixel ratio is capped at 1.75. Decoded pictures go to the graphics card one per frame, never a whole painting's bundle at once (all at once only behind the curtain of a jump). The world map and globe are built at the visitor's first pause, or as chapter 4 approaches.
 - **No blur behind the words.** Text over the paintings stands on dark glass without a frosted blur: a blur over a painting that moves every frame has to be redone every frame, and it was the main cause of stutter (see `docs/CINEMATIC-REBUILD.md`).
-- **Pause.** The round button in the top bar stops everything that moves by itself (remembered in that browser). Scrolling still works.
-- **Not trapped.** The menu, the chapter marks on the progress stroke, the previous / next arrows, *View portfolio* and *Skip experience* are always available; far jumps cut behind a short curtain rather than fast-forwarding the film.
+- **Pause.** The round button in the top bar stops everything that moves by itself (remembered in that browser; the project list and the plain portfolio follow it). Scrolling still works. The RAY[32] prism on the portfolio has a pause button of its own.
+- **Not trapped.** The menu, the chapter marks on the progress stroke, the previous / next arrows, *View portfolio* and *Skip to the portfolio* are always available; far jumps cut behind a short curtain rather than fast-forwarding the film.
 
 ### Transition clips
 
@@ -235,7 +245,7 @@ Never commit passwords, API keys or anything private: the repository is public.
 
 - Real headings (`h1` on the name, an `h2` per chapter), a skip link to the plain portfolio, visible focus, links and buttons throughout. Gallery canvases, lanterns and country names are ordinary links; one reached with the keyboard is brought to the middle of the screen.
 - Dialogs trap focus and close with Esc. The chapter name is announced when it changes.
-- *Reduce motion* gets the gentle film (or the calm stage on phones) with a visible switch to the full film; the pause button stops all self-moving paint.
+- *Calm version* in the menu gives the gentle film (or the calm stage on phones), with a visible switch back to the full film; the pause button stops all self-moving paint.
 - The contact stars are real links with spoken names ("Instagram: @… (opens in a new tab)"), reached in order with the keyboard, each with a visible focus ring.
 - Text over the paintings sits on a pool of night and the stage dims behind it.
 - Project screenshots are shown as they are, never repainted.

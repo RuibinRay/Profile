@@ -197,6 +197,8 @@ export function createEngine({ main, calm, exact, paints }) {
     onResize(fn) { resizeListeners.push(fn); },
     setPrepare(fn) { prepare = fn; },
     travel, toChapter, settle,
+    /** Put the scrollbar at time t, now (play.js moves the film with it, frame by frame). */
+    seek(t) { scrollNow(Math.max(0, Math.min(TOTAL, t)) * vh); },
     start() { ScrollTrigger.refresh(); settle(); if (!raf) raf = requestAnimationFrame(frame); },
     timeOfScroll() { return window.pageYOffset / vh; }
   };

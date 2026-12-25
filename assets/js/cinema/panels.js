@@ -7,19 +7,19 @@
  *   #view/story        the whole biography, At a Glance, education, the résumé
  *   #view/timeline     the full journey with its filters by kind and year
  *   #view/atlas        the interactive world map, statistics, year filter, replay, and the albums
- *   #view/projects     every project: search, filters by field, straight to any case study
+ *   #view/projects     every project on one screen: search, fields, straight to any case study
  *   #view/credentials  languages, tools, certificates (with their verification links), coursework, awards
  *
  * Detail routes are the ones the first site used, so old links keep working:
  *   #projects/<id> a case study · #world/<CODE> a country · #experience/<id> a journey entry ·
  *   #skills/<id> a colour of the palette · #memories/<album> a photo album.
  */
-import { buildProjectIndex, FIELD_LABEL, FIELD_ORDER, fieldsOf } from './project-index.js';
+import { buildProjectIndex, FIELD_LABEL, FIELD_ORDER, fieldsOf } from './project-index.js?v=20261224c';
 
 export function createPanels({ RJY, SITE, h, engine, hooks }) {
   const panel = document.getElementById('panel'), body = document.getElementById('panel-body'), titleEl = document.getElementById('panel-title');
   const has = RJY.has;
-  let current = null, lastFocus = null;
+  let current = null, lastFocus = null, address = '';       // address: what the open view was opened with ("projects.finance")
   const built = {};
 
   function head(title, lede) {
@@ -81,10 +81,12 @@ export function createPanels({ RJY, SITE, h, engine, hooks }) {
 
   /* ---------- the project index: search, filters, every project (project-index.js) ---------- */
   function buildIndex() {
-    const el = shell('projects', 'Every project', 'Type to search titles, tools and methods, or choose a field. Each row opens the full case study.');
-    const index = buildProjectIndex(el, { RJY, SITE, h });
+    const el = h('div', { class: 'sec__inner' });
+    body.appendChild(h('section', { class: 'view', 'data-view': 'projects' }, el));
+    const index = buildProjectIndex(el, { RJY, SITE, h, title: 'Every project', lead: true });
     VIEWS.projects.focus = index.focus;
     VIEWS.projects.filter = index.filter;
+    VIEWS.projects.wake = index.wake;
   }
 
   /* ---------- open / close ---------- */
@@ -98,6 +100,7 @@ export function createPanels({ RJY, SITE, h, engine, hooks }) {
     RJY.cinema.view = id;
     panel.inert = false;
     panel.classList.add('is-open');
+    if (v.wake) v.wake();
     body.scrollTop = 0;
     if (id === 'atlas') window.dispatchEvent(new Event('resize'));
     setTimeout(() => { if (v.focus) v.focus(); else body.focus({ preventScroll: true }); }, 60);
@@ -106,8 +109,9 @@ export function createPanels({ RJY, SITE, h, engine, hooks }) {
   }
   function hide() {
     if (!current) return;
-    current = null; RJY.cinema.view = null;
+    current = null; address = ''; RJY.cinema.view = null;
     panel.classList.remove('is-open');
+    if (VIEWS.projects.wake) VIEWS.projects.wake();
     panel.inert = true;
     RJY.lockScroll(false);
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
@@ -136,7 +140,9 @@ export function createPanels({ RJY, SITE, h, engine, hooks }) {
   RJY.route.on('view', (id) => {
     const parts = String(id).split('.');
     if (RJY.sheet.isOpen()) RJY.sheet.close(true);
+    if (current === parts[0] && address === id) return;      // back from a project or a country: the view is still there, at the same place
     if (!show(parts[0])) { hide(); return; }
+    address = id;
     if (parts[0] === 'projects' && VIEWS.projects.filter) VIEWS.projects.filter(parts[1] || 'all');
   });
   RJY.route.on('projects', (id) => RJY.openWork(id));

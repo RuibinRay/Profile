@@ -236,7 +236,10 @@
   };
 
   /* Certificates: each one as an image (click to see it full size, with a link to verify it where
-     there is one), filtered by kind. Certificates without an image are listed in text below. */
+     there is one), filtered by kind. Certificates without an image are listed in text below.
+     On a wide page the first eight show until "Show all" is pressed or a kind is chosen; on a phone
+     they all stand in one row to swipe through (content.css). */
+  var CERTS_FIRST = 8;
   RJY.renderCertificates = function (root) {
     var all = (SITE.certifications || []).filter(function (c) { return has(c.title); });
     var withImg = all.filter(function (c) { return has(c.img); }), textOnly = all.filter(function (c) { return !has(c.img); });
@@ -248,7 +251,7 @@
         link: has(c.url) ? { href: c.url, label: 'Verify' } : null };
     }
     var grid = h('ul', { class: 'certs__grid', role: 'list' }, withImg.map(function (c, i) {
-      var li = h('li', { class: 'cert', 'data-group': c.group || '' },
+      var li = h('li', { class: 'cert' + (i >= CERTS_FIRST ? ' is-folded' : ''), 'data-group': c.group || '' },
         h('button', { type: 'button', class: 'cert__img', 'aria-label': 'View the certificate: ' + c.title, onclick: function () {
           var shown = withImg.filter(function (x) { return state === 'all' || x.group === state; });
           RJY.lightbox(asPhoto(c), shown.map(asPhoto), shown.indexOf(c));
@@ -265,6 +268,8 @@
           state = pair[0];
           chips.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.value === state)); });
           grid.querySelectorAll('.cert').forEach(function (li) { li.hidden = !(state === 'all' || li.dataset.group === state); });
+          unfold();
+          grid.scrollLeft = 0;
         } });
       })) : null;
     root.appendChild(h('div', { class: 'certs__head' },
@@ -272,6 +277,13 @@
       h('span', { class: 'muted', text: all.length + ' in all' })));
     if (chips) root.appendChild(chips);
     root.appendChild(grid);
+    // the rest of the certificates: opened once, they stay open
+    var more = withImg.length > CERTS_FIRST ? h('button', { type: 'button', class: 'btn btn--ghost certs__more', text: 'Show all ' + withImg.length, onclick: function () {
+      unfold();
+      var next = grid.children[CERTS_FIRST].querySelector('button'); if (next) next.focus({ preventScroll: true });
+    } }) : null;
+    function unfold() { grid.classList.add('is-open'); if (more) { more.remove(); more = null; } }
+    if (more) root.appendChild(more);
     if (textOnly.length) {
       root.appendChild(h('div', { class: 'certs__also' },
         h('h4', { text: 'Also completed' }),

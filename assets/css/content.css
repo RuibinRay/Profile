@@ -1012,8 +1012,17 @@ button.doc__go { font: inherit; font-size: var(--t-xs); background: transparent;
 .certs__head h3 { font-size: var(--t-xl); }
 .certs__head .muted { font-size: var(--t-xs); }
 .certs__grid { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr)); gap: clamp(14px, 1.8vw, 22px); }
-.cert[hidden] { display: none; }
 .cert { display: grid; gap: 10px; align-content: start; }
+.cert[hidden] { display: none; }
+.certs__more { margin-top: 24px; }
+/* a wide page shows two rows until "Show all" is pressed (sections.js); a phone shows them all in one row to swipe */
+@media (min-width: 701px) { .certs__grid:not(.is-open) .is-folded { display: none; } }
+@media (max-width: 700px) {
+  .btn.certs__more { display: none; }
+  .certs__grid { --out: var(--gutter); grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(74vw, 290px); margin-inline: calc(-1 * var(--out)); padding: 4px var(--out) 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--out); }
+  .view .certs__grid { --out: var(--edge); }
+  .cert { scroll-snap-align: start; }
+}
 .cert__img {
   position: relative; display: block; width: 100%; padding: 0; aspect-ratio: 16 / 11; border-radius: 8px; cursor: zoom-in;
   border: 1px solid var(--line-faint); background: linear-gradient(160deg, rgba(243, 234, 219, .07), rgba(243, 234, 219, .02));

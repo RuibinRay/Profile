@@ -8,7 +8,15 @@ export function build({ ui, SITE, beat }) {
   const langs = ((SITE.about && SITE.about.glance) || []).find((g) => g.label === 'Languages');
   const intro = ui.querySelector('[data-fill="intro"]'), facts = ui.querySelector('[data-fill="facts"]');
   if (intro) intro.textContent = SITE.profile.intro;
-  if (facts && edu) facts.textContent = [edu.degree + ', ' + edu.school, edu.place + '. ' + edu.when, langs ? langs.value : ''].filter(Boolean).join(' · ');
+  // three short lines: the degree, where, and when with the languages
+  if (facts && edu) {
+    facts.textContent = '';
+    const put = (tag, to, text) => { const e = document.createElement(tag); if (text) e.textContent = text; to.append(e); return e; };
+    put('span', facts, edu.degree);
+    put('span', facts, edu.school + ', ' + edu.place);
+    const last = put('span', facts);
+    [edu.when, langs && langs.value].filter(Boolean).forEach((x) => put('i', last, x));      // a phone gives the languages their own line
+  }
   const tag = ui.querySelector('.home-tagline');
   if (tag && SITE.profile.tagline) tag.textContent = SITE.profile.tagline;
 

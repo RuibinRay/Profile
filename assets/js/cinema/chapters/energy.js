@@ -60,7 +60,10 @@ export function build({ ui, SITE, RJY, h, beat, at, stage }) {
   const scene = h('div', { class: 'beat energy energy--fab', html: drawing() });
   const stops = STOPS.map((s, i) => {
     const w = W(s.id);
-    const a = h('a', { class: 'stop', href: '#projects/' + s.id, style: `left:${(s.x / 12).toFixed(2)}%;top:${(s.y / 4.6).toFixed(2)}%`, 'data-group': s.group },
+    // where its name goes on a phone (cinema.css): x runs from 0 to 1200
+    const side = s.x < 360 ? ' stop--l' : s.x > 900 ? ' stop--r' : '', second = i && STOPS[i - 1].group === s.group;
+    const lift = second ? ';--lift:' + Math.round(50 + Math.max(0, s.y - STOPS[i - 1].y) * 0.33) + 'px' : '';      // clear of the first name, also where its point is higher
+    const a = h('a', { class: 'stop' + side + (second ? ' stop--up' : ''), href: '#projects/' + s.id, style: `left:${(s.x / 12).toFixed(2)}%;top:${(s.y / 4.6).toFixed(2)}%${lift}`, 'data-group': s.group },
       h('i', { 'aria-hidden': 'true' }), h('span', { text: w.short || w.title }));
     scene.appendChild(a);
     return { a, at: (i + 0.6) / (STOPS.length + 0.6), group: s.group };

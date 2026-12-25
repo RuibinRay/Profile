@@ -6,7 +6,7 @@ The site is one film, scrubbed by the scrollbar. This document describes it scen
 
 ## How to read it
 
-- **Time** is measured in screens of scrolling (1.0 = 100vh). The film is 31.6 screens long.
+- **Time** is measured in screens of scrolling (1.0 = 100vh). The film is 27.2 screens long, in seven chapters. (The first version had 31.6 screens and eight: *The World I've Explored* has since become its own page, `explored.html`. The times written below for chapters 4 to 8 are the first version's; Gallery now begins at 11.6, the golden field at 16.4, the palette at 20.6 and the horizon at 24.4.)
 - **Camera** is given as *centre* (which point of the painting is in the middle of the screen, 0–1 across and 0–1 down) and *zoom* (1 = the painting just covers the screen), plus three moves that use the painting's depth:
   - *dolly*: the camera pushes in and the near layers spread apart from the far ones;
   - *orbit*: the camera steps sideways, so a near figure slides across what is behind it;
@@ -23,7 +23,7 @@ All eight are yours. Seven were painted from your own travel photographs; the wa
 
 | File (in `assets/paintings/`) | Title on its label | Painted from | Used in |
 |---|---|---|---|
-| `ocean-*` | Starry Night Ocean | a Starry Night ocean scene, after Van Gogh | 1 and 8 |
+| `ocean-*` | Starry Night Ocean | a Starry Night ocean scene, after Van Gogh | the first and the last |
 | `house-*` | The Flying House (the night version, since 13 Nov: a crescent moon, stars, a band of sunset, one person at the window and one on the steps) | Lijiang (`lijiang-01`) | 2 |
 | `blossom-*` | Blossom at Blue Moon Valley | Blue Moon Valley, Lijiang (`lijiang-24`) | 2 |
 | `lanterns-*` | Room of Lanterns | the Van Gogh exhibition, Shanghai (`shanghai-02`) | 3 |
@@ -152,9 +152,9 @@ Which star carries which link is set in `assets/js/cinema/chapters/contact.js`; 
 
 ## Leaving the film
 
-- **Menu** (top right): the eight chapters with their paintings, and straight routes to everything.
+- **Menu** (top right): the seven chapters with their paintings, the six worlds, and straight routes to everything.
 - **The golden stroke** along the bottom is the progress; its marks are the chapters, and the arrows step between them. Far jumps cut behind a short curtain instead of fast-forwarding the film.
-- **View portfolio** / **Skip experience**: `portfolio.html`, the same content on one ordinary page.
+- **View portfolio** / **Skip to the portfolio** (**Portfolio** on phones): `portfolio.html`, the same content on one ordinary page.
 - **Full views** open over the film and close back to where you were: `#view/story`, `#view/timeline`, `#view/atlas`, `#view/projects` (search and filters), `#view/credentials`.
 - **Deep links** from the first site still work: `#projects/<id>`, `#world/<CODE>`, `#experience/<id>`, `#skills/<id>`.
 

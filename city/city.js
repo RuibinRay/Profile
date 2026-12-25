@@ -14,6 +14,7 @@ import { drawCity, drawBuilding, shapeOf, hitTest, citySky } from '../assets/js/
 import { enterCity, cityArriving, cityReveal } from '../assets/js/pixel/city-wipe.js?v=20261208b';
 import { createTrail } from '../assets/js/pixel/pixel-trail.js?v=20261116a';
 import { GAMES, DISTRICTS, TYPES, districtOf } from './data/games.js?v=20261208b';
+import { openWorlds } from '../assets/js/content/worlds.js';
 
 /* the City Pass: the games finished in this browser, stamped by each game (city/kit/shell.js keeps it under city:pass) */
 let pass = {};
@@ -36,6 +37,9 @@ const plainClick = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || 
 /* ---------- arriving through the towers ---------- */
 const label = cityArriving();
 if (label || root.classList.contains('is-arriving')) { cityReveal({ card: label || CITY.name }); root.classList.remove('is-arriving'); }
+
+/* ---------- the other worlds, at the end of the page ---------- */
+document.querySelectorAll('[data-worlds]').forEach(openWorlds);
 
 /* ---------- one card's building ---------- */
 function paintArt(cv, gm, hot) {

@@ -5,13 +5,15 @@
  * simply rendered into sections, with a still painting behind each one. Deep links are the same:
  * #projects/<id>, #world/<CODE>, #experience/<id>, #skills/<id>, #memories/<album>.
  */
-import { buildProjectIndex } from './cinema/project-index.js';
+import { buildProjectIndex } from './cinema/project-index.js?v=20261224c';
+import { createPrism } from './worlds/prism.js';
+import { WORLDS, worldCard, openWorlds } from './content/worlds.js';
 
 const RJY = window.RJY, SITE = window.SITE, h = RJY.h;
 const doc = document.documentElement;
 
 // the star chart drifts unless the visitor prefers reduced motion (it reads this to decide)
-RJY.motion = { paused: RJY.reducedMotion };
+RJY.motion = { paused: RJY.reducedMotion || document.documentElement.classList.contains('is-paused') };
 
 /* ---------- 1. the opening: who, what, and where to go ---------- */
 (function hero() {
@@ -46,8 +48,10 @@ render('about', RJY.renderAbout);
 render('education', RJY.renderEducation);
 render('offclock', RJY.renderOffclock);
 render('journey', RJY.renderJourney);
-render('index', (el) => buildProjectIndex(el, { RJY, SITE, h }));
-render('work', RJY.renderWork);
+render('ray32', ray32);
+render('index', (el) => buildProjectIndex(el, { RJY, SITE, h, title: 'Every project', level: 3, start: 1 }));      // RAY[32] stands right above it
+render('worlds', (el) => { el.append(...WORLDS.map((w) => h('li', null, worldCard(h, w, true)))); openWorlds(el); });
+RJY.route.on('projects', (id) => RJY.openWork(id));
 render('palette', RJY.renderPalette);
 render('palette-aux', RJY.renderPaletteAux);
 render('certificates', RJY.renderCertificates);
@@ -63,6 +67,33 @@ if (RJY.draft) {
   document.body.appendChild(h('a', { class: 'draft-badge', href: location.pathname, title: 'Leave draft mode', text: 'Draft view — placeholders visible' }));
 }
 if (!RJY.finePointer) doc.classList.add('is-touch');
+
+// RAY[32] opens the projects with its own prism: one white ray in, thirty-two rooms out
+function ray32(el) {
+  const w = RJY.findWork('ray32');
+  if (!w) { el.remove(); return; }
+  // the rooms change by themselves, so there is a button to stop them; whoever paused the film finds them stopped
+  let still = doc.classList.contains('is-paused');
+  const prism = createPrism({ h, calm: RJY.reducedMotion, still });
+  const stop = h('button', { type: 'button', class: 'ray__stop', hidden: RJY.reducedMotion, onclick() { still = !still; prism.setStill(still); face(); } });
+  const face = () => {
+    const say = still ? 'Let the rooms change by themselves' : 'Stop the rooms from changing';
+    stop.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">' + (still ? '<path d="M5.5 3.4l7 4.6-7 4.6z" fill="currentColor"/>' : '<path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>') + '</svg>';
+    stop.setAttribute('aria-label', say); stop.title = say;
+  };
+  face();
+  const out = (l, cls) => h('a', { class: cls, href: l.url, target: '_blank', rel: 'noopener', 'aria-label': l.label + ': RAY[32] (opens in a new tab)', text: l.label });
+  el.append(
+    h('div', { class: 'ray__light' }, prism.svg),
+    h('div', { class: 'ray__row' },
+      h('div', { class: 'ray__say' },
+        h('h3', { class: 'ray__title', id: 'ray-title', text: w.short }),
+        h('p', { class: 'ray__line', text: w.tagline.replace(/([^.!?])$/, '$1.') }),
+        h('p', { class: 'ray__go' }, out(w.links[0], 'pill ray__in'), h('a', { class: 'link', href: '#projects/ray32', text: 'How it was made' }), out(w.links[1], 'link'))),
+      h('div', { class: 'ray__room' }, prism.now, stop)),
+    prism.strip);
+  prism.run(el);
+}
 
 /* ---------- 3. the painting behind each section ---------- */
 const backs = Array.from(document.querySelectorAll('.plain-backdrop'));

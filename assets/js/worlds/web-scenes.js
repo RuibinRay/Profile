@@ -5,6 +5,7 @@
  * has been scrolled through this world, in screens (about -1 when it comes in, 0 when its top reaches the
  * top of the window). Shapes come from a seed, so a world looks the same on every visit.
  */
+import { SPECTRUM } from './ray32-rooms.js?v=20261224c';
 import { rolls, sky, stars, hills, ground } from '../pixel/scenes.js?v=20261224a';
 
 const R = Math.round, F = Math.floor, S = Math.sin, C = Math.cos, TAU = Math.PI * 2;
@@ -17,11 +18,9 @@ function line(g, c, x0, y0, x1, y1, t) { g.fillStyle = c; const n = Math.max(1, 
 /** A colour between two, for the scenes whose light changes as you scroll. */
 function mix(a, b, f) { const p = (s, i) => parseInt(s.slice(i, i + 2), 16); return '#' + [1, 3, 5].map((i) => R(p(a, i) + (p(b, i) - p(a, i)) * f).toString(16).padStart(2, '0')).join(''); }
 /** The colour at 0…1 along a list. */
-export function ramp(list, f) { const x = clamp(f, 0, 1) * (list.length - 1), i = Math.min(list.length - 2, F(x)); return mix(list[i], list[i + 1], x - i); }
+function ramp(list, f) { const x = clamp(f, 0, 1) * (list.length - 1), i = Math.min(list.length - 2, F(x)); return mix(list[i], list[i + 1], x - i); }
 /** Rows of short dashes: water. */
 function water(g, w, h, y0, base, a, b, time, step) { box(g, base, 0, y0, w, h - y0); for (let y = y0 + 1; y < h; y += 2) for (let x = mod(y * 7 + F(time * (3 + y % 3)), step || 9) - 3; x < w; x += step || 9) box(g, y % 4 ? a : b, x, y, 2 + y % 3, 1); }
-
-export const SPECTRUM = ['#ff5a4c', '#ff7a45', '#ffa032', '#ffd22e', '#c8ec38', '#5edc7a', '#35dcb0', '#45d8e8', '#48a8ff', '#6f86ff', '#9a78f8', '#da76ea'];
 
 /** The start and the end of the page: a wireframe sea with small browser windows drifting over it. */
 function web(g, w, h, time, travel) {

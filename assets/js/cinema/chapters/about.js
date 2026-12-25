@@ -39,9 +39,9 @@ export function build({ ui, SITE, RJY, h, beat }) {
   /* B — where I'm from: a note in the journal */
   const first = ch[0] || { text: [] };
   const roots = h('div', { class: 'beat about-roots' },
-    h('blockquote', { class: 'note' },
-      h('p', { class: 'note__big', 'data-rise': true, text: first.text[0] }),
-      first.text[2] ? h('p', { class: 'note__small', 'data-rise': true, text: first.text[2] }) : null));
+    h('blockquote', { class: 'saying' },
+      h('p', { class: 'saying__big', 'data-rise': true, text: first.text[0] }),
+      first.text[2] ? h('p', { class: 'saying__small', 'data-rise': true, text: first.text[2] }) : null));
 
   /* C — three languages, as prayer flags strung across the blossom tree */
   const second = ch[1] || { title: '', text: [] };
